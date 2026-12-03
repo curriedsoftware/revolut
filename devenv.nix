@@ -113,6 +113,12 @@
       postPatch = ''
         ln -sf ${./Cargo.nix.lock} Cargo.lock
       '';
+      # nixpkgs' cargoUseSystemLibs hook exports AWS_LC_SYS_USE_SYSTEM=1, which
+      # makes aws-lc-sys >= 0.47 refuse to build without a system AWS-LC. Build
+      # the bundled sources instead, like `cargo build` does in the dev shell.
+      preBuild = ''
+        unset AWS_LC_SYS_USE_SYSTEM
+      '';
       buildPhase = ''
         runHook preBuild
         cargo build --release --examples

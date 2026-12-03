@@ -56,7 +56,7 @@
 //! accredited lab and has been submitted to NIST for certification. This will continue to be the
 //! case as we periodically submit new versions of the AWS-LC-FIPS module to NIST for certification.
 //! Currently, aws-lc-fips-sys binds to
-//! [AWS-LC-FIPS 3.0.x](https://github.com/aws/aws-lc/tree/fips-2024-09-27).
+//! [AWS-LC-FIPS 4.x](https://github.com/aws/aws-lc/tree/fips-2025-09-12-lts).
 //!
 //! Consult with your local FIPS compliance team to determine the version of AWS-LC-FIPS module that you require. Consumers
 //! needing to remain on a previous version of the AWS-LC-FIPS module should pin to specific versions of aws-lc-rs to avoid
@@ -67,7 +67,8 @@
 //! | AWS-LC-FIPS module | aws-lc-rs |
 //! |--------------------|-----------|
 //! | 2.0.x              | \<1.12.0  |
-//! | 3.0.x              | *latest*  |
+//! | 3.0.x              | \<1.18.0  |
+//! | 4.x                | *latest*  |
 //!
 //! Refer to the
 //! [NIST Cryptographic Module Validation Program's Modules In Progress List](https://csrc.nist.gov/Projects/cryptographic-module-validation-program/modules-in-process/Modules-In-Process-List)
@@ -280,7 +281,6 @@ pub mod iv;
 pub mod kdf;
 #[allow(clippy::module_name_repetitions)]
 pub mod kem;
-#[cfg(all(feature = "unstable", not(feature = "fips")))]
 mod pqdsa;
 mod ptr;
 pub mod rsa;
@@ -293,8 +293,8 @@ pub(crate) use debug::derive_debug_via_id;
 use std::ffi::CStr;
 
 use crate::aws_lc::{
-    CRYPTO_library_init, ERR_error_string, ERR_get_error, FIPS_mode, OpenSSL_version, ERR_GET_FUNC,
-    ERR_GET_LIB, ERR_GET_REASON, OPENSSL_VERSION,
+    BORINGSSL_self_test, CRYPTO_library_init, ERR_error_string, ERR_get_error, FIPS_mode,
+    OpenSSL_version, ERR_GET_FUNC, ERR_GET_LIB, ERR_GET_REASON, OPENSSL_VERSION,
 };
 use std::sync::Once;
 
@@ -378,18 +378,34 @@ pub fn fips_cpu_jitter_entropy() {
 /// Return an error if the underlying implementation is not using CPU jitter entropy, otherwise Ok.
 pub fn try_fips_cpu_jitter_entropy() -> Result<(), &'static str> {
     init();
-    // TODO: Delete once FIPS_is_entropy_cpu_jitter() available on FIPS branch
-    // https://github.com/aws/aws-lc/pull/2088
-    #[cfg(feature = "fips")]
-    if aws_lc::CFG_CPU_JITTER_ENTROPY() {
-        Ok(())
-    } else {
-        Err("FIPS CPU Jitter Entropy not enabled!")
-    }
-    #[cfg(not(feature = "fips"))]
     match unsafe { aws_lc::FIPS_is_entropy_cpu_jitter() } {
         1 => Ok(()),
         _ => Err("FIPS CPU Jitter Entropy not enabled!"),
+    }
+}
+
+/// Runs the AWS-LC cryptographic algorithm self-tests on demand.
+///
+/// In FIPS builds, AWS-LC runs its known-answer self-tests automatically at power-on or before an
+/// algorithm's first use. This re-runs all of them (`BORINGSSL_self_test`) on demand; it does not
+/// re-run the module integrity test.
+///
+/// In a FIPS build, a known-answer mismatch is a FIPS failure and, by default, AWS-LC aborts the
+/// process before this function returns. Other failures during a self-test (e.g. allocation, or an
+/// operation returning an error) are reported as `Err`. In a non-FIPS build nothing aborts; every
+/// failure is reported as `Err`.
+///
+/// A successful result does not indicate that the library is operating in FIPS mode; use
+/// [`try_fips_mode()`] for that.
+///
+/// # Errors
+/// [`error::Unspecified`] if any self-test fails or cannot be completed. Treat any `Err` as a
+/// self-test failure.
+pub fn try_fips_self_test() -> Result<(), error::Unspecified> {
+    init();
+    match unsafe { BORINGSSL_self_test() } {
+        1 => Ok(()),
+        _ => Err(error::Unspecified),
     }
 }
 
@@ -441,6 +457,7 @@ mod tests {
     #[test]
     fn test_fips() {
         assert!({ crate::try_fips_mode().is_err() });
+        assert_eq!(crate::try_fips_self_test(), Ok(()));
         // Re-enable with fixed test after upstream has merged RAGDOLL
         //assert!({ crate::try_fips_cpu_jitter_entropy().is_ok() });
     }
@@ -451,6 +468,7 @@ mod tests {
     fn test_fips() {
         #[cfg(not(feature = "asan"))]
         crate::fips_mode();
+        crate::try_fips_self_test().unwrap();
         if aws_lc::CFG_CPU_JITTER_ENTROPY() {
             crate::fips_cpu_jitter_entropy();
         }
@@ -476,7 +494,7 @@ mod tests {
     #[cfg(feature = "fips")]
     #[test]
     fn test_fips_version() {
-        // Module versions are monotonic across FIPS branches; the pinned branch is 3.
-        assert!(crate::fips_version().unwrap() >= 3);
+        // Module versions are monotonic across FIPS branches; the pinned branch is 4.
+        assert!(crate::fips_version().unwrap() >= 4);
     }
 }

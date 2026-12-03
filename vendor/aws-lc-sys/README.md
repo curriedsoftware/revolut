@@ -12,6 +12,33 @@ See our [User Guide](https://aws.github.io/aws-lc-rs/) for guidance on installin
 
 [Documentation](https://github.com/aws/aws-lc).
 
+## Native build metadata
+
+Downstream Cargo build scripts that compile additional C code against this
+AWS-LC build can use the exported `include`, `libdir`, `libcrypto_path`,
+`link_kind`, and `system_libs` metadata. When the `ssl` feature is enabled,
+`libssl_path` is also exported. Cargo exposes these values to direct dependents
+as versioned `DEP_AWS_LC_*` environment variables.
+
+`root` is also exported for dependents that predate the keys above. It names a
+directory containing the build. It is the output root when built from source, 
+or the install prefix for a pre-installed AWS-LC.
+
+`link_kind` is `static` or `dylib`, usable directly as the `<kind>` in a
+`cargo:rustc-link-lib=<kind>=<name>` directive.
+
+`system_libs` is a comma-separated (possibly empty) list of additional system
+libraries AWS-LC requires; a build script linking the static `libcrypto_path`
+artifact must link these too. On `*-windows-gnu` it is `bcrypt`, which MinGW/GCC
+does not pick up from AWS-LC's `#pragma comment(lib, "bcrypt.lib")`.
+
+On Windows, `libcrypto_path` and `libssl_path` refer to the link-time artifact
+-- for dynamic builds this is the import library (`*.lib` for MSVC,
+`lib*.dll.a` for MinGW), not the runtime DLL. For builds from source the DLL is
+placed alongside the import library in `libdir`; when linking against a
+pre-installed AWS-LC (`AWS_LC_SYS_SYSTEM_DIR`) the DLL follows the CMake
+install layout and lives in `bin/` instead.
+
 ## Build Support
 
 This crate pulls in the source code of AWS-LC to build with it. Bindings for popular platforms are pre-generated.
@@ -81,7 +108,16 @@ environment variables and pkg-config metadata, and links it if found; otherwise
 it falls back to building the bundled source.
 This makes the crate link against the AWS-LC provided by the surrounding
 environment (for example, the AWS-LC present in a build's dependency closure)
-with no extra configuration. Discovery order, highest precedence first:
+with no extra configuration.
+
+Paths selected by these variables or pkg-config are trusted build inputs. With
+the `fips` feature, validation may load and execute a candidate before adoption,
+including shared-library initialization and candidates later rejected. The
+probe runs only when the host can launch the target directly or through
+`CARGO_TARGET_<TRIPLE>_RUNNER`. To disable automatic detection, leave
+`AWS_LC_SYS_SYSTEM_DIR` unset and set `AWS_LC_SYS_USE_SYSTEM=0`.
+
+Discovery order, highest precedence first:
 
 1. `AWS_LC_SYS_SYSTEM_DIR` — explicit install prefix (above). Any problem with
    an explicit prefix is a hard error, never a silent fallback.
@@ -173,16 +209,39 @@ Bindings are resolved in this order:
    `bindings.rs`. A misconfigured path is a hard error.
 2. **`<install_dir>/share/rust/aws_lc_bindings.rs`** — populated by AWS-LC's
    CMake install when built with `-DGENERATE_RUST_BINDINGS=ON`
-   (AWS-LC v1.68.0+, see [aws-lc#2999](https://github.com/aws/aws-lc/pull/2999)).
+   (AWS-LC v1.68.0+ and FIPS 4.x v4.0.0+, see
+   [aws-lc#2999](https://github.com/aws/aws-lc/pull/2999) and
+   [aws-lc#3048](https://github.com/aws/aws-lc/pull/3048)).
 
 If neither is available the build fails with guidance on how to proceed.
 
 ### Version compatibility
 
-The installed AWS-LC version must be at least the minimum supported by this
-crate, independent of the bundled version. That floor is declared as the
-`MINIMUM_AWS_LC_VERSION` constant in `builder/system_library.rs`. To bypass this
-check (not recommended), set `AWS_LC_SYS_SYSTEM_SKIP_VERSION_CHECK=1`.
+The installed AWS-LC must be at least the minimum version below for the
+`aws-lc-rs` features in use. These floors are independent of the bundled
+version; each is declared by the named constant in `builder/system_library.rs`
+and proven by CI.
+
+| `aws-lc-rs` features | Minimum AWS-LC version | Declared by                       |
+|----------------------|------------------------|-----------------------------------|
+| default              | 4.2.0                  | `MINIMUM_AWS_LC_VERSION`          |
+| `unstable`           | 5.7.0                  | `MINIMUM_AWS_LC_VERSION_UNSTABLE` |
+
+The default floor admits both AWS-LC mainline (5.x) and the FIPS 4.x LTS branch
+(`fips-2025-09-12-lts`); AWS-LC's mainline and LTS version lines never overlap.
+System installs from the FIPS LTS branch are assumed to include all applicable
+security fixes.
+
+The `unstable` floor is higher because unstable APIs may depend on recent
+mainline releases that the LTS branch lacks (currently Keccak-256, added in
+AWS-LC v5.6.0). The v5.7.0 minimum also includes the `EVP_DecryptUpdate`
+output-boundary fix ([aws-lc#3460](https://github.com/aws/aws-lc/pull/3460)).
+An install that satisfies only the default floor is then rejected -- a hard
+error when selected via `AWS_LC_SYS_SYSTEM_DIR`, or skipped in favor of a
+source build when it was merely auto-detected.
+
+To bypass these checks (not recommended), set
+`AWS_LC_SYS_SYSTEM_SKIP_VERSION_CHECK=1`.
 
 ### Limitations
 
@@ -191,6 +250,44 @@ cover both `libcrypto` and `libssl`. AWS-LC's `-DGENERATE_RUST_BINDINGS=ON`
 produces such a combined file by default; if you supply your own bindings
 via `AWS_LC_SYS_SYSTEM_BINDINGS`, ensure they include the `ssl` symbols
 or you may get link errors when the `ssl` feature is on.
+
+## Optimizing for binary size
+
+When you build with `opt-level = "s"` or `opt-level = "z"` (Cargo's
+size-optimizing profiles), `aws-lc-sys` automatically applies compile-time
+defines that replace high-performance implementations with smaller generic
+equivalents. No configuration is needed -- set the opt-level in your
+`Cargo.toml` profile:
+
+```toml
+[profile.release]
+opt-level = "z"
+```
+
+On x86_64 Linux, this typically reduces the aws-lc footprint by ~60-70%.
+aarch64 sees a ~40% reduction. The effect is platform-dependent -- x86_64
+benefits most because disabling AVX-512 assembly removes large vectorized
+routines.
+
+Key properties:
+
+* **Automatic.** Triggered by `opt-level = "s"` or `"z"`.
+* **Overridable.** Set `AWS_LC_SYS_SMALL=1` to force the size-optimized
+  build regardless of opt-level, or `AWS_LC_SYS_SMALL=0` to prevent it
+  even when the opt-level would otherwise trigger it.
+* **Behavior-preserving.** All algorithms remain available; outputs are
+  identical.
+* **Performance trade-off.** Elliptic curve operations (ECDSA, ECDH) are
+  significantly slower due to the removal of precomputed tables -- expect
+  P-256 operations to be roughly 2-3x slower and P-384 roughly 3-6x
+  slower. Symmetric operations (AES-GCM, SHA) and RSA are largely
+  unaffected on aarch64; on x86_64 bulk throughput may decrease due to
+  the removal of AVX-512 code paths.
+* **Windows NASM.** Source-built NASM assembly honors the size-optimization
+  definitions. Prebuilt NASM objects cannot be reconfigured; install NASM
+  to obtain the full assembly size reduction on Windows.
+* **FIPS.** `aws-lc-fips-sys` never enables this automatically; it requires
+  an explicit `AWS_LC_FIPS_SYS_SMALL=1`. See its README for details.
 
 ## Build Prerequisites
 

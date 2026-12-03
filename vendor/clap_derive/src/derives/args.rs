@@ -77,6 +77,8 @@ pub(crate) fn gen_for_struct(
     let app_var = Ident::new("__clap_app", Span::call_site());
     let augmentation = gen_augment(fields, &app_var, item, false)?;
     let augmentation_update = gen_augment(fields, &app_var, item, true)?;
+    let initial_app_methods = item.initial_top_level_methods();
+    let final_app_methods = item.final_top_level_methods();
 
     let group_id = if item.skip_group() {
         quote!(None)
@@ -148,17 +150,22 @@ pub(crate) fn gen_for_struct(
             clippy::suspicious_else_formatting,
             clippy::almost_swapped,
             clippy::redundant_locals,
+            clippy::self_assignment,
         )]
         #[automatically_derived]
         impl #impl_generics clap::Args for #item_name #ty_generics #where_clause {
             fn group_id() -> Option<clap::Id> {
                 #group_id
             }
-            fn augment_args<'b>(#app_var: clap::Command) -> clap::Command {
-                #augmentation
+            fn augment_args<'b>(mut #app_var: clap::Command) -> clap::Command {
+                #app_var = #app_var #initial_app_methods;
+                #app_var = #augmentation;
+                #app_var #final_app_methods
             }
-            fn augment_args_for_update<'b>(#app_var: clap::Command) -> clap::Command {
-                #augmentation_update
+            fn augment_args_for_update<'b>(mut #app_var: clap::Command) -> clap::Command {
+                #app_var = #app_var #initial_app_methods;
+                #app_var = #augmentation_update;
+                #app_var #final_app_methods
             }
         }
     })
@@ -214,8 +221,8 @@ pub(crate) fn gen_augment(
                 };
 
                 Some(quote! {
-                    let #app_var = <#subcmd_type as clap::Subcommand>::augment_subcommands( #app_var );
-                    let #app_var = #app_var
+                    #app_var = <#subcmd_type as clap::Subcommand>::augment_subcommands( #app_var );
+                    #app_var = #app_var
                         #implicit_methods
                         #override_methods;
                 })
@@ -230,7 +237,7 @@ pub(crate) fn gen_augment(
                 let next_display_order = item.next_display_order();
                 let flatten_group_assert = if matches!(**ty, Ty::Option) {
                     quote_spanned! { kind.span()=>
-                        <#inner_type as clap::Args>::group_id().expect("cannot `#[flatten]` an `Option<Args>` with `#[group(skip)]`");
+                        let _ = <#inner_type as clap::Args>::group_id().expect("cannot `#[flatten]` an `Option<Args>` with `#[group(skip)]`");
                     }
                 } else {
                     quote! {}
@@ -238,18 +245,18 @@ pub(crate) fn gen_augment(
                 if override_required {
                     Some(quote_spanned! { kind.span()=>
                         #flatten_group_assert
-                        let #app_var = #app_var
+                        #app_var = #app_var
                             #next_help_heading
                             #next_display_order;
-                        let #app_var = <#inner_type as clap::Args>::augment_args_for_update(#app_var);
+                        #app_var = <#inner_type as clap::Args>::augment_args_for_update(#app_var);
                     })
                 } else {
                     Some(quote_spanned! { kind.span()=>
                         #flatten_group_assert
-                        let #app_var = #app_var
+                        #app_var = #app_var
                             #next_help_heading
                             #next_display_order;
-                        let #app_var = <#inner_type as clap::Args>::augment_args(#app_var);
+                        #app_var = <#inner_type as clap::Args>::augment_args(#app_var);
                     })
                 }
             }
@@ -354,17 +361,17 @@ pub(crate) fn gen_augment(
                 };
 
                 Some(quote_spanned! { field.span()=>
-                    let #app_var = #app_var.arg({
+                    #app_var = #app_var.arg({
                         #deprecations
 
                         #[allow(deprecated)]
-                        let arg = clap::Arg::new(#id)
+                        let mut arg = clap::Arg::new(#id)
                             #implicit_methods;
 
-                        let arg = arg
+                        arg = arg
                             #explicit_methods;
 
-                        let arg = arg
+                        arg = arg
                             #override_methods;
 
                         arg
@@ -380,8 +387,6 @@ pub(crate) fn gen_augment(
     } else {
         quote!()
     };
-    let initial_app_methods = parent_item.initial_top_level_methods();
-    let final_app_methods = parent_item.final_top_level_methods();
     let group_app_methods = if parent_item.skip_group() {
         quote!()
     } else {
@@ -431,12 +436,11 @@ pub(crate) fn gen_augment(
     };
     Ok(quote! {{
         #deprecations
-        let #app_var = #app_var
-            #initial_app_methods
+        #app_var = #app_var
             #group_app_methods
             ;
         #( #args )*
-        #app_var #final_app_methods
+        #app_var
     }})
 }
 

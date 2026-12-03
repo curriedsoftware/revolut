@@ -17,6 +17,7 @@ use std::process::Command;
 use std::sync::OnceLock;
 use std::{env, fmt};
 
+use binding_names::strip_binding_link_prefixes;
 use cc_builder::CcBuilder;
 use cmake_builder::CmakeBuilder;
 use system_library::SystemLib;
@@ -73,6 +74,7 @@ const OSSL_CONF_DEFINES: &[&str] = &[
     "OPENSSL_NO_WHIRLPOOL",
 ];
 
+mod binding_names;
 mod cc_builder;
 mod cmake_builder;
 mod fips_probe;
@@ -127,7 +129,7 @@ pub(crate) fn is_fips_build() -> bool {
     is_fips_crate() || cfg!(feature = "fips")
 }
 
-fn is_fips_crate() -> bool {
+pub(crate) fn is_fips_crate() -> bool {
     crate_name().contains("fips")
 }
 
@@ -141,6 +143,11 @@ fn is_prebuilt_nasm() -> bool {
 
 fn is_disable_prebuilt_nasm() -> bool {
     is_fips_build() || env::var("CARGO_FEATURE_DISABLE_PREBUILT_NASM").is_ok()
+}
+
+/// Whether the `unstable` feature (forwarded from aws-lc-rs) is enabled.
+pub(crate) fn is_unstable() -> bool {
+    env::var("CARGO_FEATURE_UNSTABLE").is_ok()
 }
 
 pub(crate) fn get_aws_lc_include_path(manifest_dir: &Path) -> PathBuf {
@@ -342,6 +349,23 @@ impl OutputLibType {
             Self::Dynamic => "dynamic",
         }
     }
+
+    /// Returns the platform-specific filename for a library named `name`.
+    ///
+    /// On MSVC a static archive and a DLL import library are both `{name}.lib`,
+    /// so both linkages return the same name; `system_library::probe_lib`
+    /// disambiguates them via a sibling `../bin/{name}.dll`.
+    fn library_filename(self, name: &str) -> String {
+        match (target_os().as_str(), target_env().as_str(), self) {
+            ("windows", "msvc", _) => format!("{name}.lib"),
+            ("windows", _, Self::Dynamic) => format!("lib{name}.dll.a"),
+            ("macos" | "ios" | "tvos" | "watchos" | "visionos", _, Self::Dynamic) => {
+                format!("lib{name}.dylib")
+            }
+            (_, _, Self::Dynamic) => format!("lib{name}.so"),
+            (_, _, Self::Static) => format!("lib{name}.a"),
+        }
+    }
 }
 
 impl OutputLib {
@@ -368,32 +392,10 @@ fn prefix_string() -> String {
     )
 }
 
-fn target_has_prefixed_symbols() -> bool {
-    target_vendor() == "apple" || (target_arch() == "x86" && target_os() == "windows")
-}
-
-fn is_cranelift_backend() -> bool {
-    // CARGO_ENCODED_RUSTFLAGS contains flags separated by 0x1f (ASCII Unit Separator)
-    if let Some(rustflags) = optional_env("CARGO_ENCODED_RUSTFLAGS") {
-        for flag in rustflags.split('\x1f') {
-            if flag.contains("codegen-backend") && flag.contains("cranelift") {
-                return true;
-            }
-        }
-    }
-    false
-}
-
-fn target_chokes_on_u1() -> bool {
-    target_arch() == "mips" || target_arch() == "mips64" || is_cranelift_backend()
-}
-
 #[cfg(any(feature = "bindgen", feature = "fips"))]
 fn target_platform_prefix(name: &str) -> String {
     if is_all_bindings() {
         format!("{}_{}", effective_target().replace('-', "_"), name)
-    } else if target_has_prefixed_symbols() {
-        format!("universal_prefixed_{}", name.replace('-', "_"))
     } else {
         format!("universal_{}", name.replace('-', "_"))
     }
@@ -459,16 +461,14 @@ fn generate_bindings(manifest_dir: &Path, prefix: &Option<String>, bindings_path
         disable_prelude: true,
     };
 
-    let bindings = sys_bindgen::generate_bindings(manifest_dir, &options);
-
-    bindings
-        .write(Box::new(std::fs::File::create(bindings_path).unwrap()))
+    let bindings = sys_bindgen::generate_bindings(manifest_dir, &options).to_string();
+    std::fs::write(bindings_path, strip_binding_link_prefixes(&bindings))
         .expect("written bindings");
 }
 
 #[cfg(any(feature = "bindgen", feature = "fips"))]
 fn generate_src_bindings(manifest_dir: &Path, prefix: &Option<String>, src_bindings_path: &Path) {
-    sys_bindgen::generate_bindings(
+    let bindings = sys_bindgen::generate_bindings(
         manifest_dir,
         &BindingOptions {
             build_prefix: prefix.clone(),
@@ -476,8 +476,9 @@ fn generate_src_bindings(manifest_dir: &Path, prefix: &Option<String>, src_bindi
             ..Default::default()
         },
     )
-    .write_to_file(src_bindings_path)
-    .expect("write bindings");
+    .to_string();
+    std::fs::write(src_bindings_path, strip_binding_link_prefixes(&bindings))
+        .expect("write bindings");
 }
 
 pub(crate) fn emit_rustc_cfg(cfg: &str) {
@@ -603,7 +604,63 @@ pub(crate) fn out_dir() -> PathBuf {
     out
 }
 
-/// On Windows, convert a path to its 8.3 short form to avoid MAX_PATH (260 char) limits
+/// Copies `src` over `dest`, leaving the copy writable.
+///
+/// `fs::copy` propagates the source's permission bits, so copying out of a
+/// read-only location (the Nix store, say) would otherwise leave a read-only
+/// file that the next overwrite cannot open (aws/aws-lc-rs#1193).
+pub(crate) fn copy_writable(src: &Path, dest: &Path) -> Result<(), String> {
+    // Removal needs write permission on the directory, overwriting in place on
+    // the file; try both.
+    if remove_existing(dest).is_err() {
+        grant_write_permission(dest);
+    }
+    std::fs::copy(src, dest).map_err(|e| {
+        format!(
+            "Failed to copy {} to {}: {e}",
+            src.display(),
+            dest.display()
+        )
+    })?;
+    // nasm -o and bindgen write these same paths without clearing read-only first.
+    grant_write_permission(dest);
+    Ok(())
+}
+
+fn remove_existing(path: &Path) -> std::io::Result<()> {
+    // Only Windows refuses to remove a read-only file -- through at least Rust
+    // 1.85; std fixed it by 1.90, but our MSRV is 1.71.
+    #[cfg(windows)]
+    grant_write_permission(path);
+    match std::fs::remove_file(path) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        result => result,
+    }
+}
+
+fn grant_write_permission(path: &Path) {
+    let Ok(metadata) = std::fs::metadata(path) else {
+        return;
+    };
+    let mut permissions = metadata.permissions();
+    if !permissions.readonly() {
+        return;
+    }
+    #[cfg(unix)]
+    {
+        // `set_readonly(false)` would widen this to 0o666.
+        use std::os::unix::fs::PermissionsExt;
+        permissions.set_mode(permissions.mode() | 0o200);
+    }
+    #[cfg(windows)]
+    {
+        #[allow(clippy::permissions_set_readonly_false)]
+        permissions.set_readonly(false);
+    }
+    let _ = std::fs::set_permissions(path, permissions);
+}
+
+/// On Windows, convert a path to its 8.3 short form to avoid `MAX_PATH` (260 char) limits
 /// when cl.exe is invoked with deeply nested source trees (e.g. Bazel runfiles).
 #[cfg(windows)]
 fn to_short_path(path: &Path) -> PathBuf {
@@ -615,6 +672,7 @@ fn to_short_path(path: &Path) -> PathBuf {
             cchBuffer: u32,
         ) -> u32;
     }
+    const MAX_PATH: usize = 260;
     let wide: Vec<u16> = path
         .as_os_str()
         .encode_wide()
@@ -632,14 +690,12 @@ fn to_short_path(path: &Path) -> PathBuf {
     buf.truncate(result as usize);
     let short_path = PathBuf::from(std::ffi::OsString::from_wide(&buf));
 
-    const MAX_PATH: usize = 260;
     let original_len = wide.len() - 1;
     if original_len >= MAX_PATH && (result as usize) >= MAX_PATH {
         emit_warning(format!(
-            "Path length ({}) exceeds MAX_PATH ({}) and 8.3 short name conversion was ineffective. \
-             8.3 short names may be disabled on this volume. \
-             See: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-8dot3name",
-            original_len, MAX_PATH,
+            "Path length ({original_len}) exceeds MAX_PATH ({MAX_PATH}) and 8.3 short name \
+             conversion was ineffective. 8.3 short names may be disabled on this volume. \
+             See: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-8dot3name"
         ));
     }
 
@@ -775,9 +831,9 @@ static mut SYS_NO_ASM: bool = false;
 static mut SYS_PREBUILT_NASM: Option<bool> = None;
 static mut SYS_CMAKE_BUILDER: Option<bool> = None;
 static mut SYS_NO_PREGENERATED_SRC: bool = false;
+static mut SYS_SMALL: Option<bool> = None;
 static mut SYS_EFFECTIVE_TARGET: String = String::new();
 static mut SYS_NO_JITTER_ENTROPY: Option<bool> = None;
-static mut SYS_NO_U1_BINDINGS: Option<bool> = None;
 static mut SYS_INCLUDES: Option<Vec<PathBuf>> = None;
 static mut SYS_SANITIZER: Option<String> = None;
 static mut SYS_LINK_WHOLE_ARCHIVE: bool = false;
@@ -799,9 +855,9 @@ fn initialize() {
         SYS_C_STD = CStdRequested::from_env();
         SYS_CMAKE_BUILDER = env_crate_var_to_bool("CMAKE_BUILDER");
         SYS_NO_PREGENERATED_SRC = env_crate_var_to_bool("NO_PREGENERATED_SRC").unwrap_or(false);
+        SYS_SMALL = env_crate_var_to_bool("SMALL");
         SYS_EFFECTIVE_TARGET = optional_env_crate_target("EFFECTIVE_TARGET").unwrap_or_default();
         SYS_NO_JITTER_ENTROPY = env_crate_var_to_bool("NO_JITTER_ENTROPY");
-        SYS_NO_U1_BINDINGS = env_crate_var_to_bool("NO_U1_BINDINGS");
         SYS_INCLUDES =
             optional_env_crate_target("INCLUDES").map(|v| std::env::split_paths(&v).collect());
         SYS_SANITIZER = optional_env_crate_target("SANITIZER").map(|v| v.to_lowercase());
@@ -819,15 +875,20 @@ fn initialize() {
         "aws-lc-fips-sys requires 'fips' feature to be enabled.",
     );
 
+    // Emitted here because is_small() is called multiple times per build.
+    if is_fips_crate() && is_small() {
+        emit_warning(
+            "OPENSSL_SMALL is being applied to a FIPS build. \
+             This changes the compiled module and may affect FIPS validation status. \
+             Consult your compliance requirements before shipping this configuration.",
+        );
+    }
+
     if !is_external_bindgen_requested().unwrap_or(false)
         && (is_pregenerating_bindings() || !has_bindgen_feature())
         && !cfg!(feature = "ssl")
     {
         if is_all_bindings() {
-            assert!(
-                use_no_u1_bindings() != Some(true),
-                "Bindgen currently cannot generate prefixed bindings w/o the \\x01 prefix.",
-            );
             let target = effective_target();
             let supported_platform = match (is_fips_crate(), target.as_str()) {
                 (
@@ -858,24 +919,7 @@ fn initialize() {
                 }
             }
         } else if !is_fips_crate() {
-            if use_no_u1_bindings() == Some(true)
-                || (target_chokes_on_u1() && use_no_u1_bindings().is_none())
-            {
-                if is_cranelift_backend() {
-                    emit_warning(
-                        "Cranelift codegen backend detected. Using universal_no_u1 bindings.",
-                    );
-                }
-                if target_has_prefixed_symbols() {
-                    emit_rustc_cfg("universal-no-u1-prefixed");
-                } else {
-                    emit_rustc_cfg("universal-no-u1");
-                }
-            } else if target_has_prefixed_symbols() {
-                emit_rustc_cfg("universal-prefixed");
-            } else {
-                emit_rustc_cfg("universal");
-            }
+            emit_rustc_cfg("universal");
             unsafe {
                 PREGENERATED = true;
             }
@@ -917,6 +961,20 @@ fn is_external_bindgen_requested() -> Option<bool> {
 
 fn is_no_asm() -> bool {
     unsafe { SYS_NO_ASM }
+}
+
+pub(crate) fn is_small() -> bool {
+    // An explicit setting takes precedence over opt-level detection.
+    if let Some(explicit) = unsafe { SYS_SMALL } {
+        return explicit;
+    }
+    // aws-lc-fips-sys tracks a certification-track FIPS module whose exact shape
+    // matters: size optimization requires an explicit AWS_LC_FIPS_SYS_SMALL=1.
+    // Mainline FIPS-mode builds (`fips` feature) use normal opt-level detection.
+    if is_fips_crate() {
+        return false;
+    }
+    matches!(cargo_env("OPT_LEVEL").as_str(), "z" | "s")
 }
 
 #[allow(static_mut_refs)]
@@ -1050,10 +1108,6 @@ fn probe_apple_core_services() -> bool {
     available
 }
 
-fn use_no_u1_bindings() -> Option<bool> {
-    unsafe { SYS_NO_U1_BINDINGS }
-}
-
 // Per the cc-rs convention, `TARGET_*` vars apply only when cross-compiling and
 // `HOST_*` vars only to native builds. This keeps cross-target flags out of the
 // host build when this crate is compiled for both in one cargo invocation
@@ -1075,6 +1129,18 @@ fn get_crate_cxx() -> Option<String> {
         optional_env_optional_crate_target("HOST_CXX")
     };
     host_or_target.or(optional_env_optional_crate_target("CXX"))
+}
+
+/// Exports the crate's compiler selection (e.g. `AWS_LC_SYS_CC`) as the
+/// target-specific `CC`/`CXX` that cc reads. Each `cc::Build` caches its env
+/// reads, so this must run before a builder's first compiler lookup.
+fn export_crate_compilers() {
+    if let Some(cc) = get_crate_cc() {
+        set_env_for_target("CC", &cc);
+    }
+    if let Some(cxx) = get_crate_cxx() {
+        set_env_for_target("CXX", &cxx);
+    }
 }
 
 fn get_crate_cflags() -> Option<String> {
@@ -1188,9 +1254,6 @@ fn prepare_cargo_cfg() {
         println!("cargo:rustc-check-cfg=cfg(x86_64_unknown_linux_gnu)");
         println!("cargo:rustc-check-cfg=cfg(x86_64_unknown_linux_musl)");
         println!("cargo:rustc-check-cfg=cfg(universal)");
-        println!("cargo:rustc-check-cfg=cfg(universal_no_u1)");
-        println!("cargo:rustc-check-cfg=cfg(universal_no_u1_prefixed)");
-        println!("cargo:rustc-check-cfg=cfg(universal_prefixed)");
     }
 }
 
@@ -1220,9 +1283,19 @@ fn handle_bindgen(_manifest_dir: &Path, _prefix: &Option<String>) -> bool {
     false
 }
 
-fn canonicalized_manifest_dir() -> PathBuf {
-    let manifest_dir = current_dir();
-    let manifest_dir = dunce::canonicalize(Path::new(&manifest_dir)).unwrap();
+/// Uses `CARGO_MANIFEST_DIR` verbatim (symlinks unresolved) on non-Windows hosts.
+/// cc-rs derives object names by stripping the raw `CARGO_MANIFEST_DIR` prefix before
+/// hashing each source's dirname; symlink-resolved paths defeat that strip, embedding
+/// the absolute build path in archive member names and making the library
+/// non-reproducible. Windows canonicalizes and shortens to 8.3 form for `MAX_PATH`.
+fn manifest_dir() -> PathBuf {
+    #[cfg(not(windows))]
+    if let Some(dir) = std::env::var_os("CARGO_MANIFEST_DIR").map(PathBuf::from) {
+        if dir.is_absolute() {
+            return dir;
+        }
+    }
+    let manifest_dir = dunce::canonicalize(current_dir()).unwrap();
     #[cfg(windows)]
     let manifest_dir = to_short_path(&manifest_dir);
     manifest_dir
@@ -1269,7 +1342,7 @@ fn main() {
     initialize();
     prepare_cargo_cfg();
 
-    let manifest_dir = canonicalized_manifest_dir();
+    let manifest_dir = manifest_dir();
 
     let prefix = (!is_no_prefix()).then(prefix_string);
 
@@ -1300,10 +1373,6 @@ fn main() {
             bindings_available = true;
         }
     } else if is_bindgen_required() {
-        assert!(
-            use_no_u1_bindings() != Some(true),
-            "Bindgen currently cannot generate prefixed bindings w/o the \\x01 prefix.",
-        );
         emit_warning("######");
         emit_warning(
             "If bindgen is unable to locate a header file, use the \
@@ -1336,10 +1405,6 @@ fn main() {
                 "External bindgen required, but external bindgen unable to produce SSL bindings.",
             );
         } else {
-            assert!(
-                use_no_u1_bindings() != Some(true),
-                "Bindgen currently cannot generate prefixed bindings w/o the \\x01 prefix.",
-            );
             let gen_bindings_path = out_dir().join("bindings.rs");
             let result = invoke_external_bindgen(&manifest_dir, &prefix, &gen_bindings_path);
             match result {
@@ -1370,33 +1435,102 @@ fn main() {
 /// Emits the shared post-build cargo metadata for source-based builders
 /// (`CMake` and CC). This sets up include paths, exports library and
 /// configuration names for downstream crates, and registers rerun triggers.
-pub(crate) fn emit_source_build_metadata(manifest_dir: &Path) {
+pub(crate) fn emit_source_build_metadata(manifest_dir: &Path, build_prefix: &Option<String>) {
     // Only aws-lc-fips-sys consumes the generated FIPS-version constant; a
     // FIPS-flavored aws-lc-sys build reports a module version of 0.
     if is_fips_crate() {
         system_library::emit_fips_version(&get_aws_lc_include_path(manifest_dir)).unwrap();
     }
 
-    // MinGW/GCC ignores `#pragma comment(lib, "bcrypt.lib")`, so we must
-    // link explicitly. The upstream CMakeLists.txt forces _WIN32_WINNT_WIN7
-    // for MINGW+GCC, activating the BCryptGenRandom codepath.
-    // See: https://github.com/aws/aws-lc/pull/3239
-    if target().contains("-windows-gnu") {
-        println!("cargo:rustc-link-lib=bcrypt");
-    }
+    emit_system_libs_metadata();
 
     println!(
         "cargo:include={}",
         setup_include_paths(&out_dir(), manifest_dir).display()
     );
 
-    // export the artifact names
-    println!("cargo:libcrypto={}_crypto", prefix_string());
+    // Derive the artifact names from `build_prefix`, not `prefix_string()`:
+    // with `AWS_LC_SYS_NO_PREFIX` set the libraries are built unprefixed.
+    println!(
+        "cargo:libcrypto={}",
+        OutputLib::Crypto.libname(build_prefix)
+    );
     if cfg!(feature = "ssl") {
-        println!("cargo:libssl={}_ssl", prefix_string());
+        println!("cargo:libssl={}", OutputLib::Ssl.libname(build_prefix));
     }
 
     println!("cargo:rerun-if-changed=aws-lc/");
+}
+
+/// System libraries that AWS-LC itself requires, beyond its own artifacts.
+///
+/// The `-windows-gnu` match also covers `-windows-gnullvm` (same MinGW ABI).
+fn required_system_libs(target: &str) -> Vec<&'static str> {
+    let mut libs = Vec::new();
+
+    // MinGW/GCC ignores `#pragma comment(lib, "bcrypt.lib")`, so we must
+    // link explicitly. The upstream CMakeLists.txt forces _WIN32_WINNT_WIN7
+    // for MINGW+GCC, activating the BCryptGenRandom codepath.
+    // See: https://github.com/aws/aws-lc/pull/3239
+    if target.contains("-windows-gnu") {
+        libs.push("bcrypt");
+    }
+
+    libs
+}
+
+/// Links the system libraries AWS-LC needs and exports the same list as
+/// `system_libs`, so the directives and the metadata cannot drift. Consumers
+/// cannot infer these from the artifact paths, and Cargo only propagates our
+/// directives to crates that link the sys crate's rlib.
+pub(crate) fn emit_system_libs_metadata() {
+    let libs = required_system_libs(&target());
+    for lib in &libs {
+        println!("cargo:rustc-link-lib={lib}");
+    }
+    println!("cargo:system_libs={}", libs.join(","));
+}
+
+/// Exports stable, absolute native-library locations for downstream build
+/// scripts that need to compile additional C code against this AWS-LC build.
+///
+/// The artifact filenames are predicted from the target platform and link
+/// kind, so a wrong prediction is possible on configurations we don't
+/// exercise. If a predicted artifact is missing, the corresponding `*_path`
+/// key is skipped (with a warning) rather than failing the build; the
+/// `links-testing` crate asserts these exports are present for every
+/// configuration covered by CI.
+pub(crate) fn emit_source_library_metadata(
+    lib_dir: &Path,
+    output_lib_type: OutputLibType,
+    build_prefix: &Option<String>,
+) {
+    println!("cargo:libdir={}", lib_dir.display());
+    println!("cargo:link_kind={}", output_lib_type.rust_lib_type());
+
+    let crypto_path =
+        lib_dir.join(output_lib_type.library_filename(&OutputLib::Crypto.libname(build_prefix)));
+    if crypto_path.is_file() {
+        println!("cargo:libcrypto_path={}", crypto_path.display());
+    } else {
+        emit_warning(format!(
+            "AWS-LC libcrypto artifact not found: {}; not exporting libcrypto_path",
+            crypto_path.display()
+        ));
+    }
+
+    if cfg!(feature = "ssl") {
+        let ssl_path =
+            lib_dir.join(output_lib_type.library_filename(&OutputLib::Ssl.libname(build_prefix)));
+        if ssl_path.is_file() {
+            println!("cargo:libssl_path={}", ssl_path.display());
+        } else {
+            emit_warning(format!(
+                "AWS-LC libssl artifact not found: {}; not exporting libssl_path",
+                ssl_path.display()
+            ));
+        }
+    }
 }
 
 fn setup_include_paths(out_dir: &Path, manifest_dir: &Path) -> PathBuf {
@@ -1417,9 +1551,9 @@ fn setup_include_paths(out_dir: &Path, manifest_dir: &Path) -> PathBuf {
     for path in include_paths {
         for child in std::fs::read_dir(path).into_iter().flatten().flatten() {
             if child.path().is_file() {
-                std::fs::copy(
-                    child.path(),
-                    include_dir.join(child.path().file_name().unwrap()),
+                copy_writable(
+                    &child.path(),
+                    &include_dir.join(child.path().file_name().unwrap()),
                 )
                 .expect("Failed to copy include file during build setup");
                 continue;
@@ -1514,7 +1648,7 @@ const PRELUDE: &str = r"
     clippy::doc_markdown,
     clippy::missing_safety_doc,
     clippy::must_use_candidate,
-    clippy::not_unsafe_ptr_arg_deref,
+    clippy::possible_missing_else,
     clippy::ptr_as_ptr,
     clippy::ptr_offset_with_cast,
     clippy::pub_underscore_fields,
@@ -1626,6 +1760,10 @@ fn invoke_external_bindgen(
             result.stderr.as_ref()
         ));
     }
+    let bindings = std::fs::read_to_string(gen_bindings_path)
+        .map_err(|err| format!("Unable to read generated bindings: {err}"))?;
+    std::fs::write(gen_bindings_path, strip_binding_link_prefixes(&bindings))
+        .map_err(|err| format!("Unable to write normalized bindings: {err}"))?;
     Ok(())
 }
 
@@ -1725,6 +1863,46 @@ mod tests {
         assert_eq!(parse_to_bool("invalid"), None);
         assert_eq!(parse_to_bool("maybe"), None);
         assert_eq!(parse_to_bool("   "), None);
+    }
+
+    // -------------------------------------------------------------------------
+    // required_system_libs tests
+    // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_required_system_libs_mingw_targets_need_bcrypt() {
+        for target in [
+            "x86_64-pc-windows-gnu",
+            "i686-pc-windows-gnu",
+            // gnullvm shares the MinGW ABI, and the substring match covers it.
+            "aarch64-pc-windows-gnullvm",
+        ] {
+            assert_eq!(
+                required_system_libs(target),
+                ["bcrypt"],
+                "expected bcrypt for {target}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_required_system_libs_empty_elsewhere() {
+        for target in [
+            // MSVC gets bcrypt via `#pragma comment(lib, ...)`.
+            "x86_64-pc-windows-msvc",
+            "aarch64-pc-windows-msvc",
+            "aarch64-apple-darwin",
+            // Must not be confused by the unrelated `-gnu` environment.
+            "x86_64-unknown-linux-gnu",
+            "aarch64-unknown-linux-musl",
+            "aarch64-linux-android",
+        ] {
+            assert!(
+                required_system_libs(target).is_empty(),
+                "unexpected system libs for {target}: {:?}",
+                required_system_libs(target)
+            );
+        }
     }
 
     // -------------------------------------------------------------------------

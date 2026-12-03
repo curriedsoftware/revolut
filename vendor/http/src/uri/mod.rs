@@ -25,7 +25,7 @@
 use crate::byte_str::ByteStr;
 use std::convert::TryFrom;
 
-use bytes::Bytes;
+use bytes::{Buf, Bytes};
 
 use std::error::Error;
 use std::fmt;
@@ -825,16 +825,15 @@ fn parse_full(mut s: Bytes) -> Result<Uri, InvalidUri> {
     let scheme = match Scheme2::parse(&s[..])? {
         Scheme2::None => Scheme2::None,
         Scheme2::Standard(p) => {
-            // TODO: use truncate
-            let _ = s.split_to(p.len() + 3);
+            s.advance(p.len() + 3);
             Scheme2::Standard(p)
         }
         Scheme2::Other(n) => {
             // Grab the protocol
             let mut scheme = s.split_to(n + 3);
 
-            // Strip ://, TODO: truncate
-            let _ = scheme.split_off(n);
+            // Strip ://
+            scheme.truncate(n);
 
             // Allocate the ByteStr
             let val = unsafe { ByteStr::from_utf8_unchecked(scheme) };
@@ -1032,17 +1031,23 @@ impl Default for Uri {
 impl fmt::Display for Uri {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if let Some(scheme) = self.scheme() {
-            write!(f, "{}://", scheme)?;
+            f.write_str(scheme.as_str())?;
+            f.write_str("://")?;
         }
 
         if let Some(authority) = self.authority() {
-            write!(f, "{}", authority)?;
+            f.write_str(authority.as_str())?;
         }
 
-        write!(f, "{}", self.path())?;
+        // RFC 9112 3.2.4: the absolute-form of an asterisk-form target has an
+        // empty path. Writing the `*` would make it part of the authority.
+        if self.authority().is_none() || self.path() != "*" {
+            f.write_str(self.path())?;
+        }
 
         if let Some(query) = self.query() {
-            write!(f, "?{}", query)?;
+            f.write_str("?")?;
+            f.write_str(query)?;
         }
 
         Ok(())
@@ -1068,6 +1073,10 @@ impl From<ErrorKind> for InvalidUriParts {
 }
 
 impl InvalidUri {
+    pub(crate) fn is_empty(&self) -> bool {
+        self.0 == ErrorKind::Empty
+    }
+
     fn s(&self) -> &str {
         match self.0 {
             ErrorKind::InvalidUriChar => "invalid uri character",

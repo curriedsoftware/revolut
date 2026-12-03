@@ -16,7 +16,7 @@ pub(crate) fn bind_addr(address: &SocketAddr) -> io::Result<net::UnixListener> {
     let (unix_address, addrlen) = unix_addr(address);
     let sockaddr = &unix_address as *const libc::sockaddr_un as *const libc::sockaddr;
     syscall!(bind(fd, sockaddr, addrlen))?;
-    // Use the same backlog value as the standard libary.
+    // Use the same backlog value as the standard library.
     // <https://github.com/rust-lang/rust/blob/0028f344ce9f64766259577c998a1959ca1f6a0b/library/std/src/os/unix/net/listener.rs#L75-L106>
 
     #[cfg(any(
@@ -64,6 +64,7 @@ pub(crate) fn accept(listener: &net::UnixListener) -> io::Result<(UnixStream, So
 
     #[cfg(not(any(
         target_os = "aix",
+        target_os = "emscripten",
         target_os = "haiku",
         target_os = "ios",
         target_os = "macos",
@@ -91,8 +92,10 @@ pub(crate) fn accept(listener: &net::UnixListener) -> io::Result<(UnixStream, So
         .map(|socket| unsafe { net::UnixStream::from_raw_fd(socket) })
     };
 
+    // Emscripten's `accept4(2)` ignores its flags argument.
     #[cfg(any(
         target_os = "aix",
+        target_os = "emscripten",
         target_os = "haiku",
         target_os = "ios",
         target_os = "macos",
@@ -116,12 +119,13 @@ pub(crate) fn accept(listener: &net::UnixListener) -> io::Result<(UnixStream, So
         // Ensure the socket is closed if either of the `fcntl` calls
         // error below.
         let s = unsafe { net::UnixStream::from_raw_fd(socket) };
-        #[cfg(not(any(target_os = "espidf", target_os = "vita")))]
+        #[cfg(not(any(target_os = "emscripten", target_os = "espidf", target_os = "vita")))]
         syscall!(fcntl(socket, libc::F_SETFD, libc::FD_CLOEXEC))?;
 
         // See https://github.com/tokio-rs/mio/issues/1450
         #[cfg(any(
             all(target_arch = "x86", target_os = "android"),
+            target_os = "emscripten",
             target_os = "espidf",
             target_os = "vita",
             target_os = "nto",

@@ -13,9 +13,9 @@ use super::hs;
 #[cfg(feature = "std")]
 use crate::WantsVerifier;
 use crate::builder::ConfigBuilder;
-use crate::common_state::{CommonState, Side};
 #[cfg(feature = "std")]
-use crate::common_state::{Protocol, State};
+use crate::common_state::State;
+use crate::common_state::{CommonState, Protocol, Side};
 use crate::conn::{ConnectionCommon, ConnectionCore, UnbufferedConnectionCommon};
 #[cfg(doc)]
 use crate::crypto;
@@ -544,6 +544,49 @@ impl ServerConfig {
         }
     }
 
+    /// Check that this configuration can be used for QUIC connections.
+    ///
+    /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
+    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. It also requires a
+    /// QUIC-compatible `TLS13_AES_128_GCM_SHA256` to protect initial packets
+    /// (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>). These are the
+    /// same checks made when creating a QUIC server connection.
+    pub fn check_quic(&self) -> Result<(), Error> {
+        if !self.supports_version(ProtocolVersion::TLSv1_3, Protocol::Quic) {
+            return Err(Error::General(
+                "TLS 1.3 support is required for QUIC".into(),
+            ));
+        }
+
+        if !self.supports_protocol(Protocol::Quic) {
+            return Err(Error::General(
+                "at least one ciphersuite must support QUIC".into(),
+            ));
+        }
+
+        if !self
+            .provider
+            .cipher_suites
+            .iter()
+            .any(|cs| {
+                cs.suite() == CipherSuite::TLS13_AES_128_GCM_SHA256
+                    && cs.usable_for_protocol(Protocol::Quic)
+            })
+        {
+            return Err(Error::General(
+                "a QUIC-compatible TLS13_AES_128_GCM_SHA256 is required for initial packets".into(),
+            ));
+        }
+
+        if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
+            return Err(Error::General(
+                "QUIC sessions must set a max early data of 0 or 2^32-1".into(),
+            ));
+        }
+
+        Ok(())
+    }
+
     /// Return `true` if connections made with this `ServerConfig` will
     /// operate in FIPS mode.
     ///
@@ -570,16 +613,16 @@ impl ServerConfig {
     /// We support a given TLS version if it's quoted in the configured
     /// versions *and* at least one ciphersuite for this version is
     /// also configured.
-    pub(crate) fn supports_version(&self, v: ProtocolVersion) -> bool {
+    pub(crate) fn supports_version(&self, v: ProtocolVersion, protocol: Protocol) -> bool {
         self.versions.contains(v)
             && self
                 .provider
                 .cipher_suites
                 .iter()
                 .any(|cs| cs.version().version == v)
+            && protocol.supports_version(v)
     }
 
-    #[cfg(feature = "std")]
     pub(crate) fn supports_protocol(&self, proto: Protocol) -> bool {
         self.provider
             .cipher_suites

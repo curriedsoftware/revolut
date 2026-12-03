@@ -19,16 +19,16 @@ mod win_x86_64;
 
 use crate::nasm_builder::NasmBuilder;
 use crate::{
-    cargo_env, compiler_is_cl_like, emit_warning, env_var_to_bool, execute_command, find_clang_cl,
-    get_crate_cc, get_crate_cflags, get_crate_cxx, is_cross_compiling, is_link_whole_archive,
-    is_no_asm, out_dir, requested_c_std, set_env_for_target, should_build_jitter_entropy, target,
-    target_arch, target_env, target_is_msvc, target_os, target_vendor, CStdRequested, EnvGuard,
-    OutputLibType,
+    cargo_env, compiler_is_cl_like, emit_warning, env_var_to_bool, execute_command,
+    export_crate_compilers, find_clang_cl, get_crate_cc, get_crate_cflags, is_cross_compiling,
+    is_link_whole_archive, is_no_asm, is_small, out_dir, requested_c_std, set_env_for_target,
+    should_build_jitter_entropy, target, target_arch, target_env, target_is_msvc, target_os,
+    target_vendor, use_prebuilt_nasm, CStdRequested, EnvGuard, OutputLibType,
 };
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::env;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 #[non_exhaustive]
 #[derive(PartialEq, Eq)]
@@ -42,6 +42,8 @@ pub(crate) struct CcBuilder {
     build_prefix: Option<String>,
     output_lib_type: OutputLibType,
     compiler_features: Cell<Vec<CompilerFeature>>,
+    /// Never used itself; see [`CcBuilder::new_build`].
+    build_template: cc::Build,
 }
 
 use std::fs;
@@ -93,6 +95,7 @@ fn identify_sources() -> Vec<&'static str> {
 }
 
 #[allow(clippy::upper_case_acronyms)]
+#[derive(Debug, PartialEq, Eq)]
 pub(crate) enum BuildOption {
     STD(String),
     FLAG(String),
@@ -170,6 +173,18 @@ impl BuildOption {
 }
 
 impl CcBuilder {
+    fn small_c_build_options() -> Vec<BuildOption> {
+        vec![BuildOption::define("OPENSSL_SMALL", "1")]
+    }
+
+    fn small_nasm_build_options() -> Vec<BuildOption> {
+        // Raw NASM sources cannot include target.h, where OPENSSL_SMALL implies this gate.
+        vec![
+            BuildOption::define("OPENSSL_SMALL", "1"),
+            BuildOption::define("MY_ASSEMBLER_IS_TOO_OLD_FOR_512AVX", "1"),
+        ]
+    }
+
     pub(crate) fn new(
         manifest_dir: PathBuf,
         out_dir: PathBuf,
@@ -182,7 +197,21 @@ impl CcBuilder {
             build_prefix,
             output_lib_type,
             compiler_features: Cell::new(vec![]),
+            build_template: cc::Build::new(),
         }
+    }
+
+    /// A new `cc::Build` for compiling the library or probing the compiler.
+    ///
+    /// Clones share the template's caches, so cc identifies the compiler once for
+    /// all of them. With cc < 1.2.57 clones also share env reads: call this only
+    /// after the crate's `CC`/`CFLAGS` are exported (by `prepare_builder`, or by
+    /// the `CMake` build before `apply_universal_build_options`), and not for builds
+    /// that alter `CFLAGS` (jitterentropy, the memcmp probe). Never use the
+    /// template directly: on cc 1.6+ that would snapshot the environment for every
+    /// later clone.
+    fn new_build(&self) -> cc::Build {
+        self.build_template.clone()
     }
 
     pub(crate) fn collect_universal_build_options(
@@ -210,13 +239,6 @@ impl CcBuilder {
                     }
                 }
             }
-        }
-
-        if let Some(cc) = get_crate_cc() {
-            set_env_for_target("CC", &cc);
-        }
-        if let Some(cxx) = get_crate_cxx() {
-            set_env_for_target("CXX", &cxx);
         }
 
         if target_arch() == "x86" && !is_cl_like {
@@ -286,7 +308,7 @@ impl CcBuilder {
 
     pub fn collect_cc_only_build_options(&self) -> Vec<BuildOption> {
         let mut build_options: Vec<BuildOption> = Vec::new();
-        let is_cl_like = compiler_is_cl_like(&cc::Build::new().get_compiler());
+        let is_cl_like = compiler_is_cl_like(&self.new_build().get_compiler());
         if !is_cl_like {
             build_options.push(BuildOption::flag("-Wno-unused-parameter"));
             // On emscripten, `-pthread` forces a shared-memory wasm module
@@ -353,7 +375,7 @@ impl CcBuilder {
     }
 
     pub fn create_builder(&self) -> cc::Build {
-        let mut cc_build = cc::Build::new();
+        let mut cc_build = self.new_build();
         let build_options = self.collect_cc_only_build_options();
         for option in build_options {
             option.apply_cc(&mut cc_build);
@@ -365,11 +387,20 @@ impl CcBuilder {
         if let Some(cflags) = get_crate_cflags() {
             set_env_for_target("CFLAGS", cflags);
         }
+        export_crate_compilers();
 
         let mut cc_build = self.create_builder();
-        let (is_cl_like, build_options) = self.collect_universal_build_options(&cc_build, false);
+        let (_, build_options) = self.collect_universal_build_options(&cc_build, false);
         for option in build_options {
             option.apply_cc(&mut cc_build);
+        }
+        if is_small() {
+            emit_warning(
+                "Size-optimized AWS-LC build enabled. Applying OPENSSL_SMALL and disabling AVX-512 assembly.",
+            );
+            for option in Self::small_c_build_options() {
+                option.apply_cc(&mut cc_build);
+            }
         }
 
         // Add --noexecstack flag for assembly files to prevent executable stacks
@@ -381,19 +412,8 @@ impl CcBuilder {
 
         // `-ffile-prefix-map` does not reach GNU `as` for `.S` sources, so in
         // release-style builds mirror it with `-Wa,--debug-prefix-map=...`.
-        // Probe first because clang's integrated assembler rejects the flag,
-        // and skip paths with spaces because `-Wa,...` must stay a bare token.
-        let opt_level = cargo_env("OPT_LEVEL");
-        if (target_os() == "linux" || target_os().ends_with("bsd"))
-            && !is_cl_like
-            && !matches!(opt_level.as_str(), "0" | "1" | "2")
-            && !self.manifest_dir.to_string_lossy().contains(' ')
-        {
-            let path_str = self.manifest_dir.display().to_string();
-            let asm_flag = format!("-Wa,--debug-prefix-map={path_str}=");
-            if cc_build.is_flag_supported(&asm_flag).unwrap_or(false) {
-                cc_build.asm_flag(asm_flag);
-            }
+        if let Some(asm_flag) = asm_debug_prefix_map_flag(&self.manifest_dir) {
+            cc_build.asm_flag(asm_flag);
         }
 
         cc_build
@@ -458,7 +478,35 @@ impl CcBuilder {
         }
     }
 
-    fn prepare_jitter_entropy_builder(&self, is_cl_like: bool) -> cc::Build {
+    /// Compiles jitterentropy at `-O0`. The CFLAGS guards span the builder's whole
+    /// lifetime because which `cc` call first reads the environment varies by
+    /// release (#1064, #1252).
+    fn compile_jitter_entropy(
+        &self,
+        is_cl_like: bool,
+        sources: &[PathBuf],
+    ) -> Result<Vec<PathBuf>, cc::Error> {
+        let je_cflags_guards = Self::jitter_entropy_cflags_guards(is_cl_like);
+        let mut je_builder = self.prepare_jitter_entropy_builder(&je_cflags_guards, is_cl_like);
+        je_builder.flag(format!(
+            "{}{}",
+            if is_cl_like { "/FI" } else { "--include=" },
+            self.manifest_dir
+                .join("generated-include")
+                .join("openssl")
+                .join("boringssl_prefix_symbols.h")
+                .display()
+        ));
+        je_builder.files(sources);
+        je_builder.try_compile_intermediates()
+    }
+
+    /// The returned builder must not outlive `_cflags_guards`.
+    fn prepare_jitter_entropy_builder(
+        &self,
+        _cflags_guards: &JitterEntropyCflagsGuards,
+        is_cl_like: bool,
+    ) -> cc::Build {
         // See: https://github.com/aws/aws-lc/blob/2294510cd0ecb2d5946461e3dbb038363b7b94cb/third_party/jitterentropy/CMakeLists.txt#L19-L35
         let mut build_options: Vec<BuildOption> = Vec::new();
         self.add_includes(&mut build_options);
@@ -564,20 +612,11 @@ impl CcBuilder {
     /// Jitterentropy MUST be compiled with -O0, so we temporarily override
     /// CFLAGS to replace any optimization flags with -O0.
     ///
-    /// The cc crate collects flags from ALL matching CFLAGS env vars (not just
-    /// the highest-priority one), so we must filter every variable it checks:
-    ///   1. `CFLAGS_{target}` (e.g. `CFLAGS_x86_64_unknown_freebsd`)
-    ///   2. `HOST_CFLAGS` or `TARGET_CFLAGS`
-    ///   3. `CFLAGS`
-    fn jitter_entropy_cflags_guards(is_cl_like: bool) -> Vec<EnvGuard> {
-        let target_u = target().to_lowercase().replace('-', "_");
-
-        let cflags_env_names: Vec<String> = vec![
-            format!("CFLAGS_{target_u}"),
-            "HOST_CFLAGS".to_string(),
-            "TARGET_CFLAGS".to_string(),
-            "CFLAGS".to_string(),
-        ];
+    /// Every variable cc reads must be filtered (see `cflags_env_names`); missing
+    /// the raw-triple spelling was <https://github.com/aws/aws-lc-rs/issues/1205>.
+    fn jitter_entropy_cflags_guards(is_cl_like: bool) -> JitterEntropyCflagsGuards {
+        // Jitterentropy may be cross-compiled, so include TARGET_CFLAGS too.
+        let cflags_env_names = cflags_env_names(true);
 
         let filter_cflags = |value: &str| -> String {
             let filtered: String = value
@@ -594,13 +633,15 @@ impl CcBuilder {
             }
         };
 
-        cflags_env_names
-            .into_iter()
-            .filter_map(|name| {
-                let value = env::var(&name).ok()?;
-                Some(EnvGuard::new(&name, filter_cflags(&value)))
-            })
-            .collect()
+        JitterEntropyCflagsGuards(
+            cflags_env_names
+                .into_iter()
+                .filter_map(|name| {
+                    let value = env::var(&name).ok()?;
+                    Some(EnvGuard::new(&name, filter_cflags(&value)))
+                })
+                .collect(),
+        )
     }
 
     fn add_all_files(&self, sources: &[&'static str], cc_build: &mut cc::Build) {
@@ -621,20 +662,8 @@ impl CcBuilder {
         s2n_bignum_builder.define("S2N_BN_HIDE_SYMBOLS", "1");
 
         // CPU Jitter Entropy is compiled separately due to needing specific flags.
-        // Only set up the builder if jitter entropy is actually going to be built.
-        let mut jitter_entropy_builder = should_build_jitter_entropy().then(|| {
-            let mut jitter_entropy_builder = self.prepare_jitter_entropy_builder(is_cl_like);
-            jitter_entropy_builder.flag(format!(
-                "{}{}",
-                force_include_option,
-                self.manifest_dir
-                    .join("generated-include")
-                    .join("openssl")
-                    .join("boringssl_prefix_symbols.h")
-                    .display()
-            ));
-            jitter_entropy_builder
-        });
+        let build_jitter_entropy = should_build_jitter_entropy();
+        let mut jitter_entropy_sources: Vec<PathBuf> = Vec::new();
 
         let mut build_options = vec![];
         self.add_includes(&mut build_options);
@@ -642,6 +671,17 @@ impl CcBuilder {
 
         for option in &build_options {
             option.apply_nasm(&mut nasm_builder);
+        }
+        if is_small() {
+            for option in Self::small_nasm_build_options() {
+                option.apply_nasm(&mut nasm_builder);
+            }
+            if use_prebuilt_nasm() {
+                emit_warning(
+                    "Prebuilt NASM objects cannot apply size-optimization definitions. \
+                     Install NASM to minimize Windows assembly code.",
+                );
+            }
         }
 
         let s2n_bignum_source_feature_map = Self::build_s2n_bignum_source_feature_map();
@@ -678,8 +718,8 @@ impl CcBuilder {
                 }
             } else if is_jitter_entropy {
                 // Only compile if not disabled.
-                if let Some(builder) = jitter_entropy_builder.as_mut() {
-                    builder.file(source_path);
+                if build_jitter_entropy {
+                    jitter_entropy_sources.push(source_path);
                 }
             } else if source_path.extension() == Some("asm".as_ref()) {
                 nasm_builder.file(source_path);
@@ -692,9 +732,10 @@ impl CcBuilder {
         for object in s2n_bignum_object_files {
             cc_build.object(object);
         }
-        if let Some(builder) = jitter_entropy_builder {
-            let _je_cflags_guards = Self::jitter_entropy_cflags_guards(is_cl_like);
-            let jitter_entropy_object_files = builder.compile_intermediates();
+        if build_jitter_entropy {
+            let jitter_entropy_object_files = self
+                .compile_jitter_entropy(is_cl_like, &jitter_entropy_sources)
+                .unwrap_or_else(|e| panic!("Failed to compile jitterentropy: {e}"));
             for object in jitter_entropy_object_files {
                 cc_build.object(object);
             }
@@ -765,7 +806,7 @@ impl CcBuilder {
             emit_warning("######");
             emit_warning("######");
         }
-        let mut cc_build = cc::Build::default();
+        let mut cc_build = self.new_build();
         cc_build
             .file(source_file)
             .warnings_into_errors(true)
@@ -957,22 +998,90 @@ impl CcBuilder {
     }
 }
 
+/// The `CFLAGS`-family env var names the cc crate consults (its `target_envs`).
+/// cc's `envflags` collects flags from EVERY one that is set, so overriding or
+/// suppressing user flags must handle all of them -- including the raw-triple
+/// spelling (`CFLAGS_aarch64-apple-darwin`), which a shell cannot usually export
+/// but a process can set via `setenv` (#1205).
+///
+/// `include_target_prefixed` adds `TARGET_CFLAGS`: cc reads it when cross-compiling
+/// and `HOST_CFLAGS` otherwise, so callers that may cross-compile need both.
+fn cflags_env_names(include_target_prefixed: bool) -> Vec<String> {
+    let target = target();
+    // cc 1.2.26 replaces only `-`, while newer versions replace both `-` and `.`.
+    // Include both spellings because either version may satisfy our dependency range.
+    let target_u_legacy = target.replace('-', "_");
+    let target_u = target.replace(['-', '.'], "_");
+    let mut names = vec![
+        format!("CFLAGS_{target}"),
+        format!("CFLAGS_{target_u_legacy}"),
+    ];
+    if target_u != target_u_legacy {
+        names.push(format!("CFLAGS_{target_u}"));
+    }
+    names.push("HOST_CFLAGS".to_string());
+    if include_target_prefixed {
+        names.push("TARGET_CFLAGS".to_string());
+    }
+    names.push("CFLAGS".to_string());
+    names
+}
+
+/// Filtered `CFLAGS` overrides for the jitterentropy build, restored on drop. A
+/// distinct type so only these guards satisfy `prepare_jitter_entropy_builder`.
+struct JitterEntropyCflagsGuards(#[allow(dead_code)] Vec<EnvGuard>);
+
 /// Temporarily removes every `CFLAGS`-family env var the cc crate consults (see its
 /// `target_envs`), so that `cc::Build::get_compiler()` computes only the target's
-/// default flags. Assumes HOST == TARGET (the memcmp probe only runs natively), where
-/// cc consults `HOST_CFLAGS` and never `TARGET_CFLAGS`.
+/// default flags. `cc` concatenates all set variants, so all must go.
 fn cflags_ignore_guards() -> Vec<EnvGuard> {
-    let target = target();
-    let target_u = target.replace(['-', '.'], "_");
-    [
-        format!("CFLAGS_{target}"),
-        format!("CFLAGS_{target_u}"),
-        "HOST_CFLAGS".to_string(),
-        "CFLAGS".to_string(),
-    ]
-    .iter()
-    .map(|name| EnvGuard::remove(name))
-    .collect()
+    cflags_env_names(true)
+        .iter()
+        .map(|name| EnvGuard::remove(name))
+        .collect()
+}
+
+/// Whether the DWARF path-stripping assembler flag applies to this target and
+/// profile, independent of the compiler: only GNU `as` targets, only release-style
+/// profiles, and `-Wa,...` must stay a single bare token (no spaces).
+fn asm_debug_prefix_map_applies(target_os: &str, opt_level: &str, manifest_dir: &Path) -> bool {
+    (target_os == "linux" || target_os.ends_with("bsd"))
+        && !matches!(opt_level, "0" | "1" | "2")
+        && !manifest_dir.to_string_lossy().contains(' ')
+}
+
+/// The GNU `as` flag that strips `manifest_dir` from DWARF emitted for `.S`
+/// sources, or `None` when it must not be used.
+///
+/// Gated on the compiler family, not a flag probe: GCC does not forward
+/// `-ffile-prefix-map` to `as`, while clang's integrated assembler honors it
+/// directly and rejects `--debug-prefix-map` -- but only diagnoses it when a job
+/// reaches the assembler, which a C probe under `-flto` never does. The remaining
+/// probe, run with user `CFLAGS` suppressed, only guards a GNU `as` predating the
+/// option (binutils 2.26).
+/// See: <https://github.com/aws/aws-lc-rs/issues/1211>
+pub(crate) fn asm_debug_prefix_map_flag(manifest_dir: &Path) -> Option<String> {
+    if !asm_debug_prefix_map_applies(&target_os(), &cargo_env("OPT_LEVEL"), manifest_dir) {
+        return None;
+    }
+
+    let flag = format!("-Wa,--debug-prefix-map={}=", manifest_dir.display());
+
+    let _cflags_guards = cflags_ignore_guards();
+    let probe_build = cc::Build::default();
+    // `try_get_compiler` so an unresolvable compiler cannot panic the build script.
+    let Ok(compiler) = probe_build.try_get_compiler() else {
+        return None;
+    };
+    if !compiler.is_like_gnu() {
+        return None;
+    }
+    if !probe_build.is_flag_supported(&flag).unwrap_or(false) {
+        emit_warning(format!("Assembler does not support flag: {flag}"));
+        return None;
+    }
+    emit_warning(format!("Using assembler flag: {flag}"));
+    Some(flag)
 }
 
 /// Version reported by a GCC-like compiler, if determinable. Prefers `-dumpfullversion`
@@ -1046,7 +1155,13 @@ impl crate::Builder for CcBuilder {
         let sources = crate::cc_builder::identify_sources();
         self.build_library(sources.as_slice());
 
-        crate::emit_source_build_metadata(&self.manifest_dir);
+        crate::emit_source_library_metadata(
+            &self.out_dir,
+            self.output_lib_type,
+            &self.build_prefix,
+        );
+
+        crate::emit_source_build_metadata(&self.manifest_dir, &self.build_prefix);
 
         Ok(())
     }
@@ -1106,9 +1221,8 @@ mod tests {
         assert!(gcc_version_may_have_memcmp_bug("unknown"));
     }
 
-    // The memcmp probe must exclude user CFLAGS (#1132) while `cc` computes the
-    // compiler's default flags; every env var variant `cc` consults must be
-    // suppressed, and all must be restored when the guards drop.
+    // The builder probes must exclude user CFLAGS (#1132, #1211): every env var
+    // variant `cc` consults must be suppressed, and restored when the guards drop.
     #[test]
     fn test_cflags_ignore_guards_suppress_and_restore() {
         let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
@@ -1124,7 +1238,8 @@ mod tests {
             assert!(env::var("CFLAGS_x86_64-unknown-linux-gnu").is_err());
             assert!(env::var("CFLAGS_x86_64_unknown_linux_gnu").is_err());
             assert!(env::var("HOST_CFLAGS").is_err());
-            assert_eq!(env::var("TARGET_CFLAGS").unwrap(), "-ftarget");
+            // `cc` reads this variant instead of `HOST_CFLAGS` when cross-compiling.
+            assert!(env::var("TARGET_CFLAGS").is_err());
         }
         assert_eq!(env::var("CFLAGS").unwrap(), "-flto=thin");
         assert_eq!(
@@ -1136,6 +1251,346 @@ mod tests {
             "-funderscore-variant"
         );
         assert_eq!(env::var("HOST_CFLAGS").unwrap(), "-fhost");
+        assert_eq!(env::var("TARGET_CFLAGS").unwrap(), "-ftarget");
+    }
+
+    // Compiler-independent gating only; the GNU-family gate (#1211) needs a real
+    // compiler and is covered by the test below.
+    #[test]
+    fn test_asm_debug_prefix_map_applies() {
+        use std::path::Path;
+        let dir = Path::new("/tmp/aws-lc-sys");
+
+        // Release-style profiles on GNU `as` targets.
+        assert!(asm_debug_prefix_map_applies("linux", "3", dir));
+        assert!(asm_debug_prefix_map_applies("linux", "s", dir));
+        assert!(asm_debug_prefix_map_applies("linux", "z", dir));
+        assert!(asm_debug_prefix_map_applies("freebsd", "3", dir));
+        assert!(asm_debug_prefix_map_applies("netbsd", "3", dir));
+
+        // Debug-style profiles keep full paths.
+        for opt_level in ["0", "1", "2"] {
+            assert!(!asm_debug_prefix_map_applies("linux", opt_level, dir));
+        }
+
+        // Targets that do not use GNU `as`.
+        for target_os in ["macos", "windows", "ios", "android"] {
+            assert!(!asm_debug_prefix_map_applies(target_os, "3", dir));
+        }
+
+        // `-Wa,...` must stay one bare token, so spaced paths are skipped.
+        assert!(!asm_debug_prefix_map_applies(
+            "linux",
+            "3",
+            Path::new("/tmp/aws lc sys")
+        ));
+    }
+
+    /// Host triple for `TARGET`/`HOST`, which `cc` requires but `cargo test` omits.
+    fn host_triple() -> Option<String> {
+        let rustc = env::var("RUSTC").unwrap_or_else(|_| "rustc".to_string());
+        let output = std::process::Command::new(rustc).arg("-vV").output().ok()?;
+        String::from_utf8(output.stdout)
+            .ok()?
+            .lines()
+            .find_map(|line| line.strip_prefix("host: ").map(str::to_string))
+    }
+
+    /// Env for natively probing `cc_value` with `-flto=thin` in user CFLAGS, or
+    /// `None` where that cannot run: `cc` panics on a `CARGO_CFG_TARGET_OS`
+    /// contradicting `TARGET`, so only hosts where the flag applies qualify.
+    /// Native TARGET/HOST so the probe reflects the compiler, not a missing sysroot.
+    fn native_lto_probe_guards(cc_value: &str) -> Option<(tempfile::TempDir, Vec<EnvGuard>)> {
+        let host_os = std::env::consts::OS;
+        if !(host_os == "linux" || host_os.ends_with("bsd")) {
+            return None;
+        }
+        let host = host_triple()?;
+        let temp_out = tempfile::tempdir().unwrap();
+        let guards = vec![
+            EnvGuard::new("OUT_DIR", temp_out.path()),
+            EnvGuard::new("TARGET", &host),
+            EnvGuard::new("HOST", &host),
+            EnvGuard::new("CARGO_CFG_TARGET_OS", host_os),
+            EnvGuard::new("OPT_LEVEL", "3"),
+            EnvGuard::new("CC", cc_value),
+            EnvGuard::new("CFLAGS", "-flto=thin"),
+        ];
+        Some((temp_out, guards))
+    }
+
+    // Regression test for https://github.com/aws/aws-lc-rs/issues/1211: clang must
+    // not receive the GNU-only assembler flag when user CFLAGS enables LTO. Pins
+    // end behavior only -- the family gate and the CFLAGS-suppressed probe each
+    // yield `None` here on their own. linux-clang-lto covers the bug end to end.
+    #[test]
+    fn test_asm_debug_prefix_map_flag_withheld_from_clang_under_lto() {
+        use std::path::Path;
+
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(_guards) = native_lto_probe_guards("clang") else {
+            return; // host cannot run the probe; the builder-tests CI lane covers it
+        };
+
+        assert_eq!(
+            asm_debug_prefix_map_flag(Path::new("/tmp/aws-lc-sys")),
+            None,
+            "clang must not receive the GNU-only -Wa,--debug-prefix-map flag"
+        );
+    }
+
+    // Positive-path companion to the test above: real GCC keeps the flag under the
+    // same user LTO CFLAGS, pinning that clang's `None` comes from gating rather
+    // than the helper never returning `Some`. GCC rejects `-flto=thin`, so this
+    // also fails if the probe stops suppressing CFLAGS.
+    #[test]
+    fn test_asm_debug_prefix_map_flag_granted_to_gcc_under_lto() {
+        use std::path::Path;
+
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(_guards) = native_lto_probe_guards("gcc") else {
+            return; // host cannot run the probe; the builder-tests CI lane covers it
+        };
+        // Skip hosts where `gcc` is absent or a clang shim (e.g. BSDs).
+        {
+            let _cflags_guards = cflags_ignore_guards();
+            match cc::Build::default().try_get_compiler() {
+                Ok(compiler) if compiler.is_like_gnu() => {}
+                _ => return,
+            }
+        }
+
+        let manifest_dir = Path::new("/tmp/aws-lc-sys");
+        assert_eq!(
+            asm_debug_prefix_map_flag(manifest_dir),
+            Some(format!(
+                "-Wa,--debug-prefix-map={}=",
+                manifest_dir.display()
+            )),
+            "GCC must keep the assembler flag when user CFLAGS enables LTO"
+        );
+    }
+
+    // Guards https://github.com/aws/aws-lc-rs/issues/1205: an optimization flag in ANY
+    // CFLAGS variant cc reads (including the raw-triple spelling, settable via setenv)
+    // overrides jitterentropy's required -O0, so every variant must be filtered.
+    #[test]
+    fn test_jitter_entropy_cflags_guards_filter_every_cc_variant() {
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let _target_guard = EnvGuard::new("TARGET", "thumbv8m.main-none-eabi");
+        let _g1 = EnvGuard::new("CFLAGS_thumbv8m.main-none-eabi", "-O3 -fraw");
+        let _g2 = EnvGuard::new("CFLAGS_thumbv8m.main_none_eabi", "-O2 -flegacy");
+        let _g3 = EnvGuard::new("CFLAGS_thumbv8m_main_none_eabi", "-Oz -fcurrent");
+        let _g4 = EnvGuard::new("HOST_CFLAGS", "-Ofast -fhost");
+        let _g5 = EnvGuard::new("TARGET_CFLAGS", "-Os -ftarget");
+        let _g6 = EnvGuard::new("CFLAGS", "-O1 -fbase");
+        {
+            let _guards = CcBuilder::jitter_entropy_cflags_guards(false);
+            for name in [
+                "CFLAGS_thumbv8m.main-none-eabi",
+                "CFLAGS_thumbv8m.main_none_eabi",
+                "CFLAGS_thumbv8m_main_none_eabi",
+                "HOST_CFLAGS",
+                "TARGET_CFLAGS",
+                "CFLAGS",
+            ] {
+                let value = env::var(name).unwrap();
+                assert!(
+                    !value
+                        .split_whitespace()
+                        .any(|f| f.starts_with("-O") && f != "-O0"),
+                    "{name} still carries an optimization flag: {value}"
+                );
+                assert!(
+                    value.split_whitespace().any(|f| f == "-O0"),
+                    "{name} must force -O0: {value}"
+                );
+            }
+            // Non-optimization flags are preserved.
+            assert!(env::var("CFLAGS_thumbv8m.main-none-eabi")
+                .unwrap()
+                .contains("-fraw"));
+        }
+        // Every guarded variable is restored on drop.
+        assert_eq!(
+            env::var("CFLAGS_thumbv8m.main-none-eabi").unwrap(),
+            "-O3 -fraw"
+        );
+        assert_eq!(
+            env::var("CFLAGS_thumbv8m.main_none_eabi").unwrap(),
+            "-O2 -flegacy"
+        );
+        assert_eq!(
+            env::var("CFLAGS_thumbv8m_main_none_eabi").unwrap(),
+            "-Oz -fcurrent"
+        );
+        assert_eq!(env::var("HOST_CFLAGS").unwrap(), "-Ofast -fhost");
+        assert_eq!(env::var("TARGET_CFLAGS").unwrap(), "-Os -ftarget");
+        assert_eq!(env::var("CFLAGS").unwrap(), "-O1 -fbase");
+    }
+
+    // Guards #1252 and #1064: user CFLAGS optimization must not reach the jitter
+    // compile. GNU-mode compilers only, since `__OPTIMIZE__` is GNU/clang-only.
+    #[test]
+    fn test_jitter_entropy_compiles_unoptimized_despite_user_cflags() {
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(host) = host_triple() else {
+            return;
+        };
+        let parts: Vec<&str> = host.split('-').collect();
+        let target_env = ["msvc", "gnu", "musl"]
+            .into_iter()
+            .find(|env| host.ends_with(env))
+            .unwrap_or("");
+        let temp_out = tempfile::tempdir().unwrap();
+        let manifest_dir = tempfile::tempdir().unwrap();
+        let target_u = host.replace(['-', '.'], "_");
+        let _guards = [
+            EnvGuard::new("OUT_DIR", temp_out.path()),
+            EnvGuard::new("TARGET", &host),
+            EnvGuard::new("HOST", &host),
+            EnvGuard::new("CARGO_CFG_TARGET_OS", std::env::consts::OS),
+            EnvGuard::new("CARGO_CFG_TARGET_ARCH", std::env::consts::ARCH),
+            EnvGuard::new("CARGO_CFG_TARGET_VENDOR", parts[1]),
+            EnvGuard::new("CARGO_CFG_TARGET_ENV", target_env),
+            EnvGuard::new("OPT_LEVEL", "0"),
+            EnvGuard::new("DEBUG", "false"),
+            EnvGuard::new("CFLAGS", "-O2"),
+            EnvGuard::new(format!("CFLAGS_{target_u}").as_str(), "-O2"),
+        ];
+        {
+            let _cflags_guards = cflags_ignore_guards();
+            match cc::Build::new().try_get_compiler() {
+                Ok(compiler) if !compiler_is_cl_like(&compiler) => {}
+                _ => return,
+            }
+        }
+
+        let header_dir = manifest_dir
+            .path()
+            .join("generated-include")
+            .join("openssl");
+        std::fs::create_dir_all(&header_dir).unwrap();
+        std::fs::write(header_dir.join("boringssl_prefix_symbols.h"), "").unwrap();
+        let source = manifest_dir.path().join("jitter_opt_check.c");
+        std::fs::write(
+            &source,
+            "#ifdef __OPTIMIZE__\n#error \"jitterentropy compiled with optimizations\"\n#endif\nint jitter_opt_check(void) { return 0; }\n",
+        )
+        .unwrap();
+
+        let builder = CcBuilder::new(
+            manifest_dir.path().to_path_buf(),
+            temp_out.path().to_path_buf(),
+            None,
+            OutputLibType::Static,
+        );
+        let result = builder.compile_jitter_entropy(false, &[source]);
+        assert_eq!(
+            env::var("CFLAGS").unwrap(),
+            "-O2",
+            "CFLAGS must be restored"
+        );
+        let objects = result.unwrap_or_else(|e| {
+            panic!("user CFLAGS optimization reached the jitterentropy compile: {e}")
+        });
+        assert_eq!(objects.len(), 1);
+    }
+
+    // `AWS_LC_SYS_CC` must reach the main library build, not only jitterentropy's
+    // separate `cc::Build`. The override is a symlink to the default compiler named
+    // `cc` (the macOS xcrun shim dispatches on its name), so it still works but has
+    // a distinct path. Only cc releases that cache env reads per `Build` (e.g.
+    // 1.2.41, 1.6.0) can detect a late export.
+    #[cfg(unix)]
+    #[test]
+    fn test_crate_cc_reaches_main_builder() {
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(host) = host_triple() else {
+            return;
+        };
+        let parts: Vec<&str> = host.split('-').collect();
+        let target_env = ["gnu", "musl"]
+            .into_iter()
+            .find(|env| host.ends_with(env))
+            .unwrap_or("");
+        let temp_out = tempfile::tempdir().unwrap();
+        let manifest_dir = tempfile::tempdir().unwrap();
+        let target_u = host.to_lowercase().replace('-', "_");
+        let mut guards = vec![
+            EnvGuard::new("OUT_DIR", temp_out.path()),
+            EnvGuard::new("TARGET", &host),
+            EnvGuard::new("HOST", &host),
+            EnvGuard::new("CARGO_PKG_NAME", "aws-lc-sys"),
+            EnvGuard::new("CARGO_CFG_TARGET_OS", std::env::consts::OS),
+            EnvGuard::new("CARGO_CFG_TARGET_ARCH", std::env::consts::ARCH),
+            EnvGuard::new("CARGO_CFG_TARGET_VENDOR", parts[1]),
+            EnvGuard::new("CARGO_CFG_TARGET_ENV", target_env),
+            EnvGuard::new("OPT_LEVEL", "0"),
+            EnvGuard::new("DEBUG", "false"),
+        ];
+        // Isolate both cc-rs and crate-specific compiler overrides. Guard CFLAGS
+        // too: prepare_builder can export it into the target-specific environment.
+        for name in ["CC", "HOST_CC", "CXX", "HOST_CXX", "CFLAGS", "HOST_CFLAGS"] {
+            for prefix in ["", "AWS_LC_SYS_"] {
+                let name = format!("{prefix}{name}");
+                for key in [
+                    name.clone(),
+                    format!("{name}_{host}"),
+                    format!("{name}_{target_u}"),
+                ] {
+                    guards.push(EnvGuard::remove(&key));
+                }
+            }
+        }
+        let Ok(default_cc) = cc::Build::new().try_get_compiler() else {
+            return;
+        };
+        let Some(default_cc_path) = env::var_os("PATH").and_then(|path| {
+            env::split_paths(&path)
+                .map(|dir| dir.join(default_cc.path()))
+                .find(|candidate| candidate.is_file())
+        }) else {
+            return;
+        };
+        let crate_cc = manifest_dir.path().join("cc");
+        std::os::unix::fs::symlink(default_cc_path, &crate_cc).unwrap();
+        // Drop the override before restoring any inherited AWS_LC_SYS_CC.
+        let _crate_cc_guard = EnvGuard::new("AWS_LC_SYS_CC", &crate_cc);
+
+        let builder = CcBuilder::new(
+            manifest_dir.path().to_path_buf(),
+            temp_out.path().to_path_buf(),
+            None,
+            OutputLibType::Static,
+        );
+        let cc_build = builder.prepare_builder();
+        assert_eq!(
+            cc_build.get_compiler().path(),
+            crate_cc,
+            "AWS_LC_SYS_CC must select the main library's compiler"
+        );
+    }
+
+    // cc 1.2.26 replaces only `-` in `target_envs`, while newer versions replace
+    // both `-` and `.`; a dotted triple pins that we cover both supported forms.
+    #[test]
+    fn test_cflags_env_names_match_cc_target_envs() {
+        let _lock = ENV_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
+        let _target_guard = EnvGuard::new("TARGET", "thumbv8m.main-none-eabi");
+        let names = cflags_env_names(true);
+        assert_eq!(
+            names,
+            vec![
+                "CFLAGS_thumbv8m.main-none-eabi",
+                "CFLAGS_thumbv8m.main_none_eabi",
+                "CFLAGS_thumbv8m_main_none_eabi",
+                "HOST_CFLAGS",
+                "TARGET_CFLAGS",
+                "CFLAGS",
+            ]
+        );
+        assert!(!cflags_env_names(false).contains(&"TARGET_CFLAGS".to_string()));
     }
 
     // Guards https://github.com/aws/aws-lc-rs/issues/1146: in cl driver mode
@@ -1187,5 +1642,30 @@ mod tests {
                 "{gnu} should not be detected as cl driver mode"
             );
         }
+    }
+
+    #[test]
+    fn test_small_c_build_options() {
+        assert_eq!(
+            CcBuilder::small_c_build_options(),
+            [BuildOption::DEFINE(
+                "OPENSSL_SMALL".to_string(),
+                "1".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn test_small_nasm_build_options() {
+        assert_eq!(
+            CcBuilder::small_nasm_build_options(),
+            [
+                BuildOption::DEFINE("OPENSSL_SMALL".to_string(), "1".to_string()),
+                BuildOption::DEFINE(
+                    "MY_ASSEMBLER_IS_TOO_OLD_FOR_512AVX".to_string(),
+                    "1".to_string(),
+                ),
+            ]
+        );
     }
 }

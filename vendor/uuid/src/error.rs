@@ -29,7 +29,7 @@ pub(crate) enum ErrorKind {
     /// The input has an invalid length.
     ParseLength { len: usize },
     /// Some other parsing error occurred.
-    ParseOther,
+    ParseOther(&'static str),
     /// The UUID is nil.
     Nil,
     /// A system time was invalid.
@@ -59,7 +59,7 @@ pub(crate) enum RequestedUuid {
 impl<'a> InvalidUuid<'a> {
     /// Converts the lightweight error type into detailed diagnostics.
     pub fn into_err(self) -> Error {
-        if self.0.len() == 0 || self.0.len() > 45 {
+        if self.0.is_empty() || self.0.len() > 45 {
             // Don't waste time looking at strings that may be enormous
             return Error(ErrorKind::ParseLength { len: self.0.len() });
         }
@@ -87,10 +87,11 @@ impl<'a> InvalidUuid<'a> {
                     return Error(ErrorKind::ParseChar { character, index });
                 }
             }
-            (
-                RequestedUuid::Any | RequestedUuid::Urn,
-                [b'u', b'r', b'n', b':', b'u', b'u', b'i', b'd', b':', ..],
-            ) => ("urn:uuid:".len()..self.0.len(), RequestedUuid::Urn),
+            (RequestedUuid::Any | RequestedUuid::Urn, bytes)
+                if bytes.len() >= 9 && bytes[..9].eq_ignore_ascii_case(b"urn:uuid:") =>
+            {
+                ("urn:uuid:".len()..self.0.len(), RequestedUuid::Urn)
+            }
             (RequestedUuid::Urn, _) => {
                 return Error(ErrorKind::ParseChar {
                     character: input_str.chars().next().unwrap(),
@@ -104,17 +105,15 @@ impl<'a> InvalidUuid<'a> {
         let mut group_bounds = [0; 4];
 
         for (index, character) in input_str[bounds.clone()].char_indices() {
-            let byte = character as u8;
-
-            match (format, byte.to_ascii_lowercase()) {
-                (_, b'0'..=b'9' | b'a'..=b'f') => (),
-                (RequestedUuid::Simple, b'-') => {
+            match (format, character) {
+                (_, character) if character.is_ascii_hexdigit() => (),
+                (RequestedUuid::Simple, '-') => {
                     return Error(ErrorKind::ParseChar {
                         character: '-',
                         index: index + bounds.start,
                     })
                 }
-                (_, b'-') => {
+                (_, '-') => {
                     if format == RequestedUuid::Any {
                         format = RequestedUuid::Hyphenated;
                     }
@@ -163,7 +162,7 @@ impl<'a> InvalidUuid<'a> {
             // The last group must be too long
             Error(ErrorKind::ParseGroupLength {
                 group: 4,
-                len: input_str.len() - BLOCK_STARTS[4],
+                len: bounds.len() - BLOCK_STARTS[4],
                 index: bounds.start + BLOCK_STARTS[4] + 1,
             })
         }
@@ -196,9 +195,9 @@ impl fmt::Display for Error {
             ErrorKind::ParseInvalidUTF8 => write!(f, "non-UTF8 input"),
             ErrorKind::Nil => write!(f, "the UUID is nil"),
             ErrorKind::ParseLength { len } => write!(f, "invalid length: found {}", len),
-            ErrorKind::ParseOther => write!(f, "failed to parse a UUID"),
+            ErrorKind::ParseOther(e) => f.write_str(e),
             #[cfg(feature = "std")]
-            ErrorKind::InvalidSystemTime(ref e) => {
+            ErrorKind::InvalidSystemTime(e) => {
                 write!(f, "the system timestamp is invalid: {e}")
             }
         }
