@@ -1840,14 +1840,14 @@ impl<'de> ::serde::Deserialize<'de> for ObActiveOrHistoricCurrencyAndAmountCurre
 ///  "description": "The balance type.",
 ///  "type": "string",
 ///  "enum": [
-///    "InterimAvailable",
-///    "InterimBooked",
 ///    "ClosingAvailable",
 ///    "ClosingBooked",
 ///    "ClosingCleared",
 ///    "Expected",
 ///    "ForwardAvailable",
 ///    "Information",
+///    "InterimAvailable",
+///    "InterimBooked",
 ///    "InterimCleared",
 ///    "OpeningAvailable",
 ///    "OpeningBooked",
@@ -1870,14 +1870,14 @@ impl<'de> ::serde::Deserialize<'de> for ObActiveOrHistoricCurrencyAndAmountCurre
     PartialOrd,
 )]
 pub enum ObBalanceType1Code {
-    InterimAvailable,
-    InterimBooked,
     ClosingAvailable,
     ClosingBooked,
     ClosingCleared,
     Expected,
     ForwardAvailable,
     Information,
+    InterimAvailable,
+    InterimBooked,
     InterimCleared,
     OpeningAvailable,
     OpeningBooked,
@@ -1887,14 +1887,14 @@ pub enum ObBalanceType1Code {
 impl ::std::fmt::Display for ObBalanceType1Code {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
-            Self::InterimAvailable => f.write_str("InterimAvailable"),
-            Self::InterimBooked => f.write_str("InterimBooked"),
             Self::ClosingAvailable => f.write_str("ClosingAvailable"),
             Self::ClosingBooked => f.write_str("ClosingBooked"),
             Self::ClosingCleared => f.write_str("ClosingCleared"),
             Self::Expected => f.write_str("Expected"),
             Self::ForwardAvailable => f.write_str("ForwardAvailable"),
             Self::Information => f.write_str("Information"),
+            Self::InterimAvailable => f.write_str("InterimAvailable"),
+            Self::InterimBooked => f.write_str("InterimBooked"),
             Self::InterimCleared => f.write_str("InterimCleared"),
             Self::OpeningAvailable => f.write_str("OpeningAvailable"),
             Self::OpeningBooked => f.write_str("OpeningBooked"),
@@ -1907,14 +1907,14 @@ impl ::std::str::FromStr for ObBalanceType1Code {
     type Err = self::error::ConversionError;
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         match value {
-            "InterimAvailable" => Ok(Self::InterimAvailable),
-            "InterimBooked" => Ok(Self::InterimBooked),
             "ClosingAvailable" => Ok(Self::ClosingAvailable),
             "ClosingBooked" => Ok(Self::ClosingBooked),
             "ClosingCleared" => Ok(Self::ClosingCleared),
             "Expected" => Ok(Self::Expected),
             "ForwardAvailable" => Ok(Self::ForwardAvailable),
             "Information" => Ok(Self::Information),
+            "InterimAvailable" => Ok(Self::InterimAvailable),
+            "InterimBooked" => Ok(Self::InterimBooked),
             "InterimCleared" => Ok(Self::InterimCleared),
             "OpeningAvailable" => Ok(Self::OpeningAvailable),
             "OpeningBooked" => Ok(Self::OpeningBooked),
@@ -7053,7 +7053,7 @@ pub struct ObDomesticStandingOrder2 {
         skip_serializing_if = "::std::option::Option::is_none"
     )]
     pub final_payment_amount: ::std::option::Option<ObDomesticStandingOrder2FinalPaymentAmount>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -7078,7 +7078,7 @@ pub struct ObDomesticStandingOrder2 {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -7087,16 +7087,18 @@ pub struct ObDomesticStandingOrder2 {
     #[serde(rename = "FirstPaymentDateTime")]
     pub first_payment_date_time: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -7104,7 +7106,7 @@ pub struct ObDomesticStandingOrder2 {
     /// :::
     #[serde(rename = "Frequency")]
     pub frequency: ObDomesticStandingOrder2Frequency,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -7134,7 +7136,7 @@ pub struct ObDomesticStandingOrder2 {
     )]
     pub reference: ::std::option::Option<ObDomesticStandingOrder2Reference>,
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so this field is ignored.
 /// :::
 ///
@@ -7144,7 +7146,7 @@ pub struct ObDomesticStandingOrder2 {
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
 ///  "type": "object",
 ///  "required": [
 ///    "Amount",
@@ -7359,16 +7361,18 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2FirstPaymentAmou
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -7379,7 +7383,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2FirstPaymentAmou
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -7446,7 +7450,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2Frequency {
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -7456,7 +7460,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2Frequency {
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -7723,7 +7727,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2Reference {
 ///      "$ref": "#/components/schemas/OBCashAccountCreditor3"
 ///    },
 ///    "FinalPaymentAmount": {
-///      "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
+///      "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
 ///      "type": "object",
 ///      "required": [
 ///        "Amount",
@@ -7741,7 +7745,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2Reference {
 ///      }
 ///    },
 ///    "FinalPaymentDateTime": {
-///      "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe date and time when the final payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.",
+///      "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe date and time when the final payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
@@ -7764,18 +7768,18 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrder2Reference {
 ///      }
 ///    },
 ///    "FirstPaymentDateTime": {
-///      "description": "The date and time when the first payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.\n\n:::caution\nThe day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///      "description": "The date and time when the first payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.\n\n:::warning\nThe day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
 ///    "Frequency": {
-///      "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///      "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
 ///    },
 ///    "NumberOfPayments": {
-///      "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///      "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
@@ -7822,7 +7826,7 @@ pub struct ObDomesticStandingOrderBase {
         skip_serializing_if = "::std::option::Option::is_none"
     )]
     pub final_payment_amount: ::std::option::Option<ObDomesticStandingOrderBaseFinalPaymentAmount>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -7851,7 +7855,7 @@ pub struct ObDomesticStandingOrderBase {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -7864,16 +7868,18 @@ pub struct ObDomesticStandingOrderBase {
     )]
     pub first_payment_date_time: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -7885,7 +7891,7 @@ pub struct ObDomesticStandingOrderBase {
         skip_serializing_if = "::std::option::Option::is_none"
     )]
     pub frequency: ::std::option::Option<ObDomesticStandingOrderBaseFrequency>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -7930,7 +7936,7 @@ impl ::std::default::Default for ObDomesticStandingOrderBase {
         }
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so this field is ignored.
 /// :::
 ///
@@ -7940,7 +7946,7 @@ impl ::std::default::Default for ObDomesticStandingOrderBase {
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
 ///  "type": "object",
 ///  "required": [
 ///    "Amount",
@@ -8155,16 +8161,18 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderBaseFirstPaymentA
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -8175,7 +8183,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderBaseFirstPaymentA
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -8242,7 +8250,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderBaseFrequency {
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -8252,7 +8260,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderBaseFrequency {
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -8557,7 +8565,7 @@ pub struct ObDomesticStandingOrderInitiationResponse {
     )]
     pub final_payment_amount:
         ::std::option::Option<ObDomesticStandingOrderInitiationResponseFinalPaymentAmount>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -8582,7 +8590,7 @@ pub struct ObDomesticStandingOrderInitiationResponse {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -8591,16 +8599,18 @@ pub struct ObDomesticStandingOrderInitiationResponse {
     #[serde(rename = "FirstPaymentDateTime")]
     pub first_payment_date_time: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -8608,7 +8618,7 @@ pub struct ObDomesticStandingOrderInitiationResponse {
     /// :::
     #[serde(rename = "Frequency")]
     pub frequency: ObDomesticStandingOrderInitiationResponseFrequency,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -8639,7 +8649,7 @@ pub struct ObDomesticStandingOrderInitiationResponse {
     )]
     pub reference: ::std::option::Option<ObDomesticStandingOrderInitiationResponseReference>,
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so this field is ignored.
 /// :::
 ///
@@ -8649,7 +8659,7 @@ pub struct ObDomesticStandingOrderInitiationResponse {
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe amount of the final standing order.",
 ///  "type": "object",
 ///  "required": [
 ///    "Amount",
@@ -8876,16 +8886,18 @@ impl<'de> ::serde::Deserialize<'de>
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -8896,7 +8908,7 @@ impl<'de> ::serde::Deserialize<'de>
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -8969,7 +8981,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderInitiationRespons
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -8979,7 +8991,7 @@ impl<'de> ::serde::Deserialize<'de> for ObDomesticStandingOrderInitiationRespons
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -15311,7 +15323,7 @@ pub struct ObInternationalStandingOrder2 {
         skip_serializing_if = "::std::option::Option::is_none"
     )]
     pub debtor_account: ::std::option::Option<ObCashAccountDebtor4>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -15334,7 +15346,7 @@ pub struct ObInternationalStandingOrder2 {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -15343,16 +15355,18 @@ pub struct ObInternationalStandingOrder2 {
     #[serde(rename = "FirstPaymentDateTime")]
     pub first_payment_date_time: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -15362,7 +15376,7 @@ pub struct ObInternationalStandingOrder2 {
     pub frequency: ObInternationalStandingOrder2Frequency,
     #[serde(rename = "InstructedAmount")]
     pub instructed_amount: ObInternationalStandingOrder2InstructedAmount,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -15463,16 +15477,18 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2CurrencyOfT
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -15483,7 +15499,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2CurrencyOfT
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -15662,7 +15678,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2InstructedA
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -15672,7 +15688,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2InstructedA
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -15847,17 +15863,17 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2Reference {
 ///      "pattern": "^[A-Z]{3,3}$"
 ///    },
 ///    "FinalPaymentDateTime": {
-///      "description": ":::caution\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe date and time when the final payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.",
+///      "description": ":::warning\nCurrently, standing orders do not support ending conditions, so this field is ignored.\n:::\n\nThe date and time when the final payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
 ///    "FirstPaymentDateTime": {
-///      "description": "The date and time when the first payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.\n\n:::caution\nThe day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///      "description": "The date and time when the first payment for a standing order schedule is made.\n\nAll dates in the JSON payloads are represented in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time format.\nAll date-time fields in responses must include the timezone.\n\nFor example: `2017-04-05T10:43:07+00:00`.\n\n:::warning\nThe day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
 ///    "Frequency": {
-///      "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///      "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
@@ -15881,7 +15897,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrder2Reference {
 ///      }
 ///    },
 ///    "NumberOfPayments": {
-///      "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///      "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
@@ -15930,7 +15946,7 @@ pub struct ObInternationalStandingOrderBase {
     )]
     pub currency_of_transfer:
         ::std::option::Option<ObInternationalStandingOrderBaseCurrencyOfTransfer>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -15953,7 +15969,7 @@ pub struct ObInternationalStandingOrderBase {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -15966,16 +15982,18 @@ pub struct ObInternationalStandingOrderBase {
     )]
     pub first_payment_date_time: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -15993,7 +16011,7 @@ pub struct ObInternationalStandingOrderBase {
         skip_serializing_if = "::std::option::Option::is_none"
     )]
     pub instructed_amount: ::std::option::Option<ObInternationalStandingOrderBaseInstructedAmount>,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -16111,16 +16129,18 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrderBaseCurrency
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -16131,7 +16151,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrderBaseCurrency
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -16310,7 +16330,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrderBaseInstruct
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -16320,7 +16340,7 @@ impl<'de> ::serde::Deserialize<'de> for ObInternationalStandingOrderBaseInstruct
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -16532,7 +16552,7 @@ pub struct ObInternationalStandingOrderInitiationResponse {
     pub currency_of_transfer: ObInternationalStandingOrderInitiationResponseCurrencyOfTransfer,
     #[serde(rename = "DebtorAccount")]
     pub debtor_account: ObCashAccountDebtorResponse,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so this field is ignored.
     /// :::
     ///
@@ -16555,7 +16575,7 @@ pub struct ObInternationalStandingOrderInitiationResponse {
     ///
     /// For example: `2017-04-05T10:43:07+00:00`.
     ///
-    /// :::caution
+    /// :::warning
     /// The day part of the date must agree with the day of the interval set in `Frequency`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -16564,16 +16584,18 @@ pub struct ObInternationalStandingOrderInitiationResponse {
     #[serde(rename = "FirstPaymentDateTime")]
     pub first_payment_date_time: ::chrono::DateTime<::chrono::offset::Utc>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
     /// - `IntrvlWkDay:01:0[1-7]`
     /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
     ///
-    /// :::caution
+    /// :::warning
     /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
     /// For example:
     /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -16583,7 +16605,7 @@ pub struct ObInternationalStandingOrderInitiationResponse {
     pub frequency: ObInternationalStandingOrderInitiationResponseFrequency,
     #[serde(rename = "InstructedAmount")]
     pub instructed_amount: ObInternationalStandingOrderInitiationResponseInstructedAmount,
-    /// :::caution
+    /// :::warning
     /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
     /// :::
     ///
@@ -16689,16 +16711,18 @@ impl<'de> ::serde::Deserialize<'de>
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
 /// - `IntrvlWkDay:01:0[1-7]`
 /// - `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`
 ///
-/// :::caution
+/// :::warning
 /// The day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.
 /// For example:
 /// - Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February
@@ -16709,7 +16733,7 @@ impl<'de> ::serde::Deserialize<'de>
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::caution\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`\n\n:::warning\nThe day of the interval must agree with the day from `FirstPaymentDateTime`, otherwise, for `POST` requests, the `Unsupported frequency` error is returned.\nFor example: \n- Correct: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-03T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, and the first occurrence will be on the 3rd of February\n- Incorrect: `Frequency=IntrvlMnthDay:01:03` and `FirstPaymentDateTime=2026-02-17T14:15:22Z` - the day to schedule the payment is the 3rd day of the month, but the first occurrence is set to the 17th of February, so the days don't match.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -16902,7 +16926,7 @@ impl<'de> ::serde::Deserialize<'de>
             })
     }
 }
-/// :::caution
+/// :::warning
 /// Currently, standing orders do not support ending conditions, so using this field will result in an error.
 /// :::
 ///
@@ -16912,7 +16936,7 @@ impl<'de> ::serde::Deserialize<'de>
 ///
 /// ```json
 ///{
-///  "description": ":::caution\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
+///  "description": ":::warning\nCurrently, standing orders do not support ending conditions, so using this field will result in an error.\n:::\n\nThe number of payments to make, with the interval set in `frequency`, counting from the start date set in `FirstPaymentDateTime`.",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -19000,7 +19024,7 @@ impl ::std::default::Default for ObReadTransaction4Data {
 ///  "type": "object",
 ///  "properties": {
 ///    "Reference": {
-///      "description": "The unique reference that the creditor assigns to unambiguously identify the payment transaction.\n\nIf available, the initiating party should provide this reference in the structured remittance information to enable reconciliation by the creditor upon receipt of the amount of money.\n\nIf the business context requires the use of a creditor reference or a payment remit identification, and only one identifier can be passed through the end-to-end chain, the creditor's reference or payment remittance identification should be quoted in the end-to-end transaction identification.\n\n:::note\nFaster Payments Scheme can accept only 18 characters for the `Reference` field.\n:::\n\n:::caution\nOnly one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.\n:::",
+///      "description": "The unique reference that the creditor assigns to unambiguously identify the payment transaction.\n\nIf available, the initiating party should provide this reference in the structured remittance information to enable reconciliation by the creditor upon receipt of the amount of money.\n\nIf the business context requires the use of a creditor reference or a payment remit identification, and only one identifier can be passed through the end-to-end chain, the creditor's reference or payment remittance identification should be quoted in the end-to-end transaction identification.\n\n:::note\nFaster Payments Scheme can accept only 18 characters for the `Reference` field.\n:::\n\n:::warning\nOnly one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.\n:::",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
@@ -19027,7 +19051,7 @@ pub struct ObRemittanceInformation1 {
     /// Faster Payments Scheme can accept only 18 characters for the `Reference` field.
     /// :::
     ///
-    /// :::caution
+    /// :::warning
     /// Only one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.
     /// :::
     #[serde(
@@ -19062,7 +19086,7 @@ impl ::std::default::Default for ObRemittanceInformation1 {
 /// Faster Payments Scheme can accept only 18 characters for the `Reference` field.
 /// :::
 ///
-/// :::caution
+/// :::warning
 /// Only one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.
 /// :::
 ///
@@ -19070,7 +19094,7 @@ impl ::std::default::Default for ObRemittanceInformation1 {
 ///
 /// ```json
 ///{
-///  "description": "The unique reference that the creditor assigns to unambiguously identify the payment transaction.\n\nIf available, the initiating party should provide this reference in the structured remittance information to enable reconciliation by the creditor upon receipt of the amount of money.\n\nIf the business context requires the use of a creditor reference or a payment remit identification, and only one identifier can be passed through the end-to-end chain, the creditor's reference or payment remittance identification should be quoted in the end-to-end transaction identification.\n\n:::note\nFaster Payments Scheme can accept only 18 characters for the `Reference` field.\n:::\n\n:::caution\nOnly one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.\n:::",
+///  "description": "The unique reference that the creditor assigns to unambiguously identify the payment transaction.\n\nIf available, the initiating party should provide this reference in the structured remittance information to enable reconciliation by the creditor upon receipt of the amount of money.\n\nIf the business context requires the use of a creditor reference or a payment remit identification, and only one identifier can be passed through the end-to-end chain, the creditor's reference or payment remittance identification should be quoted in the end-to-end transaction identification.\n\n:::note\nFaster Payments Scheme can accept only 18 characters for the `Reference` field.\n:::\n\n:::warning\nOnly one reference should be provided, if both `Reference` and `Unstructured` parameters are provided, then the `Unstructured` parameter will be ignored.\n:::",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1
@@ -20341,7 +20365,7 @@ impl ::std::convert::From<::serde_json::Map<::std::string::String, ::serde_json:
 ///      "format": "date-time"
 ///    },
 ///    "Frequency": {
-///      "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`",
+///      "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`",
 ///      "type": "string",
 ///      "maxLength": 35,
 ///      "minLength": 1
@@ -20412,9 +20436,11 @@ pub struct ObStandingOrder4 {
     )]
     pub first_payment_date_time: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
     /// The frequency of the standing order:
-    /// - `EvryDay`: Every day
-    /// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-    /// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`EvryDay`** | Every day |
+    /// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+    /// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
     ///
     /// Example values:
     /// - `EvryDay`
@@ -20561,9 +20587,11 @@ impl<'de> ::serde::Deserialize<'de> for ObStandingOrder4FirstPaymentAmountCurren
     }
 }
 /// The frequency of the standing order:
-/// - `EvryDay`: Every day
-/// - `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)
-/// - `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EvryDay`** | Every day |
+/// | **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |
+/// | **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |
 ///
 /// Example values:
 /// - `EvryDay`
@@ -20574,7 +20602,7 @@ impl<'de> ::serde::Deserialize<'de> for ObStandingOrder4FirstPaymentAmountCurren
 ///
 /// ```json
 ///{
-///  "description": "The frequency of the standing order:\n- `EvryDay`: Every day\n- `IntrvlWkDay`: Only one week interval is supported (01) and any day within the week (01 to 07)\n- `IntrvlMnthDay`: Only one month interval is supported (01) and any day within the month (1 to 31)\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`",
+///  "description": "The frequency of the standing order:\n| Value | Description |\n| --- | --- |\n| **`EvryDay`** | Every day |\n| **`IntrvlWkDay`** | Only one week interval is supported (01) and any day within the week (01 to 07) |\n| **`IntrvlMnthDay`** | Only one month interval is supported (01) and any day within the month (1 to 31) |\n\nExample values:\n- `EvryDay`\n- `IntrvlWkDay:01:0[1-7]`\n- `IntrvlMnthDay:01:(0[1-9]|[12][0-9]|3[01])`",
 ///  "type": "string",
 ///  "maxLength": 35,
 ///  "minLength": 1

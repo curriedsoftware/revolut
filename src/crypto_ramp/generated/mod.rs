@@ -702,13 +702,13 @@ impl ::std::fmt::Display for CurrencyCryptoCode {
         self.0.fmt(f)
     }
 }
-///The ID of the currency, obtained from the [`/config`](https://developer.revolut.com/docs/crypto-ramp/retrieve-configuration) endpoint.
+///The ID of the currency, obtained from the [`/config`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-configuration) or [`/sell-config`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-sell-configuration) endpoint.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The ID of the currency, obtained from the [`/config`](https://developer.revolut.com/docs/crypto-ramp/retrieve-configuration) endpoint.",
+///  "description": "The ID of the currency, obtained from the [`/config`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-configuration) or [`/sell-config`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-sell-configuration) endpoint.",
 ///  "type": "string"
 ///}
 /// ```text
@@ -826,7 +826,14 @@ pub struct DisabledByKillSwitchError {
 ///    "ORDER_CREATED",
 ///    "ORDER_PROCESSING",
 ///    "ORDER_COMPLETED",
-///    "ORDER_FAILED"
+///    "ORDER_FAILED",
+///    "SELL_ORDER_CREATED",
+///    "SELL_ORDER_PROCESSING",
+///    "SELL_ORDER_COMPLETED",
+///    "SELL_ORDER_FAILED",
+///    "SELL_ORDER_EXPIRED",
+///    "SELL_ORDER_REFUNDED",
+///    "SELL_ORDER_CREDITED_AS_CRYPTO"
 ///  ]
 ///}
 /// ```text
@@ -852,6 +859,20 @@ pub enum EventType {
     OrderCompleted,
     #[serde(rename = "ORDER_FAILED")]
     OrderFailed,
+    #[serde(rename = "SELL_ORDER_CREATED")]
+    SellOrderCreated,
+    #[serde(rename = "SELL_ORDER_PROCESSING")]
+    SellOrderProcessing,
+    #[serde(rename = "SELL_ORDER_COMPLETED")]
+    SellOrderCompleted,
+    #[serde(rename = "SELL_ORDER_FAILED")]
+    SellOrderFailed,
+    #[serde(rename = "SELL_ORDER_EXPIRED")]
+    SellOrderExpired,
+    #[serde(rename = "SELL_ORDER_REFUNDED")]
+    SellOrderRefunded,
+    #[serde(rename = "SELL_ORDER_CREDITED_AS_CRYPTO")]
+    SellOrderCreditedAsCrypto,
 }
 impl ::std::fmt::Display for EventType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -860,6 +881,13 @@ impl ::std::fmt::Display for EventType {
             Self::OrderProcessing => f.write_str("ORDER_PROCESSING"),
             Self::OrderCompleted => f.write_str("ORDER_COMPLETED"),
             Self::OrderFailed => f.write_str("ORDER_FAILED"),
+            Self::SellOrderCreated => f.write_str("SELL_ORDER_CREATED"),
+            Self::SellOrderProcessing => f.write_str("SELL_ORDER_PROCESSING"),
+            Self::SellOrderCompleted => f.write_str("SELL_ORDER_COMPLETED"),
+            Self::SellOrderFailed => f.write_str("SELL_ORDER_FAILED"),
+            Self::SellOrderExpired => f.write_str("SELL_ORDER_EXPIRED"),
+            Self::SellOrderRefunded => f.write_str("SELL_ORDER_REFUNDED"),
+            Self::SellOrderCreditedAsCrypto => f.write_str("SELL_ORDER_CREDITED_AS_CRYPTO"),
         }
     }
 }
@@ -871,6 +899,13 @@ impl ::std::str::FromStr for EventType {
             "ORDER_PROCESSING" => Ok(Self::OrderProcessing),
             "ORDER_COMPLETED" => Ok(Self::OrderCompleted),
             "ORDER_FAILED" => Ok(Self::OrderFailed),
+            "SELL_ORDER_CREATED" => Ok(Self::SellOrderCreated),
+            "SELL_ORDER_PROCESSING" => Ok(Self::SellOrderProcessing),
+            "SELL_ORDER_COMPLETED" => Ok(Self::SellOrderCompleted),
+            "SELL_ORDER_FAILED" => Ok(Self::SellOrderFailed),
+            "SELL_ORDER_EXPIRED" => Ok(Self::SellOrderExpired),
+            "SELL_ORDER_REFUNDED" => Ok(Self::SellOrderRefunded),
+            "SELL_ORDER_CREDITED_AS_CRYPTO" => Ok(Self::SellOrderCreditedAsCrypto),
             _ => Err("invalid value".into()),
         }
     }
@@ -1006,7 +1041,7 @@ pub struct NotFoundError {
 ///  ],
 ///  "properties": {
 ///    "additionalProperties": {
-///      "description": "The additional properties passed in the call to the [`/buy`](https://developer.revolut.com/docs/crypto-ramp/retrieve-a-redirect-url) endpoint under the `additionalProperties.*` query parameter(s), if such properties were provided.",
+///      "description": "The additional properties passed in the call to the [`/buy`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-a-redirect-url) endpoint under the `additionalProperties.*` query parameter(s), if such properties were provided.",
 ///      "type": "object",
 ///      "additionalProperties": {
 ///        "type": "string"
@@ -1084,7 +1119,7 @@ pub struct NotFoundError {
 ///      "format": "uuid"
 ///    },
 ///    "payment": {
-///      "description": "The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.",
+///      "description": "The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.",
 ///      "type": "string",
 ///      "enum": [
 ///        "card",
@@ -1122,7 +1157,7 @@ pub struct NotFoundError {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Order {
-    ///The additional properties passed in the call to the [`/buy`](https://developer.revolut.com/docs/crypto-ramp/retrieve-a-redirect-url) endpoint under the `additionalProperties.*` query parameter(s), if such properties were provided.
+    ///The additional properties passed in the call to the [`/buy`](https://developer.revolut.com/docs/api/crypto-ramp#retrieve-a-redirect-url) endpoint under the `additionalProperties.*` query parameter(s), if such properties were provided.
     #[serde(
         rename = "additionalProperties",
         default,
@@ -1143,7 +1178,7 @@ pub struct Order {
     pub fiat: MoneyFiat,
     ///The external UUID of the order.
     pub id: ::uuid::Uuid,
-    ///The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.
+    ///The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.
     pub payment: OrderPayment,
     ///The state of order processing.
     pub status: OrderStatus,
@@ -1306,13 +1341,13 @@ pub struct OrderFeesPartnerCurrency {
     pub partner_fee: MoneyFiat,
     pub ramp_fee: MoneyFiat,
 }
-///The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.
+///The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.",
+///  "description": "The [payment method](https://developer.revolut.com/docs/guides/crypto-ramp/introduction-to-revolut-ramp/coverage-and-other-details/payment-options) used for the purchase.",
 ///  "type": "string",
 ///  "enum": [
 ///    "card",
@@ -1555,7 +1590,7 @@ pub struct Quote {
 ///  ],
 ///  "properties": {
 ///    "ramp_redirect_url": {
-///      "description": "The URL to Revolut Ramp to which to redirect the customer for the purchase.",
+///      "description": "The URL to Revolut Ramp to which to redirect the customer for the crypto purchase or sale.",
 ///      "type": "string",
 ///      "format": "uri"
 ///    }
@@ -1565,8 +1600,783 @@ pub struct Quote {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct RampRedirectUrl {
-    ///The URL to Revolut Ramp to which to redirect the customer for the purchase.
+    ///The URL to Revolut Ramp to which to redirect the customer for the crypto purchase or sale.
     pub ramp_redirect_url: ::std::string::String,
+}
+///`SellConfig`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "countries",
+///    "crypto",
+///    "fiat",
+///    "payout_methods",
+///    "version"
+///  ],
+///  "properties": {
+///    "countries": {
+///      "description": "The list of customer countries supported by Revolut Ramp for selling crypto – for your customer to be able to sell crypto via Revolut Ramp, they must be resident in one of those countries.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/CountryCode"
+///      }
+///    },
+///    "crypto": {
+///      "description": "The list of cryptocurrencies supported by Revolut Ramp for selling.",
+///      "type": "array",
+///      "items": {
+///        "description": "A supported crypto currency and blockchain pair.",
+///        "type": "object",
+///        "required": [
+///          "blockchain",
+///          "currency",
+///          "id"
+///        ],
+///        "properties": {
+///          "blockchain": {
+///            "$ref": "#/components/schemas/Blockchain"
+///          },
+///          "currency": {
+///            "$ref": "#/components/schemas/CurrencyCryptoCode"
+///          },
+///          "id": {
+///            "description": "The unique identifier of the crypto currency-blockchain pair.\nUse it throughout the sell API to reference the specific crypto.",
+///            "type": "string"
+///          },
+///          "smartContractAddress": {
+///            "description": "The smart contract address. Returned only for tokens.",
+///            "type": "string"
+///          }
+///        }
+///      }
+///    },
+///    "fiat": {
+///      "description": "The supported payout currencies and limits.",
+///      "type": "array",
+///      "items": {
+///        "description": "A supported fiat payout currency and its limits.",
+///        "type": "object",
+///        "required": [
+///          "currency",
+///          "max_limit",
+///          "min_limit"
+///        ],
+///        "properties": {
+///          "currency": {
+///            "$ref": "#/components/schemas/CurrencyFiat"
+///          },
+///          "max_limit": {
+///            "description": "The maximum allowed fiat payout amount.",
+///            "type": "number",
+///            "format": "float"
+///          },
+///          "min_limit": {
+///            "description": "The minimum allowed fiat payout amount.",
+///            "type": "number",
+///            "format": "float"
+///          }
+///        }
+///      }
+///    },
+///    "payout_methods": {
+///      "description": "The list of available fiat payout methods.",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "revolut"
+///        ]
+///      }
+///    },
+///    "version": {
+///      "description": "The Revolut Ramp sell configuration version.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellConfig {
+    ///The list of customer countries supported by Revolut Ramp for selling crypto – for your customer to be able to sell crypto via Revolut Ramp, they must be resident in one of those countries.
+    pub countries: ::std::vec::Vec<CountryCode>,
+    ///The list of cryptocurrencies supported by Revolut Ramp for selling.
+    pub crypto: ::std::vec::Vec<SellConfigCryptoItem>,
+    ///The supported payout currencies and limits.
+    pub fiat: ::std::vec::Vec<SellConfigFiatItem>,
+    ///The list of available fiat payout methods.
+    pub payout_methods: ::std::vec::Vec<SellConfigPayoutMethodsItem>,
+    ///The Revolut Ramp sell configuration version.
+    pub version: ::std::string::String,
+}
+///A supported crypto currency and blockchain pair.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A supported crypto currency and blockchain pair.",
+///  "type": "object",
+///  "required": [
+///    "blockchain",
+///    "currency",
+///    "id"
+///  ],
+///  "properties": {
+///    "blockchain": {
+///      "$ref": "#/components/schemas/Blockchain"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/CurrencyCryptoCode"
+///    },
+///    "id": {
+///      "description": "The unique identifier of the crypto currency-blockchain pair.\nUse it throughout the sell API to reference the specific crypto.",
+///      "type": "string"
+///    },
+///    "smartContractAddress": {
+///      "description": "The smart contract address. Returned only for tokens.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellConfigCryptoItem {
+    pub blockchain: Blockchain,
+    pub currency: CurrencyCryptoCode,
+    /// The unique identifier of the crypto currency-blockchain pair.
+    /// Use it throughout the sell API to reference the specific crypto.
+    pub id: ::std::string::String,
+    ///The smart contract address. Returned only for tokens.
+    #[serde(
+        rename = "smartContractAddress",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub smart_contract_address: ::std::option::Option<::std::string::String>,
+}
+///A supported fiat payout currency and its limits.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A supported fiat payout currency and its limits.",
+///  "type": "object",
+///  "required": [
+///    "currency",
+///    "max_limit",
+///    "min_limit"
+///  ],
+///  "properties": {
+///    "currency": {
+///      "$ref": "#/components/schemas/CurrencyFiat"
+///    },
+///    "max_limit": {
+///      "description": "The maximum allowed fiat payout amount.",
+///      "type": "number",
+///      "format": "float"
+///    },
+///    "min_limit": {
+///      "description": "The minimum allowed fiat payout amount.",
+///      "type": "number",
+///      "format": "float"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellConfigFiatItem {
+    pub currency: CurrencyFiat,
+    ///The maximum allowed fiat payout amount.
+    pub max_limit: f32,
+    ///The minimum allowed fiat payout amount.
+    pub min_limit: f32,
+}
+///`SellConfigPayoutMethodsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "revolut"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum SellConfigPayoutMethodsItem {
+    #[serde(rename = "revolut")]
+    Revolut,
+}
+impl ::std::fmt::Display for SellConfigPayoutMethodsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Revolut => f.write_str("revolut"),
+        }
+    }
+}
+impl ::std::str::FromStr for SellConfigPayoutMethodsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "revolut" => Ok(Self::Revolut),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for SellConfigPayoutMethodsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for SellConfigPayoutMethodsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for SellConfigPayoutMethodsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Crypto to fiat exchange order
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Crypto to fiat exchange order",
+///  "type": "object",
+///  "required": [
+///    "created_at",
+///    "crypto",
+///    "deposit_wallet_address",
+///    "exchange_rate",
+///    "fees",
+///    "fees_partner_currency",
+///    "fiat",
+///    "payment",
+///    "status",
+///    "updated_at"
+///  ],
+///  "properties": {
+///    "created_at": {
+///      "description": "The UTC date and time of sell order creation in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "crypto": {
+///      "$ref": "#/components/schemas/MoneyCryptoId"
+///    },
+///    "deposit_wallet_address": {
+///      "description": "The Revolut-generated crypto wallet address to which the customer must deposit the crypto for the sell order.",
+///      "type": "string"
+///    },
+///    "exchange_rate": {
+///      "description": "The crypto-to-fiat exchange rate for the sell order.\nUntil the order is completed, this is the estimated exchange rate.",
+///      "type": "number",
+///      "format": "float"
+///    },
+///    "fail_reason": {
+///      "$ref": "#/components/schemas/SellOrderFailReason"
+///    },
+///    "fees": {
+///      "description": "The fees for the sell order.\nUntil the order is completed, these are the estimated fees.",
+///      "type": "object",
+///      "required": [
+///        "ramp_fee"
+///      ],
+///      "properties": {
+///        "partner_fee": {
+///          "$ref": "#/components/schemas/MoneyFiat"
+///        },
+///        "ramp_fee": {
+///          "$ref": "#/components/schemas/MoneyFiat"
+///        }
+///      }
+///    },
+///    "fees_partner_currency": {
+///      "description": "The fees converted to the partner's currency.\nThis object is always returned; it is returned as `{}` when a partner exchange rate is not available.",
+///      "type": "object",
+///      "properties": {
+///        "partner_fee": {
+///          "$ref": "#/components/schemas/MoneyFiat"
+///        },
+///        "ramp_fee": {
+///          "$ref": "#/components/schemas/MoneyFiat"
+///        }
+///      }
+///    },
+///    "fiat": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    },
+///    "id": {
+///      "description": "Your external identifier for the sell order.\nReturned only if `orderId` was provided when the sell session was created.",
+///      "type": "string",
+///      "format": "uuid | ulid"
+///    },
+///    "payment": {
+///      "description": "The payout method used to receive the fiat proceeds.",
+///      "type": "string",
+///      "enum": [
+///        "revolut"
+///      ]
+///    },
+///    "status": {
+///      "$ref": "#/components/schemas/SellOrderStatus"
+///    },
+///    "transaction_hash": {
+///      "description": "The blockchain deposit transaction hash.\nAbsent if no crypto deposit transaction has been associated with the order yet.",
+///      "type": "string"
+///    },
+///    "updated_at": {
+///      "description": "The UTC date and time of the latest sell order update in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "wallet": {
+///      "description": "The crypto wallet address from which the customer sends the crypto for the sell order.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellOrder {
+    ///The UTC date and time of sell order creation in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+    pub crypto: MoneyCryptoId,
+    ///The Revolut-generated crypto wallet address to which the customer must deposit the crypto for the sell order.
+    pub deposit_wallet_address: ::std::string::String,
+    /// The crypto-to-fiat exchange rate for the sell order.
+    /// Until the order is completed, this is the estimated exchange rate.
+    pub exchange_rate: f32,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fail_reason: ::std::option::Option<SellOrderFailReason>,
+    pub fees: SellOrderFees,
+    pub fees_partner_currency: SellOrderFeesPartnerCurrency,
+    pub fiat: MoneyFiat,
+    /// Your external identifier for the sell order.
+    /// Returned only if `orderId` was provided when the sell session was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<::std::string::String>,
+    ///The payout method used to receive the fiat proceeds.
+    pub payment: SellOrderPayment,
+    pub status: SellOrderStatus,
+    /// The blockchain deposit transaction hash.
+    /// Absent if no crypto deposit transaction has been associated with the order yet.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_hash: ::std::option::Option<::std::string::String>,
+    ///The UTC date and time of the latest sell order update in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
+    ///The crypto wallet address from which the customer sends the crypto for the sell order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub wallet: ::std::option::Option<::std::string::String>,
+}
+/// The public outcome reason returned when the sell order status is `FAILED`.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`EXPIRED`** | The expected crypto deposit was not received in time. |
+/// | **`REFUNDED`** | The deposited crypto was returned. |
+/// | **`FAILED`** | The order failed without a more specific public outcome. |
+/// | **`CREDITED_AS_CRYPTO`** | The order breached the slippage threshold and the customer was credited in crypto. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The public outcome reason returned when the sell order status is `FAILED`.\n\n| Value | Description |\n| --- | --- |\n| **`EXPIRED`** | The expected crypto deposit was not received in time. |\n| **`REFUNDED`** | The deposited crypto was returned. |\n| **`FAILED`** | The order failed without a more specific public outcome. |\n| **`CREDITED_AS_CRYPTO`** | The order breached the slippage threshold and the customer was credited in crypto. |",
+///  "type": "string",
+///  "enum": [
+///    "EXPIRED",
+///    "REFUNDED",
+///    "FAILED",
+///    "CREDITED_AS_CRYPTO"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum SellOrderFailReason {
+    #[serde(rename = "EXPIRED")]
+    Expired,
+    #[serde(rename = "REFUNDED")]
+    Refunded,
+    #[serde(rename = "FAILED")]
+    Failed,
+    #[serde(rename = "CREDITED_AS_CRYPTO")]
+    CreditedAsCrypto,
+}
+impl ::std::fmt::Display for SellOrderFailReason {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Expired => f.write_str("EXPIRED"),
+            Self::Refunded => f.write_str("REFUNDED"),
+            Self::Failed => f.write_str("FAILED"),
+            Self::CreditedAsCrypto => f.write_str("CREDITED_AS_CRYPTO"),
+        }
+    }
+}
+impl ::std::str::FromStr for SellOrderFailReason {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "EXPIRED" => Ok(Self::Expired),
+            "REFUNDED" => Ok(Self::Refunded),
+            "FAILED" => Ok(Self::Failed),
+            "CREDITED_AS_CRYPTO" => Ok(Self::CreditedAsCrypto),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for SellOrderFailReason {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for SellOrderFailReason {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for SellOrderFailReason {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// The fees for the sell order.
+/// Until the order is completed, these are the estimated fees.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The fees for the sell order.\nUntil the order is completed, these are the estimated fees.",
+///  "type": "object",
+///  "required": [
+///    "ramp_fee"
+///  ],
+///  "properties": {
+///    "partner_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    },
+///    "ramp_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellOrderFees {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub partner_fee: ::std::option::Option<MoneyFiat>,
+    pub ramp_fee: MoneyFiat,
+}
+/// The fees converted to the partner's currency.
+/// This object is always returned; it is returned as `{}` when a partner exchange rate is not available.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The fees converted to the partner's currency.\nThis object is always returned; it is returned as `{}` when a partner exchange rate is not available.",
+///  "type": "object",
+///  "properties": {
+///    "partner_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    },
+///    "ramp_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellOrderFeesPartnerCurrency {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub partner_fee: ::std::option::Option<MoneyFiat>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub ramp_fee: ::std::option::Option<MoneyFiat>,
+}
+impl ::std::default::Default for SellOrderFeesPartnerCurrency {
+    fn default() -> Self {
+        Self {
+            partner_fee: Default::default(),
+            ramp_fee: Default::default(),
+        }
+    }
+}
+///The payout method used to receive the fiat proceeds.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The payout method used to receive the fiat proceeds.",
+///  "type": "string",
+///  "enum": [
+///    "revolut"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum SellOrderPayment {
+    #[serde(rename = "revolut")]
+    Revolut,
+}
+impl ::std::fmt::Display for SellOrderPayment {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Revolut => f.write_str("revolut"),
+        }
+    }
+}
+impl ::std::str::FromStr for SellOrderPayment {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "revolut" => Ok(Self::Revolut),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for SellOrderPayment {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for SellOrderPayment {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for SellOrderPayment {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// The status of a sell order.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`AWAITING_DEPOSIT`** | The order is awaiting the customer's crypto deposit. |
+/// | **`PROCESSING`** | The crypto deposit was received and the order is being processed. |
+/// | **`COMPLETED`** | The fiat payout was completed. |
+/// | **`FAILED`** | The order reached a terminal failure outcome. See `fail_reason` for the public outcome reason. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The status of a sell order.\n\n| Value | Description |\n| --- | --- |\n| **`AWAITING_DEPOSIT`** | The order is awaiting the customer's crypto deposit. |\n| **`PROCESSING`** | The crypto deposit was received and the order is being processed. |\n| **`COMPLETED`** | The fiat payout was completed. |\n| **`FAILED`** | The order reached a terminal failure outcome. See `fail_reason` for the public outcome reason. |",
+///  "type": "string",
+///  "enum": [
+///    "AWAITING_DEPOSIT",
+///    "PROCESSING",
+///    "COMPLETED",
+///    "FAILED"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum SellOrderStatus {
+    #[serde(rename = "AWAITING_DEPOSIT")]
+    AwaitingDeposit,
+    #[serde(rename = "PROCESSING")]
+    Processing,
+    #[serde(rename = "COMPLETED")]
+    Completed,
+    #[serde(rename = "FAILED")]
+    Failed,
+}
+impl ::std::fmt::Display for SellOrderStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AwaitingDeposit => f.write_str("AWAITING_DEPOSIT"),
+            Self::Processing => f.write_str("PROCESSING"),
+            Self::Completed => f.write_str("COMPLETED"),
+            Self::Failed => f.write_str("FAILED"),
+        }
+    }
+}
+impl ::std::str::FromStr for SellOrderStatus {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "AWAITING_DEPOSIT" => Ok(Self::AwaitingDeposit),
+            "PROCESSING" => Ok(Self::Processing),
+            "COMPLETED" => Ok(Self::Completed),
+            "FAILED" => Ok(Self::Failed),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for SellOrderStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for SellOrderStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for SellOrderStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`SellOrders`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "array",
+///  "items": {
+///    "$ref": "#/components/schemas/SellOrder"
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct SellOrders(pub ::std::vec::Vec<SellOrder>);
+impl ::std::ops::Deref for SellOrders {
+    type Target = ::std::vec::Vec<SellOrder>;
+    fn deref(&self) -> &::std::vec::Vec<SellOrder> {
+        &self.0
+    }
+}
+impl ::std::convert::From<SellOrders> for ::std::vec::Vec<SellOrder> {
+    fn from(value: SellOrders) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<SellOrder>> for SellOrders {
+    fn from(value: ::std::vec::Vec<SellOrder>) -> Self {
+        Self(value)
+    }
+}
+///The exchange price for selling crypto for fiat, including fees.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The exchange price for selling crypto for fiat, including fees.",
+///  "type": "object",
+///  "required": [
+///    "fiat",
+///    "service_fee"
+///  ],
+///  "properties": {
+///    "fiat": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    },
+///    "partner_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    },
+///    "service_fee": {
+///      "$ref": "#/components/schemas/MoneyFiat"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SellQuote {
+    pub fiat: MoneyFiat,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub partner_fee: ::std::option::Option<MoneyFiat>,
+    pub service_fee: MoneyFiat,
 }
 ///Thrown when an unexpected error happens.
 ///
@@ -1631,7 +2441,7 @@ pub struct UnexpectedError {
 ///      "format": "uuid"
 ///    },
 ///    "signing_secret": {
-///      "description": "The [signing secret](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/tutorials/work-with-webhooks/verify-the-payload-signature#webhook-signing-secret) for the webhook.\nUse it to verify the signature for the webhook's request payload.",
+///      "description": "The [signing secret](https://developer.revolut.com/docs/guides/crypto-ramp/tutorials/work-with-webhooks/verify-the-payload-signature#webhook-signing-secret) for the webhook.\nUse it to verify the signature for the webhook's request payload.",
 ///      "type": "string"
 ///    },
 ///    "url": {
@@ -1649,7 +2459,7 @@ pub struct Webhook {
     pub events: ::std::vec::Vec<EventType>,
     ///The UUID of the webhook.
     pub id: ::uuid::Uuid,
-    /// The [signing secret](https://developer.revolut.com/docs/guides/crypto-ramp/guides/buy-crypto/tutorials/work-with-webhooks/verify-the-payload-signature#webhook-signing-secret) for the webhook.
+    /// The [signing secret](https://developer.revolut.com/docs/guides/crypto-ramp/tutorials/work-with-webhooks/verify-the-payload-signature#webhook-signing-secret) for the webhook.
     /// Use it to verify the signature for the webhook's request payload.
     pub signing_secret: ::std::string::String,
     /// The webhook's URL to which event notifications will be sent.

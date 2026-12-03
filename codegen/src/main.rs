@@ -82,6 +82,9 @@ fn generate(contents: &str) -> String {
     // Drop `discriminator` objects lacking the required `propertyName` (some
     // specs supply only `mapping`); without it the oneOf is emitted untagged.
     strip_invalid_discriminators(&mut schemas);
+    // Some specs are OpenAPI 3.1 (JSON Schema 2020-12), but progenitor's
+    // `openapiv3` parser only understands 3.0. Rewrite the 3.1-only spellings.
+    downgrade_to_openapi_3_0(&mut schemas);
     dedup_enums(&mut schemas);
     // typify de-duplicates names between two inline subschemas, but not between
     // an inline subschema and a top-level schema. When an inline enum's derived
@@ -327,6 +330,64 @@ fn strip_invalid_discriminators(value: &mut serde_yaml::Value) {
         serde_yaml::Value::Sequence(seq) => {
             for v in seq.iter_mut() {
                 strip_invalid_discriminators(v);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Recursively rewrite OpenAPI 3.1 schema spellings into their 3.0 equivalents:
+///   - `type: [T, "null"]` becomes `type: T` + `nullable: true`;
+///   - numeric `exclusiveMinimum: n` / `exclusiveMaximum: n` become
+///     `minimum: n` / `maximum: n` + the boolean `exclusive*: true` flag.
+///
+/// 3.0 documents are left untouched.
+fn downgrade_to_openapi_3_0(value: &mut serde_yaml::Value) {
+    match value {
+        serde_yaml::Value::Mapping(map) => {
+            let type_key = serde_yaml::Value::String("type".into());
+            if let Some(serde_yaml::Value::Sequence(types)) = map.get(&type_key) {
+                let nullable = types.iter().any(|t| t.as_str() == Some("null"));
+                let rest: Vec<serde_yaml::Value> = types
+                    .iter()
+                    .filter(|t| t.as_str() != Some("null"))
+                    .cloned()
+                    .collect();
+                match <[serde_yaml::Value; 1]>::try_from(rest) {
+                    Ok([single]) => {
+                        map.insert(type_key, single);
+                    }
+                    // No 3.0 spelling for a multi-type union: leave it untyped.
+                    Err(_) => {
+                        map.remove(&type_key);
+                    }
+                }
+                if nullable {
+                    map.insert(
+                        serde_yaml::Value::String("nullable".into()),
+                        serde_yaml::Value::Bool(true),
+                    );
+                }
+            }
+            for (exclusive, inclusive) in [
+                ("exclusiveMinimum", "minimum"),
+                ("exclusiveMaximum", "maximum"),
+            ] {
+                let exclusive_key = serde_yaml::Value::String(exclusive.into());
+                if let Some(bound @ serde_yaml::Value::Number(_)) =
+                    map.get(&exclusive_key).cloned()
+                {
+                    map.insert(serde_yaml::Value::String(inclusive.into()), bound);
+                    map.insert(exclusive_key, serde_yaml::Value::Bool(true));
+                }
+            }
+            for (_, v) in map.iter_mut() {
+                downgrade_to_openapi_3_0(v);
+            }
+        }
+        serde_yaml::Value::Sequence(seq) => {
+            for v in seq.iter_mut() {
+                downgrade_to_openapi_3_0(v);
             }
         }
         _ => {}

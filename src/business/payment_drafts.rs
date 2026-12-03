@@ -183,6 +183,7 @@ mod tests {
             Self {
                 id: "00000000-0000-0000-0000-000000000000".parse().unwrap(),
                 scheduled_for: None,
+                source: None,
                 title: None,
                 payments_count: 1,
             }

@@ -35,6 +35,7 @@ pub mod error {
 ///
 /// ```json
 ///{
+///  "title": "Address-v2",
 ///  "description": "Object containing address details.",
 ///  "type": "object",
 ///  "required": [
@@ -515,6 +516,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV2StreetLine2 {
 ///
 /// ```json
 ///{
+///  "title": "Address-v3",
 ///  "description": "Details of a physical address.",
 ///  "type": "object",
 ///  "required": [
@@ -1007,6 +1009,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV3StreetLine2 {
 ///
 /// ```json
 ///{
+///  "title": "Address-v4",
 ///  "description": "Details of a physical address.",
 ///  "type": "object",
 ///  "required": [
@@ -1029,7 +1032,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV3StreetLine2 {
 ///      "pattern": "^[A-Z]{2}$"
 ///    },
 ///    "country_subdivision_code": {
-///      "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::caution\nThe parameter is required for countries listed on the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) page.\n:::",
+///      "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::warning\nRequired when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.\n:::",
 ///      "type": "string",
 ///      "maxLength": 6,
 ///      "minLength": 5,
@@ -1069,8 +1072,8 @@ pub struct AddressV4 {
     ///
     /// For example, for London in the United Kingdom, use `GB-LND`.
     ///
-    /// :::caution
-    /// The parameter is required for countries listed on the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) page.
+    /// :::warning
+    /// Required when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.
     /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub country_subdivision_code: ::std::option::Option<AddressV4CountrySubdivisionCode>,
@@ -1237,15 +1240,15 @@ impl<'de> ::serde::Deserialize<'de> for AddressV4CountryCode {
 ///
 /// For example, for London in the United Kingdom, use `GB-LND`.
 ///
-/// :::caution
-/// The parameter is required for countries listed on the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) page.
+/// :::warning
+/// Required when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::caution\nThe parameter is required for countries listed on the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) page.\n:::",
+///  "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::warning\nRequired when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.\n:::",
 ///  "type": "string",
 ///  "maxLength": 6,
 ///  "minLength": 5,
@@ -1619,6 +1622,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV4StreetLine2 {
 ///
 /// ```json
 ///{
+///  "title": "Airline-Data-v2",
 ///  "description": "Object containing additional information about an airline booking associated with the order.\n\nUse this object to provide required data to enable **Revolut Flight Alerts**. This feature allows users to receive real-time flight updates such as check-in reminders, boarding alerts, and notifications for cancellations or delays in the Revolut app.\n\nTo enable **Revolut Flight Alerts** functionalities in the Revolut app, the following fields are **required** on order creation or update, before capturing the order:\n  ```\n  tickets_purchase,\n  journey_legs,\n  booking_url\n  ```\n\n:::note\nThese are the specific data field requirements for merchants who must provide airline data. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n| Required for airline/charter merchants | Required for OTA merchants |\n| -------------------------------------- | -------------------------- |\n| <ul><li>`booking_id`</li><li>`fulfillment_date`</li><li>`passengers[].first_name`</li><li>`passengers[].last_name`</li><li>`journey_legs[].pnr`</li><li>`journey_legs[].sequence`</li><li>`journey_legs[].flight_number`</li><li>`journey_legs[].travel_date`</li><li>`journey_legs[].airline_code`</li><li>`journey_legs[].departure_airport_code`</li><li>`journey_legs[].arrival_airport_code`</li></ul> | <ul><li>`booking_id`</li><li>`fulfillment_date`</li><li>`passengers[].first_name`</li><li>`passengers[].last_name`</li><li>`journey_legs[].pnr`</li><li>`journey_legs[].arrival_airport_code`</li></ul> |\n:::",
 ///  "type": "object",
 ///  "required": [
@@ -1629,11 +1633,11 @@ impl<'de> ::serde::Deserialize<'de> for AddressV4StreetLine2 {
 ///      "$ref": "#/components/schemas/Booking-Id"
 ///    },
 ///    "booking_url": {
-///      "description": "URL to the online portal for managing the airline booking, which includes check-in functionality. This URL may be a personalised, pre-populated check-in link specific to the user or a generic link, and it is essential for enabling direct access to booking details within the Revolut app.\n\n:::info\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.\n\nProvide the info on order creation or update, before capturing the order.\n:::\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "URL to the online portal for managing the airline booking, which includes check-in functionality. This URL may be a personalised, pre-populated check-in link specific to the user or a generic link, and it is essential for enabling direct access to booking details within the Revolut app.\n\n:::note\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.\n\nProvide the info on order creation or update, before capturing the order.\n:::\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 2000,
-///      "pattern": "^https?:\\/{2}.+/gi"
+///      "pattern": "^https?:\\/{2}.+"
 ///    },
 ///    "crs_code": {
 ///      "description": "The code of the Computer Reservation System (CRS) used to make the booking and purchase the ticket.",
@@ -1641,7 +1645,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV4StreetLine2 {
 ///      "maxLength": 4
 ///    },
 ///    "fulfillment_date": {
-///      "description": "The UTC date and time of the final journey leg.\n\n:::caution\nThe following limitations apply:\n  - When creating or updating an order, `fulfillment_date` cannot be set to a date in the past.\n  - When updating an order, if the current `fulfillment_date` value is already in the past, it cannot be modified. The date must remain as is to maintain data integrity for completed transactions.\n:::",
+///      "description": "The UTC date and time of the final journey leg.\n\n:::warning\nThe following limitations apply:\n  - When creating or updating an order, `fulfillment_date` cannot be set to a date in the past.\n  - When updating an order, if the current `fulfillment_date` value is already in the past, it cannot be modified. The date must remain as is to maintain data integrity for completed transactions.\n:::",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
@@ -1671,7 +1675,7 @@ impl<'de> ::serde::Deserialize<'de> for AddressV4StreetLine2 {
 ///      ]
 ///    },
 ///    "tickets_purchase": {
-///      "description": "Flag indicating whether the order includes actual ticket purchases. Set to `true` if the order contains ticket purchases, and `false` if it does not (e.g., it **only** contains seat reservations, or baggage upgrades).\n\n:::info\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.\n\nProvide the info on order creation or update, before capturing the order.\n:::",
+///      "description": "Flag indicating whether the order includes actual ticket purchases. Set to `true` if the order contains ticket purchases, and `false` if it does not (e.g., it **only** contains seat reservations, or baggage upgrades).\n\n:::note\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.\n\nProvide the info on order creation or update, before capturing the order.\n:::",
 ///      "type": "boolean"
 ///    }
 ///  }
@@ -1683,13 +1687,13 @@ pub struct AirlineDataV2 {
     pub booking_id: BookingId,
     /// URL to the online portal for managing the airline booking, which includes check-in functionality. This URL may be a personalised, pre-populated check-in link specific to the user or a generic link, and it is essential for enabling direct access to booking details within the Revolut app.
     ///
-    /// :::info
+    /// :::note
     /// This field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.
     ///
     /// Provide the info on order creation or update, before capturing the order.
     /// :::
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be either `http` or `https`
@@ -1704,7 +1708,7 @@ pub struct AirlineDataV2 {
     pub crs_code: ::std::option::Option<AirlineDataV2CrsCode>,
     /// The UTC date and time of the final journey leg.
     ///
-    /// :::caution
+    /// :::warning
     /// The following limitations apply:
     ///   - When creating or updating an order, `fulfillment_date` cannot be set to a date in the past.
     ///   - When updating an order, if the current `fulfillment_date` value is already in the past, it cannot be modified. The date must remain as is to maintain data integrity for completed transactions.
@@ -1730,7 +1734,7 @@ pub struct AirlineDataV2 {
     pub ticket_type: ::std::option::Option<AirlineDataV2TicketType>,
     /// Flag indicating whether the order includes actual ticket purchases. Set to `true` if the order contains ticket purchases, and `false` if it does not (e.g., it **only** contains seat reservations, or baggage upgrades).
     ///
-    /// :::info
+    /// :::note
     /// This field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.
     ///
     /// Provide the info on order creation or update, before capturing the order.
@@ -1964,6 +1968,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AirlineDataV2TicketType 
 ///
 /// ```json
 ///{
+///  "title": "Apple-Pay",
 ///  "description": "Object containing details of a card used via Apple Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -2016,6 +2021,9 @@ impl ::std::convert::TryFrom<::std::string::String> for AirlineDataV2TicketType 
 ///    "checks": {
 ///      "$ref": "#/components/schemas/Card-Checks-v2"
 ///    },
+///    "commercial": {
+///      "$ref": "#/components/schemas/Payment-Method-Commercial"
+///    },
 ///    "fingerprint": {
 ///      "$ref": "#/components/schemas/Fingerprint"
 ///    },
@@ -2029,12 +2037,13 @@ impl ::std::convert::TryFrom<::std::string::String> for AirlineDataV2TicketType 
 ///      ]
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "network_transaction_id": {
 ///      "$ref": "#/components/schemas/Network-Transaction-Id"
+///    },
+///    "terminal_hardware_id": {
+///      "$ref": "#/components/schemas/Terminal-Hardware-Id"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type"
@@ -2072,19 +2081,18 @@ pub struct ApplePay {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub checks: ::std::option::Option<CardChecksV2>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub commercial: ::std::option::Option<PaymentMethodCommercial>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub fingerprint: ::std::option::Option<Fingerprint>,
     ///The type of card funding.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub funding: ::std::option::Option<ApplePayFunding>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub network_transaction_id: ::std::option::Option<NetworkTransactionId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<TerminalHardwareId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodType,
 }
@@ -2400,6 +2408,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ApplePayFunding {
 ///
 /// ```json
 ///{
+///  "title": "Arn",
 ///  "description": "Acquirer Reference Number (ARN) of the payment.\n\n:::note\nOnly returned for refund payments made by a card.\n:::",
 ///  "type": "string",
 ///  "maxLength": 23,
@@ -2475,6 +2484,7 @@ impl<'de> ::serde::Deserialize<'de> for Arn {
 ///
 /// ```json
 ///{
+///  "title": "Authentication-Challenge",
 ///  "description": "Details about the authentication challenge that should be performed to complete the authentication process. For more information about Revolut's 3DS solution, see: [3D Secure overview](https://developer.revolut.com/docs/guides/merchant/reference/3d-secure).\n\nOnly returned if the payment's state is `authentication_challenge`.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -2510,6 +2520,7 @@ impl ::std::convert::From<ThreeDsFingerprint> for AuthenticationChallenge {
 ///
 /// ```json
 ///{
+///  "title": "Authentication-Challenge-Type",
 ///  "description": "Type of the authentication challenge the payment triggers.",
 ///  "type": "string",
 ///  "enum": [
@@ -2585,6 +2596,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AuthenticationChallengeT
 ///
 /// ```json
 ///{
+///  "title": "Authentication-Challenge-v2",
 ///  "description": "Details about the authentication challenge that should be performed to complete the authentication process. For more information about Revolut's 3DS solution, see: [3D Secure overview](https://developer.revolut.com/docs/guides/merchant/reference/3d-secure).\n\nOnly returned if the payment's state is `authentication_challenge`.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -2622,6 +2634,7 @@ impl ::std::convert::From<ThreeDsFingerprintV2> for AuthenticationChallengeV2 {
 ///
 /// ```json
 ///{
+///  "title": "Authorisation-Code",
 ///  "description": "The authorisation code (or auth code) is a short, alphanumeric code returned by the cardholder's issuing bank to the merchant's terminal or payment gateway.\n\nIt serves as confirmation that the transaction has been approved and funds are available.",
 ///  "type": "string",
 ///  "maxLength": 6,
@@ -2710,15 +2723,16 @@ impl<'de> ::serde::Deserialize<'de> for AuthorisationCode {
 /// | `final` | Standard authorisation for immediate or near-immediate capture. |
 /// | `pre_authorisation` | Reserve funds for later capture, used with manual capture mode. |
 ///
-/// :::note
-/// Pre-authorisation must be used with `capture_mode: manual`. For more information, see [Capture an order](https://developer.revolut.com/docs/merchant/capture-order).
+/// :::info
+/// Pre-authorisation must be used with `capture_mode: manual`. For more information, see [Capture an order](https://developer.revolut.com/docs/api/merchant#capture-order).
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The type of authorisation for the order. Used with manual capture mode. If omitted, `final` is used by default.\n\n### Pre-authorisation\n\nPre-authorisation allows you to reserve funds on a customer's card without immediately capturing them. This is useful for scenarios like:\n\n- Hotel bookings where the final amount may vary\n- Car rentals where additional charges may apply\n- Deposits that need to be held temporarily\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `final` | Standard authorisation for immediate or near-immediate capture. |\n| `pre_authorisation` | Reserve funds for later capture, used with manual capture mode. |\n\n:::note\nPre-authorisation must be used with `capture_mode: manual`. For more information, see [Capture an order](https://developer.revolut.com/docs/merchant/capture-order).\n:::",
+///  "title": "Authorisation-Type",
+///  "description": "The type of authorisation for the order. Used with manual capture mode. If omitted, `final` is used by default.\n\n### Pre-authorisation\n\nPre-authorisation allows you to reserve funds on a customer's card without immediately capturing them. This is useful for scenarios like:\n\n- Hotel bookings where the final amount may vary\n- Car rentals where additional charges may apply\n- Deposits that need to be held temporarily\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `final` | Standard authorisation for immediate or near-immediate capture. |\n| `pre_authorisation` | Reserve funds for later capture, used with manual capture mode. |\n\n:::info\nPre-authorisation must be used with `capture_mode: manual`. For more information, see [Capture an order](https://developer.revolut.com/docs/api/merchant#capture-order).\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "final",
@@ -2791,6 +2805,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AuthorisationType {
 ///
 /// ```json
 ///{
+///  "title": "Bank-Message",
 ///  "description": "The reason for a `failed` or `declined` payment, sent by the financial institution processing the payment.",
 ///  "type": "string"
 ///}
@@ -2828,13 +2843,59 @@ impl ::std::fmt::Display for BankMessage {
         self.0.fmt(f)
     }
 }
+/// Base64-encoded HTML string. This HTML is fully constructed by Revolut - no modifications are needed.
+///
+/// Decode this value using a `base64` decoder and render the resulting HTML in your front-end application.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Base64-Encoded-HTML",
+///  "description": "Base64-encoded HTML string. This HTML is fully constructed by Revolut - no modifications are needed.\n\nDecode this value using a `base64` decoder and render the resulting HTML in your front-end application.",
+///  "type": "string"
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
+#[serde(transparent)]
+pub struct Base64EncodedHtml(pub ::std::string::String);
+impl ::std::ops::Deref for Base64EncodedHtml {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<Base64EncodedHtml> for ::std::string::String {
+    fn from(value: Base64EncodedHtml) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for Base64EncodedHtml {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for Base64EncodedHtml {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::fmt::Display for Base64EncodedHtml {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///The billing address associated with the payment method.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Billing address",
+///  "title": "Billing-Address",
 ///  "description": "The billing address associated with the payment method.",
 ///  "type": "object",
 ///  "required": [
@@ -3329,6 +3390,7 @@ impl<'de> ::serde::Deserialize<'de> for BillingAddressStreetLine2 {
 ///
 /// ```json
 ///{
+///  "title": "Booking-Id",
 ///  "description": "A unique identifier provided by the merchant associated with the order. \n\nThis `booking_id` is used to reference and correlate booking information with the Merchant API and the merchant's internal system.",
 ///  "type": "string"
 ///}
@@ -3372,6 +3434,7 @@ impl ::std::fmt::Display for BookingId {
 ///
 /// ```json
 ///{
+///  "title": "Browser-Environment",
 ///  "description": "Browser environment",
 ///  "type": "object",
 ///  "required": [
@@ -3386,7 +3449,7 @@ impl ::std::fmt::Display for BookingId {
 ///    "browser_url": {
 ///      "description": "The URL of the page where the payment was initiated.",
 ///      "type": "string",
-///      "format": "url"
+///      "format": "uri"
 ///    },
 ///    "challenge_window_width": {
 ///      "description": "Defines the width of the pop-up window where the authentication challenge appears.",
@@ -3555,6 +3618,7 @@ impl ::std::convert::TryFrom<::std::string::String> for BrowserEnvironmentType {
 ///
 /// ```json
 ///{
+///  "title": "Cancel-Authorised-After",
 ///  "description": "Automatic cancellation period for uncaptured orders, specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. \n\nAfter this period, the authorised payment is automatically cancelled and the order is cancelled. Maximum: 7 days = `P7D`.\n\n:::note\nThe following limitations apply:\n  - Cannot be a negative value.\n  - Cannot be updated if the new value is less than or equal to the elapsed time since authorisation. \n\n    **Failing scenario:**\n      - Original value: 7 days\n      - Time since authorisation: 3 days\n      - Update value: 2 days\n      \n    In this scenario, an error is returned.\n    \n    **Successful scenario:**\n      - Original value: 7 days\n      - Time since authorisation: 3 days\n      - Update value: 4 days\n\n    In this scenario, the parameter can be updated.\n\n  - Cannot be updated if cancellation is ≤ 30 minutes away.\n\n    **Failing scenario:**\n      - Original value: 12 hours\n      - Time since authorisation: 11 hours 40 minutes\n                        \n    In this scenario, an error is returned.\n    \n    **Successful scenario:** \n      - Original value: 12 hours\n      - Time since authorisation: 11 hours 20 minutes\n\n    In this scenario, the parameter can be updated.\n:::",
 ///  "type": "string",
 ///  "format": "duration"
@@ -3639,6 +3703,7 @@ impl ::std::fmt::Display for CancelAuthorisedAfter {
 ///
 /// ```json
 ///{
+///  "title": "Cancel-Authorised-After-v2",
 ///  "description": "Automatic cancellation period for uncaptured orders, specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nAfter this period, the authorised payment is automatically cancelled and the order is cancelled.\n\nMaximum period depends on the order's `authorisation_type`:\n- `pre_authorisation`: 30 days = `P30D`\n- `final`: 7 days = `P7D`\n\n:::note\nThe following limitations apply:\n  - Cannot be a negative value.\n  - Cannot be updated if the new value is less than or equal to the elapsed time since authorisation.\n\n    **Failing scenario:**\n      - Original value: 7 days\n      - Time since authorisation: 3 days\n      - Update value: 2 days\n\n    In this scenario, an error is returned.\n\n    **Successful scenario:**\n      - Original value: 7 days\n      - Time since authorisation: 3 days\n      - Update value: 4 days\n\n    In this scenario, the parameter can be updated.\n\n  - Cannot be updated if cancellation is ≤ 30 minutes away.\n\n    **Failing scenario:**\n      - Original value: 12 hours\n      - Time since authorisation: 11 hours 40 minutes\n\n    In this scenario, an error is returned.\n\n    **Successful scenario:**\n      - Original value: 12 hours\n      - Time since authorisation: 11 hours 20 minutes\n\n    In this scenario, the parameter can be updated.\n:::",
 ///  "type": "string",
 ///  "format": "duration"
@@ -3677,7 +3742,7 @@ impl ::std::fmt::Display for CancelAuthorisedAfterV2 {
         self.0.fmt(f)
     }
 }
-/// The date and time by which the payment must be captured.
+/// The date and time by which the payment must be captured. For pre-authorisation orders, this deadline is intentionally set one day before the card scheme's authorisation validity expires, to allow time for payment clearing.
 ///
 /// After this deadline, the authorised funds may be automatically released by the card issuer.
 ///
@@ -3685,7 +3750,8 @@ impl ::std::fmt::Display for CancelAuthorisedAfterV2 {
 ///
 /// ```json
 ///{
-///  "description": "The date and time by which the payment must be captured.\n\nAfter this deadline, the authorised funds may be automatically released by the card issuer.",
+///  "title": "Capture-Deadline",
+///  "description": "The date and time by which the payment must be captured. For pre-authorisation orders, this deadline is intentionally set one day before the card scheme's authorisation validity expires, to allow time for payment clearing.\n\nAfter this deadline, the authorised funds may be automatically released by the card issuer.",
 ///  "type": "string",
 ///  "format": "date-time"
 ///}
@@ -3741,14 +3807,15 @@ impl ::std::fmt::Display for CaptureDeadline {
 /// | `manual` | The order is not captured automatically. You must manually capture the order later. |
 ///
 /// :::info
-/// For more information, see [Capture an order](https://developer.revolut.com/docs/merchant/capture-order).
+/// For more information, see [Capture an order](https://developer.revolut.com/docs/api/merchant#capture-order).
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The capture mode of the order. `automatic` is used by default.\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `automatic` | The order is captured automatically after payment authorisation. |\n| `manual` | The order is not captured automatically. You must manually capture the order later. |\n\n:::info\nFor more information, see [Capture an order](https://developer.revolut.com/docs/merchant/capture-order).\n:::",
+///  "title": "Capture-Mode-v2",
+///  "description": "The capture mode of the order. `automatic` is used by default.\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `automatic` | The order is captured automatically after payment authorisation. |\n| `manual` | The order is not captured automatically. You must manually capture the order later. |\n\n:::info\nFor more information, see [Capture an order](https://developer.revolut.com/docs/api/merchant#capture-order).\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "automatic",
@@ -3817,7 +3884,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CaptureModeV2 {
 }
 /// Object containing additional information about a car rental booking associated with the order.
 ///
-/// :::info
+/// :::note
 /// These are the specific data field requirements for merchants offering car rental. Note that these requirements can be extended on a case by case basis as decided by Revolut.
 ///
 /// ```text
@@ -3831,7 +3898,8 @@ impl ::std::convert::TryFrom<::std::string::String> for CaptureModeV2 {
 ///
 /// ```json
 ///{
-///  "description": "Object containing additional information about a car rental booking associated with the order.\n\n:::info\nThese are the specific data field requirements for merchants offering car rental. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\ndrop_off_date\nrefundability\n```\n:::",
+///  "title": "Car-Rental-v2",
+///  "description": "Object containing additional information about a car rental booking associated with the order.\n\n:::note\nThese are the specific data field requirements for merchants offering car rental. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\ndrop_off_date\nrefundability\n```\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "booking_id",
@@ -3851,7 +3919,8 @@ impl ::std::convert::TryFrom<::std::string::String> for CaptureModeV2 {
 ///          "properties": {
 ///            "amount": {
 ///              "description": "The amount of the cost in minor currency units. For example, enter `7034` for €70.34.",
-///              "type": "integer"
+///              "type": "integer",
+///              "format": "int64"
 ///            },
 ///            "currency": {
 ///              "$ref": "#/components/schemas/Currency"
@@ -3927,7 +3996,8 @@ pub struct CarRentalV2 {
 ///      "properties": {
 ///        "amount": {
 ///          "description": "The amount of the cost in minor currency units. For example, enter `7034` for €70.34.",
-///          "type": "integer"
+///          "type": "integer",
+///          "format": "int64"
 ///        },
 ///        "currency": {
 ///          "$ref": "#/components/schemas/Currency"
@@ -3982,7 +4052,8 @@ impl ::std::default::Default for CarRentalV2DistanceLimit {
 ///  "properties": {
 ///    "amount": {
 ///      "description": "The amount of the cost in minor currency units. For example, enter `7034` for €70.34.",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "currency": {
 ///      "$ref": "#/components/schemas/Currency"
@@ -4086,6 +4157,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CarRentalV2DistanceLimit
 ///
 /// ```json
 ///{
+///  "title": "Card",
 ///  "description": "Object containing details of the card used for the payment.",
 ///  "type": "object",
 ///  "required": [
@@ -4138,6 +4210,9 @@ impl ::std::convert::TryFrom<::std::string::String> for CarRentalV2DistanceLimit
 ///    "checks": {
 ///      "$ref": "#/components/schemas/Card-Checks-v2"
 ///    },
+///    "commercial": {
+///      "$ref": "#/components/schemas/Payment-Method-Commercial"
+///    },
 ///    "fingerprint": {
 ///      "$ref": "#/components/schemas/Fingerprint"
 ///    },
@@ -4151,12 +4226,13 @@ impl ::std::convert::TryFrom<::std::string::String> for CarRentalV2DistanceLimit
 ///      ]
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "network_transaction_id": {
 ///      "$ref": "#/components/schemas/Network-Transaction-Id"
+///    },
+///    "terminal_hardware_id": {
+///      "$ref": "#/components/schemas/Terminal-Hardware-Id"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type"
@@ -4194,19 +4270,18 @@ pub struct Card {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub checks: ::std::option::Option<CardChecksV2>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub commercial: ::std::option::Option<PaymentMethodCommercial>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub fingerprint: ::std::option::Option<Fingerprint>,
     ///The type of card funding.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub funding: ::std::option::Option<CardFunding>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub network_transaction_id: ::std::option::Option<NetworkTransactionId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<TerminalHardwareId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodType,
 }
@@ -4216,6 +4291,7 @@ pub struct Card {
 ///
 /// ```json
 ///{
+///  "title": "Card-Bin",
 ///  "description": "The BIN (Bank Identification Number) of the payment card, typically the first 6-8 digits.",
 ///  "type": "string"
 ///}
@@ -4259,6 +4335,7 @@ impl ::std::fmt::Display for CardBin {
 ///
 /// ```json
 ///{
+///  "title": "Card-Brand-v2",
 ///  "description": "The brand of the payment card.",
 ///  "type": "string",
 ///  "enum": [
@@ -4561,6 +4638,7 @@ impl<'de> ::serde::Deserialize<'de> for CardCardLastFour {
 ///
 /// ```json
 ///{
+///  "title": "Card-Checks-v2",
 ///  "description": "The details of the check for card payment. Only for orders with successful payments.",
 ///  "type": "object",
 ///  "properties": {
@@ -4613,12 +4691,13 @@ impl<'de> ::serde::Deserialize<'de> for CardCardLastFour {
 ///          "type": "string"
 ///        },
 ///        "state": {
-///          "description": "The result of 3D Secure check.",
+///          "description": "The result of 3D Secure check.\n\n| Parameter value | Description |\n| ----- | ----------- |\n| `verified` | 3D Secure authentication completed successfully |\n| `failed` | 3D Secure authentication failed |\n| `challenge` | A 3D Secure challenge is required to complete the authentication |\n| `declined` | 3D Secure authentication was declined by the issuer |",
 ///          "type": "string",
 ///          "enum": [
 ///            "verified",
 ///            "failed",
-///            "challenge"
+///            "challenge",
+///            "declined"
 ///          ]
 ///        },
 ///        "version": {
@@ -5023,12 +5102,13 @@ impl ::std::convert::TryFrom<::std::string::String> for CardChecksV2Postcode {
 ///      "type": "string"
 ///    },
 ///    "state": {
-///      "description": "The result of 3D Secure check.",
+///      "description": "The result of 3D Secure check.\n\n| Parameter value | Description |\n| ----- | ----------- |\n| `verified` | 3D Secure authentication completed successfully |\n| `failed` | 3D Secure authentication failed |\n| `challenge` | A 3D Secure challenge is required to complete the authentication |\n| `declined` | 3D Secure authentication was declined by the issuer |",
 ///      "type": "string",
 ///      "enum": [
 ///        "verified",
 ///        "failed",
-///        "challenge"
+///        "challenge",
+///        "declined"
 ///      ]
 ///    },
 ///    "version": {
@@ -5044,7 +5124,14 @@ pub struct CardChecksV2ThreeDs {
     ///The Electronic Commerce Indicator (ECI) value corresponds to the authentication result and indicates the level of security used when the payment information was provided.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub eci: ::std::option::Option<::std::string::String>,
-    ///The result of 3D Secure check.
+    /// The result of 3D Secure check.
+    ///
+    /// | Parameter value | Description |
+    /// | ----- | ----------- |
+    /// | `verified` | 3D Secure authentication completed successfully |
+    /// | `failed` | 3D Secure authentication failed |
+    /// | `challenge` | A 3D Secure challenge is required to complete the authentication |
+    /// | `declined` | 3D Secure authentication was declined by the issuer |
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub state: ::std::option::Option<CardChecksV2ThreeDsState>,
     ///The 3D Secure version.
@@ -5060,18 +5147,26 @@ impl ::std::default::Default for CardChecksV2ThreeDs {
         }
     }
 }
-///The result of 3D Secure check.
+/// The result of 3D Secure check.
+///
+/// | Parameter value | Description |
+/// | ----- | ----------- |
+/// | `verified` | 3D Secure authentication completed successfully |
+/// | `failed` | 3D Secure authentication failed |
+/// | `challenge` | A 3D Secure challenge is required to complete the authentication |
+/// | `declined` | 3D Secure authentication was declined by the issuer |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The result of 3D Secure check.",
+///  "description": "The result of 3D Secure check.\n\n| Parameter value | Description |\n| ----- | ----------- |\n| `verified` | 3D Secure authentication completed successfully |\n| `failed` | 3D Secure authentication failed |\n| `challenge` | A 3D Secure challenge is required to complete the authentication |\n| `declined` | 3D Secure authentication was declined by the issuer |",
 ///  "type": "string",
 ///  "enum": [
 ///    "verified",
 ///    "failed",
-///    "challenge"
+///    "challenge",
+///    "declined"
 ///  ]
 ///}
 /// ```text
@@ -5095,6 +5190,8 @@ pub enum CardChecksV2ThreeDsState {
     Failed,
     #[serde(rename = "challenge")]
     Challenge,
+    #[serde(rename = "declined")]
+    Declined,
 }
 impl ::std::fmt::Display for CardChecksV2ThreeDsState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -5102,6 +5199,7 @@ impl ::std::fmt::Display for CardChecksV2ThreeDsState {
             Self::Verified => f.write_str("verified"),
             Self::Failed => f.write_str("failed"),
             Self::Challenge => f.write_str("challenge"),
+            Self::Declined => f.write_str("declined"),
         }
     }
 }
@@ -5112,6 +5210,7 @@ impl ::std::str::FromStr for CardChecksV2ThreeDsState {
             "verified" => Ok(Self::Verified),
             "failed" => Ok(Self::Failed),
             "challenge" => Ok(Self::Challenge),
+            "declined" => Ok(Self::Declined),
             _ => Err("invalid value".into()),
         }
     }
@@ -5144,6 +5243,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CardChecksV2ThreeDsState
 ///
 /// ```json
 ///{
+///  "title": "Card-Expiry-Month",
 ///  "description": "The expiry month of the payment card.",
 ///  "type": "integer"
 ///}
@@ -5197,6 +5297,7 @@ impl ::std::fmt::Display for CardExpiryMonth {
 ///
 /// ```json
 ///{
+///  "title": "Card-Expiry-Year",
 ///  "description": "The expiry year of the payment card.",
 ///  "type": "integer"
 ///}
@@ -5244,12 +5345,15 @@ impl ::std::fmt::Display for CardExpiryYear {
         self.0.fmt(f)
     }
 }
-///`CardForPaymentDetails`
+///Card payment method details returned in the payment retrieval response.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Card-For-Payment-Details",
+///  "description": "Card payment method details returned in the payment retrieval response.",
+///  "type": "object",
 ///  "required": [
 ///    "type"
 ///  ],
@@ -5259,9 +5363,7 @@ impl ::std::fmt::Display for CardExpiryYear {
 ///      "type": "string"
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned if the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "last_four": {
 ///      "description": "The last four digits of the card number.",
@@ -5284,13 +5386,8 @@ pub struct CardForPaymentDetails {
     ///The type of the card.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub brand: ::std::option::Option<::std::string::String>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned if the payment method is saved.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     ///The last four digits of the card number.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub last_four: ::std::option::Option<::std::string::String>,
@@ -5455,6 +5552,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CardFunding {
 ///
 /// ```json
 ///{
+///  "title": "Card-Funding-v2",
 ///  "description": "The funding type of the payment card.",
 ///  "type": "string",
 ///  "enum": [
@@ -5533,6 +5631,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CardFundingV2 {
 ///
 /// ```json
 ///{
+///  "title": "Card-Issuer",
 ///  "description": "The name of the card-issuing bank or institution.",
 ///  "type": "string"
 ///}
@@ -5576,6 +5675,7 @@ impl ::std::fmt::Display for CardIssuer {
 ///
 /// ```json
 ///{
+///  "title": "Card-Issuer-Country",
 ///  "description": "The ISO 3166-1 alpha-2 country code of the country where the payment card was issued.",
 ///  "type": "string",
 ///  "maxLength": 2,
@@ -5649,6 +5749,7 @@ impl<'de> ::serde::Deserialize<'de> for CardIssuerCountry {
 ///
 /// ```json
 ///{
+///  "title": "Card-Last-Four",
 ///  "description": "The last four digits of the payment card number.",
 ///  "type": "string",
 ///  "maxLength": 4,
@@ -5718,7 +5819,7 @@ impl<'de> ::serde::Deserialize<'de> for CardLastFour {
 }
 /// A saved card payment method.
 ///
-/// :::info
+/// :::note
 /// The `checks` object (3DS, CVV, address verification) is not included as it is specific to the transactional payment context.
 /// :::
 ///
@@ -5726,8 +5827,8 @@ impl<'de> ::serde::Deserialize<'de> for CardLastFour {
 ///
 /// ```json
 ///{
-///  "title": "Card payment method",
-///  "description": "A saved card payment method.\n\n:::info\nThe `checks` object (3DS, CVV, address verification) is not included as it is specific to the transactional payment context.\n:::",
+///  "title": "Card-v2",
+///  "description": "A saved card payment method.\n\n:::note\nThe `checks` object (3DS, CVV, address verification) is not included as it is specific to the transactional payment context.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "created_at",
@@ -5774,6 +5875,9 @@ impl<'de> ::serde::Deserialize<'de> for CardLastFour {
 ///    "saved_for": {
 ///      "$ref": "#/components/schemas/Saved-For"
 ///    },
+///    "terminal_hardware_id": {
+///      "$ref": "#/components/schemas/Terminal-Hardware-Id"
+///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type-v2"
 ///    }
@@ -5807,6 +5911,8 @@ pub struct CardV2 {
     pub last_four: ::std::option::Option<CardLastFour>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub saved_for: ::std::option::Option<SavedFor>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<TerminalHardwareId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodTypeV2,
 }
@@ -5816,6 +5922,7 @@ pub struct CardV2 {
 ///
 /// ```json
 ///{
+///  "title": "Cardholder-Name",
 ///  "description": "The name of the cardholder as it appears on the card.",
 ///  "type": "string"
 ///}
@@ -5859,6 +5966,7 @@ impl ::std::fmt::Display for CardholderName {
 ///
 /// ```json
 ///{
+///  "title": "Checkout-Url",
 ///  "description": "Link to a checkout page hosted by Revolut.",
 ///  "type": "string",
 ///  "format": "uri"
@@ -5899,7 +6007,7 @@ impl ::std::fmt::Display for CheckoutUrl {
 }
 /// Contact details for someone responsible for the shipment.
 ///
-/// :::caution
+/// :::warning
 /// At least `email` or `phone` is required.
 /// :::
 ///
@@ -5907,7 +6015,8 @@ impl ::std::fmt::Display for CheckoutUrl {
 ///
 /// ```json
 ///{
-///  "description": "Contact details for someone responsible for the shipment.\n\n:::caution\nAt least `email` or `phone` is required.\n:::",
+///  "title": "Contact",
+///  "description": "Contact details for someone responsible for the shipment.\n\n:::warning\nAt least `email` or `phone` is required.\n:::",
 ///  "type": "object",
 ///  "properties": {
 ///    "email": {
@@ -6018,12 +6127,965 @@ impl<'de> ::serde::Deserialize<'de> for ContactName {
             })
     }
 }
-///`CryptoTransaction`
+/// Information about the crypto conversion affiliate.
+///
+/// This should be provided when a customer completes a payment on a subseller's website rather than directly on the merchant's website, providing insight into the type of business conducted by the subseller.
+///
+/// :::note
+/// This needs to be provided only by crypto on-ramp providers for payments they are processing for conversion affiliates.
+///
+/// For their own payments, `seller` can be omitted.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Crypto-Seller",
+///  "description": "Information about the crypto conversion affiliate.\n\nThis should be provided when a customer completes a payment on a subseller's website rather than directly on the merchant's website, providing insight into the type of business conducted by the subseller.\n\n:::note\nThis needs to be provided only by crypto on-ramp providers for payments they are processing for conversion affiliates.\n\nFor their own payments, `seller` can be omitted.\n:::",
+///  "type": "object",
+///  "required": [
+///    "address",
+///    "id",
+///    "mcc",
+///    "name",
+///    "website"
+///  ],
+///  "properties": {
+///    "address": {
+///      "description": "Address of the crypto seller. Only `country_code` is required.",
+///      "type": "object",
+///      "required": [
+///        "country_code"
+///      ],
+///      "properties": {
+///        "city": {
+///          "description": "City of the address.",
+///          "type": "string",
+///          "maxLength": 100
+///        },
+///        "country_code": {
+///          "description": "ISO 2-letter country code.",
+///          "type": "string",
+///          "maxLength": 2,
+///          "minLength": 2,
+///          "pattern": "^[A-Z]{2}$"
+///        },
+///        "country_subdivision_code": {
+///          "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::warning\nRequired when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.\n:::",
+///          "type": "string",
+///          "maxLength": 6,
+///          "minLength": 5,
+///          "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+///        },
+///        "postcode": {
+///          "description": "Postal code of the address.",
+///          "type": "string",
+///          "maxLength": 100
+///        },
+///        "region": {
+///          "description": "State or province of the address.",
+///          "type": "string",
+///          "maxLength": 100
+///        },
+///        "street_line_1": {
+///          "description": "Primary address line.",
+///          "type": "string",
+///          "maxLength": 100
+///        },
+///        "street_line_2": {
+///          "description": "Secondary address line, such as floor and apartment number.",
+///          "type": "string",
+///          "maxLength": 100
+///        }
+///      }
+///    },
+///    "id": {
+///      "description": "The ID of the seller in the merchant's internal system.",
+///      "type": "string",
+///      "maxLength": 15,
+///      "minLength": 1
+///    },
+///    "mcc": {
+///      "description": "A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.",
+///      "type": "string",
+///      "maxLength": 4,
+///      "minLength": 4,
+///      "pattern": "^\\d{4}$"
+///    },
+///    "name": {
+///      "description": "The business or legal name of the seller.",
+///      "type": "string",
+///      "maxLength": 50,
+///      "minLength": 1
+///    },
+///    "phone": {
+///      "description": "The phone number of the seller.",
+///      "type": "string"
+///    },
+///    "website": {
+///      "description": "The URL of the website of the seller.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "type": "string",
+///      "format": "uri",
+///      "maxLength": 255,
+///      "pattern": "^https?:\\/{2}.+"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CryptoSeller {
+    pub address: CryptoSellerAddress,
+    ///The ID of the seller in the merchant's internal system.
+    pub id: CryptoSellerId,
+    ///A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.
+    pub mcc: CryptoSellerMcc,
+    ///The business or legal name of the seller.
+    pub name: CryptoSellerName,
+    ///The phone number of the seller.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub phone: ::std::option::Option<::std::string::String>,
+    /// The URL of the website of the seller.
+    ///
+    /// :::warning
+    /// Restrictions:
+    /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
+    /// - URI scheme is required and must be either `http` or `https`
+    /// - URI host is required and cannot be `localhost` or an IP address
+    /// - Max length: `255`
+    /// - Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)
+    /// :::
+    pub website: ::std::string::String,
+}
+///Address of the crypto seller. Only `country_code` is required.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Address of the crypto seller. Only `country_code` is required.",
+///  "type": "object",
+///  "required": [
+///    "country_code"
+///  ],
+///  "properties": {
+///    "city": {
+///      "description": "City of the address.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "country_code": {
+///      "description": "ISO 2-letter country code.",
+///      "type": "string",
+///      "maxLength": 2,
+///      "minLength": 2,
+///      "pattern": "^[A-Z]{2}$"
+///    },
+///    "country_subdivision_code": {
+///      "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::warning\nRequired when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.\n:::",
+///      "type": "string",
+///      "maxLength": 6,
+///      "minLength": 5,
+///      "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+///    },
+///    "postcode": {
+///      "description": "Postal code of the address.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "region": {
+///      "description": "State or province of the address.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "street_line_1": {
+///      "description": "Primary address line.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "street_line_2": {
+///      "description": "Secondary address line, such as floor and apartment number.",
+///      "type": "string",
+///      "maxLength": 100
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CryptoSellerAddress {
+    ///City of the address.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub city: ::std::option::Option<CryptoSellerAddressCity>,
+    ///ISO 2-letter country code.
+    pub country_code: CryptoSellerAddressCountryCode,
+    /// The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country.
+    ///
+    /// For example, for London in the United Kingdom, use `GB-LND`.
+    ///
+    /// :::warning
+    /// Required when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.
+    /// :::
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub country_subdivision_code: ::std::option::Option<CryptoSellerAddressCountrySubdivisionCode>,
+    ///Postal code of the address.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub postcode: ::std::option::Option<CryptoSellerAddressPostcode>,
+    ///State or province of the address.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub region: ::std::option::Option<CryptoSellerAddressRegion>,
+    ///Primary address line.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub street_line_1: ::std::option::Option<CryptoSellerAddressStreetLine1>,
+    ///Secondary address line, such as floor and apartment number.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub street_line_2: ::std::option::Option<CryptoSellerAddressStreetLine2>,
+}
+///City of the address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "City of the address.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressCity(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressCity {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressCity> for ::std::string::String {
+    fn from(value: CryptoSellerAddressCity) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressCity {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressCity {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///ISO 2-letter country code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "ISO 2-letter country code.",
+///  "type": "string",
+///  "maxLength": 2,
+///  "minLength": 2,
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressCountryCode(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressCountryCode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressCountryCode> for ::std::string::String {
+    fn from(value: CryptoSellerAddressCountryCode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressCountryCode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 2usize {
+            return Err("longer than 2 characters".into());
+        }
+        if value.chars().count() < 2usize {
+            return Err("shorter than 2 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressCountryCode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressCountryCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressCountryCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressCountryCode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country.
+///
+/// For example, for London in the United Kingdom, use `GB-LND`.
+///
+/// :::warning
+/// Required when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The subdivision code represents the state, province, or region within the country, following the [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) standard. This code uniquely identifies subdivisions within a country. \n\nFor example, for London in the United Kingdom, use `GB-LND`.\n\n:::warning\nRequired when the `country_code` is a country with [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivisions. For countries without subdivisions, omit this parameter. The two-letter prefix must match the `country_code`. Empty values are not accepted.\n:::",
+///  "type": "string",
+///  "maxLength": 6,
+///  "minLength": 5,
+///  "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressCountrySubdivisionCode(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressCountrySubdivisionCode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressCountrySubdivisionCode> for ::std::string::String {
+    fn from(value: CryptoSellerAddressCountrySubdivisionCode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressCountrySubdivisionCode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 6usize {
+            return Err("longer than 6 characters".into());
+        }
+        if value.chars().count() < 5usize {
+            return Err("shorter than 5 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| {
+                ::regress::Regex::new("^[A-Z]{2}-[A-Z0-9]{1,3}$").unwrap()
+            });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}-[A-Z0-9]{1,3}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressCountrySubdivisionCode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressCountrySubdivisionCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressCountrySubdivisionCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressCountrySubdivisionCode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Postal code of the address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Postal code of the address.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressPostcode(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressPostcode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressPostcode> for ::std::string::String {
+    fn from(value: CryptoSellerAddressPostcode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressPostcode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressPostcode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///State or province of the address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "State or province of the address.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressRegion(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressRegion {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressRegion> for ::std::string::String {
+    fn from(value: CryptoSellerAddressRegion) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressRegion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressRegion {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Primary address line.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Primary address line.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressStreetLine1(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressStreetLine1 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressStreetLine1> for ::std::string::String {
+    fn from(value: CryptoSellerAddressStreetLine1) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressStreetLine1 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressStreetLine1 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Secondary address line, such as floor and apartment number.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Secondary address line, such as floor and apartment number.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerAddressStreetLine2(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerAddressStreetLine2 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerAddressStreetLine2> for ::std::string::String {
+    fn from(value: CryptoSellerAddressStreetLine2) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerAddressStreetLine2 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerAddressStreetLine2 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The ID of the seller in the merchant's internal system.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The ID of the seller in the merchant's internal system.",
+///  "type": "string",
+///  "maxLength": 15,
+///  "minLength": 1
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerId(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerId> for ::std::string::String {
+    fn from(value: CryptoSellerId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 15usize {
+            return Err("longer than 15 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.",
+///  "type": "string",
+///  "maxLength": 4,
+///  "minLength": 4,
+///  "pattern": "^\\d{4}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerMcc(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerMcc {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerMcc> for ::std::string::String {
+    fn from(value: CryptoSellerMcc) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerMcc {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 4usize {
+            return Err("longer than 4 characters".into());
+        }
+        if value.chars().count() < 4usize {
+            return Err("shorter than 4 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^\\d{4}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^\\d{4}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerMcc {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerMcc {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerMcc {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerMcc {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The business or legal name of the seller.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The business or legal name of the seller.",
+///  "type": "string",
+///  "maxLength": 50,
+///  "minLength": 1
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CryptoSellerName(::std::string::String);
+impl ::std::ops::Deref for CryptoSellerName {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CryptoSellerName> for ::std::string::String {
+    fn from(value: CryptoSellerName) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CryptoSellerName {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CryptoSellerName {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CryptoSellerName {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CryptoSellerName {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CryptoSellerName {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Details of a crypto transaction, including the transaction hash, status, and recipient information.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Crypto-Transaction",
+///  "description": "Details of a crypto transaction, including the transaction hash, status, and recipient information.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -6382,7 +7444,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionStatus 
 }
 /// Object containing information about crypto transactions associated with the order.
 ///
-/// :::info
+/// :::note
 /// Processing crypto on-ramp transactions with Revolut has additional compliance requirements. Please reach out to your account executive for additional details.
 ///
 /// **Required data fields for crypto services:**
@@ -6394,12 +7456,13 @@ impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionStatus 
 /// seller.id
 /// seller.name
 /// seller.website
-/// seller.phone
 /// seller.address
 /// seller.mcc
 /// customer.full_name
 /// customer.date_of_birth
 /// ```text
+///
+/// For `seller.address`, only `country_code` is required. The `seller.phone` field is optional.
 ///
 /// Note that these requirements can be extended on a case by case basis as decided by Revolut.
 /// :::
@@ -6408,54 +7471,15 @@ impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionStatus 
 ///
 /// ```json
 ///{
-///  "description": "Object containing information about crypto transactions associated with the order.\n\n:::info\nProcessing crypto on-ramp transactions with Revolut has additional compliance requirements. Please reach out to your account executive for additional details.\n\n**Required data fields for crypto services:**\n\n```\ntransactions[].id\ntransactions[].status\ntransactions[].recipient_wallet_id\nseller.id\nseller.name\nseller.website\nseller.phone\nseller.address\nseller.mcc\ncustomer.full_name\ncustomer.date_of_birth\n```\n\nNote that these requirements can be extended on a case by case basis as decided by Revolut.\n:::",
+///  "title": "Crypto-Transactions-v3",
+///  "description": "Object containing information about crypto transactions associated with the order.\n\n:::note\nProcessing crypto on-ramp transactions with Revolut has additional compliance requirements. Please reach out to your account executive for additional details.\n\n**Required data fields for crypto services:**\n\n```\ntransactions[].id\ntransactions[].status\ntransactions[].recipient_wallet_id\nseller.id\nseller.name\nseller.website\nseller.address\nseller.mcc\ncustomer.full_name\ncustomer.date_of_birth\n```\n\nFor `seller.address`, only `country_code` is required. The `seller.phone` field is optional.\n\nNote that these requirements can be extended on a case by case basis as decided by Revolut.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "transactions"
 ///  ],
 ///  "properties": {
 ///    "seller": {
-///      "description": "Information about the crypto conversion affiliate.\n\nThis should be provided when a customer completes a payment on a subseller's website rather than directly on the merchant's website, providing insight into the type of business conducted by the subseller.\n\n:::note\nThis needs to be provided only by crypto on-ramp providers for payments they are processing for conversion affiliates.\n\nFor their own payments, `seller` can be omitted.\n:::",
-///      "type": "object",
-///      "required": [
-///        "address",
-///        "id",
-///        "mcc",
-///        "name",
-///        "phone",
-///        "website"
-///      ],
-///      "properties": {
-///        "address": {
-///          "$ref": "#/components/schemas/Address-v4"
-///        },
-///        "id": {
-///          "description": "The ID of the seller in the merchant's internal system.",
-///          "type": "string",
-///          "maxLength": 15,
-///          "minLength": 1
-///        },
-///        "mcc": {
-///          "$ref": "#/components/schemas/Mcc"
-///        },
-///        "name": {
-///          "description": "The business or legal name of the seller.",
-///          "type": "string",
-///          "maxLength": 50,
-///          "minLength": 1
-///        },
-///        "phone": {
-///          "description": "The phone number of the seller.",
-///          "type": "string"
-///        },
-///        "website": {
-///          "description": "The URL of the website of the seller.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
-///          "type": "string",
-///          "format": "uri",
-///          "maxLength": 255,
-///          "pattern": "^https?:\\/{2}.+/gi"
-///        }
-///      }
+///      "$ref": "#/components/schemas/Crypto-Seller"
 ///    },
 ///    "transactions": {
 ///      "description": "Array of crypto transaction data associated with the order.",
@@ -6472,235 +7496,9 @@ impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionStatus 
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CryptoTransactionsV3 {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub seller: ::std::option::Option<CryptoTransactionsV3Seller>,
+    pub seller: ::std::option::Option<CryptoSeller>,
     ///Array of crypto transaction data associated with the order.
     pub transactions: ::std::vec::Vec<CryptoTransaction>,
-}
-/// Information about the crypto conversion affiliate.
-///
-/// This should be provided when a customer completes a payment on a subseller's website rather than directly on the merchant's website, providing insight into the type of business conducted by the subseller.
-///
-/// :::note
-/// This needs to be provided only by crypto on-ramp providers for payments they are processing for conversion affiliates.
-///
-/// For their own payments, `seller` can be omitted.
-/// :::
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Information about the crypto conversion affiliate.\n\nThis should be provided when a customer completes a payment on a subseller's website rather than directly on the merchant's website, providing insight into the type of business conducted by the subseller.\n\n:::note\nThis needs to be provided only by crypto on-ramp providers for payments they are processing for conversion affiliates.\n\nFor their own payments, `seller` can be omitted.\n:::",
-///  "type": "object",
-///  "required": [
-///    "address",
-///    "id",
-///    "mcc",
-///    "name",
-///    "phone",
-///    "website"
-///  ],
-///  "properties": {
-///    "address": {
-///      "$ref": "#/components/schemas/Address-v4"
-///    },
-///    "id": {
-///      "description": "The ID of the seller in the merchant's internal system.",
-///      "type": "string",
-///      "maxLength": 15,
-///      "minLength": 1
-///    },
-///    "mcc": {
-///      "$ref": "#/components/schemas/Mcc"
-///    },
-///    "name": {
-///      "description": "The business or legal name of the seller.",
-///      "type": "string",
-///      "maxLength": 50,
-///      "minLength": 1
-///    },
-///    "phone": {
-///      "description": "The phone number of the seller.",
-///      "type": "string"
-///    },
-///    "website": {
-///      "description": "The URL of the website of the seller.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
-///      "type": "string",
-///      "format": "uri",
-///      "maxLength": 255,
-///      "pattern": "^https?:\\/{2}.+/gi"
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct CryptoTransactionsV3Seller {
-    pub address: AddressV4,
-    ///The ID of the seller in the merchant's internal system.
-    pub id: CryptoTransactionsV3SellerId,
-    pub mcc: Mcc,
-    ///The business or legal name of the seller.
-    pub name: CryptoTransactionsV3SellerName,
-    ///The phone number of the seller.
-    pub phone: ::std::string::String,
-    /// The URL of the website of the seller.
-    ///
-    /// :::caution
-    /// Restrictions:
-    /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
-    /// - URI scheme is required and must be either `http` or `https`
-    /// - URI host is required and cannot be `localhost` or an IP address
-    /// - Max length: `255`
-    /// - Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)
-    /// :::
-    pub website: ::std::string::String,
-}
-///The ID of the seller in the merchant's internal system.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "The ID of the seller in the merchant's internal system.",
-///  "type": "string",
-///  "maxLength": 15,
-///  "minLength": 1
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct CryptoTransactionsV3SellerId(::std::string::String);
-impl ::std::ops::Deref for CryptoTransactionsV3SellerId {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<CryptoTransactionsV3SellerId> for ::std::string::String {
-    fn from(value: CryptoTransactionsV3SellerId) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for CryptoTransactionsV3SellerId {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 15usize {
-            return Err("longer than 15 characters".into());
-        }
-        if value.chars().count() < 1usize {
-            return Err("shorter than 1 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for CryptoTransactionsV3SellerId {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for CryptoTransactionsV3SellerId {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionsV3SellerId {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CryptoTransactionsV3SellerId {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///The business or legal name of the seller.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "The business or legal name of the seller.",
-///  "type": "string",
-///  "maxLength": 50,
-///  "minLength": 1
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct CryptoTransactionsV3SellerName(::std::string::String);
-impl ::std::ops::Deref for CryptoTransactionsV3SellerName {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<CryptoTransactionsV3SellerName> for ::std::string::String {
-    fn from(value: CryptoTransactionsV3SellerName) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for CryptoTransactionsV3SellerName {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        if value.chars().count() < 1usize {
-            return Err("shorter than 1 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for CryptoTransactionsV3SellerName {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for CryptoTransactionsV3SellerName {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for CryptoTransactionsV3SellerName {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CryptoTransactionsV3SellerName {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
 }
 /// [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.
 ///
@@ -6712,19 +7510,17 @@ impl<'de> ::serde::Deserialize<'de> for CryptoTransactionsV3SellerName {
 ///
 /// ```json
 ///{
+///  "title": "Currency",
 ///  "description": "[ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
 ///  "type": "string",
-///  "format": "ISO 4217",
 ///  "maxLength": 3,
 ///  "minLength": 3
 ///}
 /// ```text
 /// </details>
-#[derive(
-    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
-)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
-pub struct Currency(pub ::std::string::String);
+pub struct Currency(::std::string::String);
 impl ::std::ops::Deref for Currency {
     type Target = ::std::string::String;
     fn deref(&self) -> &::std::string::String {
@@ -6736,20 +7532,50 @@ impl ::std::convert::From<Currency> for ::std::string::String {
         value.0
     }
 }
-impl ::std::convert::From<::std::string::String> for Currency {
-    fn from(value: ::std::string::String) -> Self {
-        Self(value)
-    }
-}
 impl ::std::str::FromStr for Currency {
-    type Err = ::std::convert::Infallible;
-    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 3usize {
+            return Err("longer than 3 characters".into());
+        }
+        if value.chars().count() < 3usize {
+            return Err("shorter than 3 characters".into());
+        }
         Ok(Self(value.to_string()))
     }
 }
-impl ::std::fmt::Display for Currency {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        self.0.fmt(f)
+impl ::std::convert::TryFrom<&str> for Currency {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for Currency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for Currency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for Currency {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
     }
 }
 ///A customer object.
@@ -6758,7 +7584,7 @@ impl ::std::fmt::Display for Currency {
 ///
 /// ```json
 ///{
-///  "title": "Customer",
+///  "title": "Customer-Created",
 ///  "description": "A customer object.",
 ///  "type": "object",
 ///  "required": [
@@ -6813,7 +7639,7 @@ pub struct CustomerCreated {
 ///
 /// ```json
 ///{
-///  "title": "Customer creation",
+///  "title": "Customer-Creation-v2",
 ///  "description": "The request body for creating a customer.",
 ///  "type": "object",
 ///  "required": [
@@ -6852,6 +7678,7 @@ pub struct CustomerCreationV2 {
 ///
 /// ```json
 ///{
+///  "title": "Customer-Id",
 ///  "description": "Unique identifier for the customer.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -6900,12 +7727,14 @@ impl ::std::fmt::Display for CustomerId {
         self.0.fmt(f)
     }
 }
-///`CustomerPaymentMethodsV2`
+///A list of saved payment methods associated with a customer.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Customer-Payment-Methods-v2",
+///  "description": "A list of saved payment methods associated with a customer.",
 ///  "type": "object",
 ///  "required": [
 ///    "payment_methods"
@@ -6937,7 +7766,7 @@ pub struct CustomerPaymentMethodsV2 {
 ///
 /// ```json
 ///{
-///  "title": "Customer",
+///  "title": "Customer-Simplified",
 ///  "description": "A customer object.",
 ///  "type": "object",
 ///  "required": [
@@ -6998,7 +7827,7 @@ pub struct CustomerSimplified {
 ///
 /// ```json
 ///{
-///  "title": "Customer update",
+///  "title": "Customer-Update-v2",
 ///  "description": "The request body for updating a customer.\n\nAll fields are optional. Only the fields provided in the request will be updated.\n\n:::note\n`business_name` is not supported in this version of the API.\n:::",
 ///  "type": "object",
 ///  "properties": {
@@ -7043,7 +7872,7 @@ impl ::std::default::Default for CustomerUpdateV2 {
 ///
 /// If you have it, we strongly advise providing at least either `id`, `phone`, or `email`.
 ///
-/// Using the [Customers operations](https://developer.revolut.com/docs/merchant/customers), you can manage customer instances.
+/// Using the [Customers operations](https://developer.revolut.com/docs/api/merchant#tag-customers), you can manage customer instances.
 ///
 /// The following behaviours apply to different use cases:
 ///
@@ -7052,15 +7881,20 @@ impl ::std::default::Default for CustomerUpdateV2 {
 ///   | Existing customer | If `id` was provided, we ignore other customer details and associate the customer with the order.<br/><br/>If either `email`, `phone`, or `full_name` was provided (without an existing customer's `id`), we always create a new customer, irrespective of another, existing customer object having the same details. |
 ///   | New customer | If either `email`, `phone`, or `full_name` was provided, we create a new customer, irrespective of another customer object having the same details. <br/><br/>If `id` of a non-existent customer was provided, we return a `404` error, irrespective of other details provided. |
 ///
-/// :::note
-/// To avoid unintentional duplication of customer records, search for an existing customer by email or phone using the [List customers](https://developer.revolut.com/docs/merchant/retrieve-customer-list) endpoint first, then provide `customer.id` in the order.
+/// :::info
+/// To avoid unintentional duplication of customer records, search for an existing customer by email or phone using the [List customers](https://developer.revolut.com/docs/api/merchant#retrieve-customer-list) endpoint first, then provide `customer.id` in the order.
 /// :::
+///
+/// A `customer` with an `email` is only necessary if you want to save the customer's payment details with the Revolut Checkout Widget, or accept [Revolut Pay](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-pay/introduction) payments with a card payment source. For one-off payments — including card payments and Revolut Pay payments made with the customer's Revolut account balance — you don't need a `customer` object or an `email`: for Revolut Pay account payments, the customer's Revolut profile email is used automatically.
+///
+/// If you accept card payments with the Revolut Checkout Widget, the widget still collects the customer's name and email in its payment flow, even for one-off payments.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Object containing information about a customer.\n\nIf you have it, we strongly advise providing at least either `id`, `phone`, or `email`.\n\nUsing the [Customers operations](https://developer.revolut.com/docs/merchant/customers), you can manage customer instances.\n\nThe following behaviours apply to different use cases:\n\n  | Use case | API behavior |\n  | -------- | ------------ |\n  | Existing customer | If `id` was provided, we ignore other customer details and associate the customer with the order.<br/><br/>If either `email`, `phone`, or `full_name` was provided (without an existing customer's `id`), we always create a new customer, irrespective of another, existing customer object having the same details. |\n  | New customer | If either `email`, `phone`, or `full_name` was provided, we create a new customer, irrespective of another customer object having the same details. <br/><br/>If `id` of a non-existent customer was provided, we return a `404` error, irrespective of other details provided. |\n\n:::note\nTo avoid unintentional duplication of customer records, search for an existing customer by email or phone using the [List customers](https://developer.revolut.com/docs/merchant/retrieve-customer-list) endpoint first, then provide `customer.id` in the order.\n:::",
+///  "title": "Customer-v2",
+///  "description": "Object containing information about a customer.\n\nIf you have it, we strongly advise providing at least either `id`, `phone`, or `email`.\n\nUsing the [Customers operations](https://developer.revolut.com/docs/api/merchant#tag-customers), you can manage customer instances.\n\nThe following behaviours apply to different use cases:\n\n  | Use case | API behavior |\n  | -------- | ------------ |\n  | Existing customer | If `id` was provided, we ignore other customer details and associate the customer with the order.<br/><br/>If either `email`, `phone`, or `full_name` was provided (without an existing customer's `id`), we always create a new customer, irrespective of another, existing customer object having the same details. |\n  | New customer | If either `email`, `phone`, or `full_name` was provided, we create a new customer, irrespective of another customer object having the same details. <br/><br/>If `id` of a non-existent customer was provided, we return a `404` error, irrespective of other details provided. |\n\n:::info\nTo avoid unintentional duplication of customer records, search for an existing customer by email or phone using the [List customers](https://developer.revolut.com/docs/api/merchant#retrieve-customer-list) endpoint first, then provide `customer.id` in the order.\n:::\n\nA `customer` with an `email` is only necessary if you want to save the customer's payment details with the Revolut Checkout Widget, or accept [Revolut Pay](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-pay/introduction) payments with a card payment source. For one-off payments — including card payments and Revolut Pay payments made with the customer's Revolut account balance — you don't need a `customer` object or an `email`: for Revolut Pay account payments, the customer's Revolut profile email is used automatically.\n\nIf you accept card payments with the Revolut Checkout Widget, the widget still collects the customer's name and email in its payment flow, even for one-off payments.",
 ///  "type": "object",
 ///  "properties": {
 ///    "date_of_birth": {
@@ -7119,7 +7953,7 @@ impl ::std::default::Default for CustomerV2 {
 ///
 /// ```json
 ///{
-///  "title": "Customer",
+///  "title": "Customer-v3",
 ///  "description": "A customer object.",
 ///  "type": "object",
 ///  "required": [
@@ -7182,12 +8016,14 @@ pub struct CustomerV3 {
     ///The date and time the customer was last updated.
     pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
 }
-///`Customers`
+///A paginated list of customers.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Customers",
+///  "description": "A paginated list of customers.",
 ///  "type": "object",
 ///  "required": [
 ///    "customers"
@@ -7280,6 +8116,7 @@ impl ::std::convert::From<::std::option::Option<::std::num::NonZeroU64>> for Cyc
 ///
 /// ```json
 ///{
+///  "title": "Cycle-Duration",
 ///  "description": "The length of each billing cycle for this phase in [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations).\n\nThis determines how often the customer is billed during this phase. The total time spent in a phase is `cycle_duration × cycle_count`.\n\n**Common durations**:\n\n| Duration | Description |\n| -------- | ----------- |\n| `P1M` | 1 month |\n| `P1Y` | 1 year |\n| `P15D` | 15 days |\n| `P1W` | 1 week |\n| `PT2H` | 2 hours |\n\n**Example**: If `cycle_duration=P1M` and `cycle_count=12`, the customer will be billed monthly for 12 months (1 year total).",
 ///  "type": "string",
 ///  "format": "duration"
@@ -7326,6 +8163,7 @@ impl ::std::fmt::Display for CycleDuration {
 ///
 /// ```json
 ///{
+///  "title": "Cycle-Number",
 ///  "description": "The sequential cycle number within the subscription.\n\nStarts at `1` for the first cycle and increments with each new billing cycle.",
 ///  "type": "integer",
 ///  "minimum": 1.0
@@ -7380,6 +8218,7 @@ impl ::std::fmt::Display for CycleNumber {
 ///
 /// ```json
 ///{
+///  "title": "Date-Of-Birth",
 ///  "description": "The birth date of the customer.",
 ///  "type": "string",
 ///  "format": "date"
@@ -7436,6 +8275,7 @@ impl ::std::fmt::Display for DateOfBirth {
 ///
 /// ```json
 ///{
+///  "title": "Day-Opening-Hours",
 ///  "description": "A list of one or more time intervals for a single day. \n\nA day can have multiple intervals (e.g., closing for a lunch break).",
 ///  "type": "array",
 ///  "items": {
@@ -7528,19 +8368,29 @@ pub struct DayOpeningHoursItem {
 ///
 /// ```json
 ///{
+///  "title": "Decline-Reason-v2",
 ///  "description": "The reason for a `failed` or `declined` payment.\n\nA failed or declined payment can result from multiple reasons. To learn more, check our [failure reasons](https://developer.revolut.com/docs/guides/merchant/reference/error-codes/decline-reasons).",
 ///  "type": "string",
 ///  "enum": [
 ///    "3ds_challenge_abandoned",
+///    "3ds_challenge_failed",
 ///    "3ds_challenge_failed_manually",
+///    "authentication_required",
+///    "card_not_enrolled_to_three_ds",
 ///    "cardholder_name_missing",
+///    "currency_not_supported",
 ///    "customer_challenge_abandoned",
 ///    "customer_challenge_failed",
+///    "customer_date_of_birth_mismatch",
 ///    "customer_name_mismatch",
+///    "customer_verification_failed",
+///    "customer_wallet_limits_exceeded",
 ///    "do_not_honour",
 ///    "expired_card",
 ///    "high_risk",
 ///    "insufficient_funds",
+///    "insufficient_refundable_amount",
+///    "invalid_account",
 ///    "invalid_address",
 ///    "invalid_amount",
 ///    "invalid_card",
@@ -7551,14 +8401,29 @@ pub struct DayOpeningHoursItem {
 ///    "invalid_merchant",
 ///    "invalid_phone",
 ///    "invalid_pin",
+///    "invalid_transaction",
+///    "issuer_decline",
 ///    "issuer_not_available",
+///    "law_violation",
+///    "lost_card",
+///    "new_card_not_unblocked",
+///    "no_common_supported_three_ds_version",
+///    "no_such_issuer",
+///    "payment_attempt_blocked",
 ///    "pick_up_card",
+///    "pin_required",
+///    "pin_try_exceeded",
 ///    "rejected_by_customer",
 ///    "restricted_card",
+///    "security_violation",
+///    "stolen_card",
 ///    "suspected_fraud",
 ///    "technical_error",
+///    "transaction_not_allowed",
 ///    "transaction_not_allowed_for_cardholder",
+///    "unknown",
 ///    "unknown_card",
+///    "withdrawal_frequency_exceeded",
 ///    "withdrawal_limit_exceeded"
 ///  ]
 ///}
@@ -7579,16 +8444,30 @@ pub struct DayOpeningHoursItem {
 pub enum DeclineReasonV2 {
     #[serde(rename = "3ds_challenge_abandoned")]
     X3dsChallengeAbandoned,
+    #[serde(rename = "3ds_challenge_failed")]
+    X3dsChallengeFailed,
     #[serde(rename = "3ds_challenge_failed_manually")]
     X3dsChallengeFailedManually,
+    #[serde(rename = "authentication_required")]
+    AuthenticationRequired,
+    #[serde(rename = "card_not_enrolled_to_three_ds")]
+    CardNotEnrolledToThreeDs,
     #[serde(rename = "cardholder_name_missing")]
     CardholderNameMissing,
+    #[serde(rename = "currency_not_supported")]
+    CurrencyNotSupported,
     #[serde(rename = "customer_challenge_abandoned")]
     CustomerChallengeAbandoned,
     #[serde(rename = "customer_challenge_failed")]
     CustomerChallengeFailed,
+    #[serde(rename = "customer_date_of_birth_mismatch")]
+    CustomerDateOfBirthMismatch,
     #[serde(rename = "customer_name_mismatch")]
     CustomerNameMismatch,
+    #[serde(rename = "customer_verification_failed")]
+    CustomerVerificationFailed,
+    #[serde(rename = "customer_wallet_limits_exceeded")]
+    CustomerWalletLimitsExceeded,
     #[serde(rename = "do_not_honour")]
     DoNotHonour,
     #[serde(rename = "expired_card")]
@@ -7597,6 +8476,10 @@ pub enum DeclineReasonV2 {
     HighRisk,
     #[serde(rename = "insufficient_funds")]
     InsufficientFunds,
+    #[serde(rename = "insufficient_refundable_amount")]
+    InsufficientRefundableAmount,
+    #[serde(rename = "invalid_account")]
+    InvalidAccount,
     #[serde(rename = "invalid_address")]
     InvalidAddress,
     #[serde(rename = "invalid_amount")]
@@ -7617,22 +8500,52 @@ pub enum DeclineReasonV2 {
     InvalidPhone,
     #[serde(rename = "invalid_pin")]
     InvalidPin,
+    #[serde(rename = "invalid_transaction")]
+    InvalidTransaction,
+    #[serde(rename = "issuer_decline")]
+    IssuerDecline,
     #[serde(rename = "issuer_not_available")]
     IssuerNotAvailable,
+    #[serde(rename = "law_violation")]
+    LawViolation,
+    #[serde(rename = "lost_card")]
+    LostCard,
+    #[serde(rename = "new_card_not_unblocked")]
+    NewCardNotUnblocked,
+    #[serde(rename = "no_common_supported_three_ds_version")]
+    NoCommonSupportedThreeDsVersion,
+    #[serde(rename = "no_such_issuer")]
+    NoSuchIssuer,
+    #[serde(rename = "payment_attempt_blocked")]
+    PaymentAttemptBlocked,
     #[serde(rename = "pick_up_card")]
     PickUpCard,
+    #[serde(rename = "pin_required")]
+    PinRequired,
+    #[serde(rename = "pin_try_exceeded")]
+    PinTryExceeded,
     #[serde(rename = "rejected_by_customer")]
     RejectedByCustomer,
     #[serde(rename = "restricted_card")]
     RestrictedCard,
+    #[serde(rename = "security_violation")]
+    SecurityViolation,
+    #[serde(rename = "stolen_card")]
+    StolenCard,
     #[serde(rename = "suspected_fraud")]
     SuspectedFraud,
     #[serde(rename = "technical_error")]
     TechnicalError,
+    #[serde(rename = "transaction_not_allowed")]
+    TransactionNotAllowed,
     #[serde(rename = "transaction_not_allowed_for_cardholder")]
     TransactionNotAllowedForCardholder,
+    #[serde(rename = "unknown")]
+    Unknown,
     #[serde(rename = "unknown_card")]
     UnknownCard,
+    #[serde(rename = "withdrawal_frequency_exceeded")]
+    WithdrawalFrequencyExceeded,
     #[serde(rename = "withdrawal_limit_exceeded")]
     WithdrawalLimitExceeded,
 }
@@ -7640,15 +8553,24 @@ impl ::std::fmt::Display for DeclineReasonV2 {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
             Self::X3dsChallengeAbandoned => f.write_str("3ds_challenge_abandoned"),
+            Self::X3dsChallengeFailed => f.write_str("3ds_challenge_failed"),
             Self::X3dsChallengeFailedManually => f.write_str("3ds_challenge_failed_manually"),
+            Self::AuthenticationRequired => f.write_str("authentication_required"),
+            Self::CardNotEnrolledToThreeDs => f.write_str("card_not_enrolled_to_three_ds"),
             Self::CardholderNameMissing => f.write_str("cardholder_name_missing"),
+            Self::CurrencyNotSupported => f.write_str("currency_not_supported"),
             Self::CustomerChallengeAbandoned => f.write_str("customer_challenge_abandoned"),
             Self::CustomerChallengeFailed => f.write_str("customer_challenge_failed"),
+            Self::CustomerDateOfBirthMismatch => f.write_str("customer_date_of_birth_mismatch"),
             Self::CustomerNameMismatch => f.write_str("customer_name_mismatch"),
+            Self::CustomerVerificationFailed => f.write_str("customer_verification_failed"),
+            Self::CustomerWalletLimitsExceeded => f.write_str("customer_wallet_limits_exceeded"),
             Self::DoNotHonour => f.write_str("do_not_honour"),
             Self::ExpiredCard => f.write_str("expired_card"),
             Self::HighRisk => f.write_str("high_risk"),
             Self::InsufficientFunds => f.write_str("insufficient_funds"),
+            Self::InsufficientRefundableAmount => f.write_str("insufficient_refundable_amount"),
+            Self::InvalidAccount => f.write_str("invalid_account"),
             Self::InvalidAddress => f.write_str("invalid_address"),
             Self::InvalidAmount => f.write_str("invalid_amount"),
             Self::InvalidCard => f.write_str("invalid_card"),
@@ -7659,16 +8581,33 @@ impl ::std::fmt::Display for DeclineReasonV2 {
             Self::InvalidMerchant => f.write_str("invalid_merchant"),
             Self::InvalidPhone => f.write_str("invalid_phone"),
             Self::InvalidPin => f.write_str("invalid_pin"),
+            Self::InvalidTransaction => f.write_str("invalid_transaction"),
+            Self::IssuerDecline => f.write_str("issuer_decline"),
             Self::IssuerNotAvailable => f.write_str("issuer_not_available"),
+            Self::LawViolation => f.write_str("law_violation"),
+            Self::LostCard => f.write_str("lost_card"),
+            Self::NewCardNotUnblocked => f.write_str("new_card_not_unblocked"),
+            Self::NoCommonSupportedThreeDsVersion => {
+                f.write_str("no_common_supported_three_ds_version")
+            }
+            Self::NoSuchIssuer => f.write_str("no_such_issuer"),
+            Self::PaymentAttemptBlocked => f.write_str("payment_attempt_blocked"),
             Self::PickUpCard => f.write_str("pick_up_card"),
+            Self::PinRequired => f.write_str("pin_required"),
+            Self::PinTryExceeded => f.write_str("pin_try_exceeded"),
             Self::RejectedByCustomer => f.write_str("rejected_by_customer"),
             Self::RestrictedCard => f.write_str("restricted_card"),
+            Self::SecurityViolation => f.write_str("security_violation"),
+            Self::StolenCard => f.write_str("stolen_card"),
             Self::SuspectedFraud => f.write_str("suspected_fraud"),
             Self::TechnicalError => f.write_str("technical_error"),
+            Self::TransactionNotAllowed => f.write_str("transaction_not_allowed"),
             Self::TransactionNotAllowedForCardholder => {
                 f.write_str("transaction_not_allowed_for_cardholder")
             }
+            Self::Unknown => f.write_str("unknown"),
             Self::UnknownCard => f.write_str("unknown_card"),
+            Self::WithdrawalFrequencyExceeded => f.write_str("withdrawal_frequency_exceeded"),
             Self::WithdrawalLimitExceeded => f.write_str("withdrawal_limit_exceeded"),
         }
     }
@@ -7678,15 +8617,24 @@ impl ::std::str::FromStr for DeclineReasonV2 {
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         match value {
             "3ds_challenge_abandoned" => Ok(Self::X3dsChallengeAbandoned),
+            "3ds_challenge_failed" => Ok(Self::X3dsChallengeFailed),
             "3ds_challenge_failed_manually" => Ok(Self::X3dsChallengeFailedManually),
+            "authentication_required" => Ok(Self::AuthenticationRequired),
+            "card_not_enrolled_to_three_ds" => Ok(Self::CardNotEnrolledToThreeDs),
             "cardholder_name_missing" => Ok(Self::CardholderNameMissing),
+            "currency_not_supported" => Ok(Self::CurrencyNotSupported),
             "customer_challenge_abandoned" => Ok(Self::CustomerChallengeAbandoned),
             "customer_challenge_failed" => Ok(Self::CustomerChallengeFailed),
+            "customer_date_of_birth_mismatch" => Ok(Self::CustomerDateOfBirthMismatch),
             "customer_name_mismatch" => Ok(Self::CustomerNameMismatch),
+            "customer_verification_failed" => Ok(Self::CustomerVerificationFailed),
+            "customer_wallet_limits_exceeded" => Ok(Self::CustomerWalletLimitsExceeded),
             "do_not_honour" => Ok(Self::DoNotHonour),
             "expired_card" => Ok(Self::ExpiredCard),
             "high_risk" => Ok(Self::HighRisk),
             "insufficient_funds" => Ok(Self::InsufficientFunds),
+            "insufficient_refundable_amount" => Ok(Self::InsufficientRefundableAmount),
+            "invalid_account" => Ok(Self::InvalidAccount),
             "invalid_address" => Ok(Self::InvalidAddress),
             "invalid_amount" => Ok(Self::InvalidAmount),
             "invalid_card" => Ok(Self::InvalidCard),
@@ -7697,16 +8645,31 @@ impl ::std::str::FromStr for DeclineReasonV2 {
             "invalid_merchant" => Ok(Self::InvalidMerchant),
             "invalid_phone" => Ok(Self::InvalidPhone),
             "invalid_pin" => Ok(Self::InvalidPin),
+            "invalid_transaction" => Ok(Self::InvalidTransaction),
+            "issuer_decline" => Ok(Self::IssuerDecline),
             "issuer_not_available" => Ok(Self::IssuerNotAvailable),
+            "law_violation" => Ok(Self::LawViolation),
+            "lost_card" => Ok(Self::LostCard),
+            "new_card_not_unblocked" => Ok(Self::NewCardNotUnblocked),
+            "no_common_supported_three_ds_version" => Ok(Self::NoCommonSupportedThreeDsVersion),
+            "no_such_issuer" => Ok(Self::NoSuchIssuer),
+            "payment_attempt_blocked" => Ok(Self::PaymentAttemptBlocked),
             "pick_up_card" => Ok(Self::PickUpCard),
+            "pin_required" => Ok(Self::PinRequired),
+            "pin_try_exceeded" => Ok(Self::PinTryExceeded),
             "rejected_by_customer" => Ok(Self::RejectedByCustomer),
             "restricted_card" => Ok(Self::RestrictedCard),
+            "security_violation" => Ok(Self::SecurityViolation),
+            "stolen_card" => Ok(Self::StolenCard),
             "suspected_fraud" => Ok(Self::SuspectedFraud),
             "technical_error" => Ok(Self::TechnicalError),
+            "transaction_not_allowed" => Ok(Self::TransactionNotAllowed),
             "transaction_not_allowed_for_cardholder" => {
                 Ok(Self::TransactionNotAllowedForCardholder)
             }
+            "unknown" => Ok(Self::Unknown),
             "unknown_card" => Ok(Self::UnknownCard),
+            "withdrawal_frequency_exceeded" => Ok(Self::WithdrawalFrequencyExceeded),
             "withdrawal_limit_exceeded" => Ok(Self::WithdrawalLimitExceeded),
             _ => Err("invalid value".into()),
         }
@@ -7734,12 +8697,83 @@ impl ::std::convert::TryFrom<::std::string::String> for DeclineReasonV2 {
         value.parse()
     }
 }
+///A custom reference for the disbursement, useful for reconciliation. For example, a withdrawal ID from your system.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Disbursement-Reference",
+///  "description": "A custom reference for the disbursement, useful for reconciliation. For example, a withdrawal ID from your system.",
+///  "type": "string",
+///  "maxLength": 200
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct DisbursementReference(::std::string::String);
+impl ::std::ops::Deref for DisbursementReference {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<DisbursementReference> for ::std::string::String {
+    fn from(value: DisbursementReference) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for DisbursementReference {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 200usize {
+            return Err("longer than 200 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for DisbursementReference {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for DisbursementReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for DisbursementReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for DisbursementReference {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
 ///Details of a discount applied to the line item, including its name and monetary value.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Discount",
 ///  "description": "Details of a discount applied to the line item, including its name and monetary value.",
 ///  "type": "object",
 ///  "required": [
@@ -7838,17 +8872,20 @@ impl<'de> ::serde::Deserialize<'de> for DiscountName {
             })
     }
 }
-///`Dispute`
+///A dispute raised against a payment, including its state, reason, amount, and associated payment details.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Dispute",
+///  "description": "A dispute raised against a payment, including its state, reason, amount, and associated payment details.",
 ///  "type": "object",
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Disputed amount expressed in minor currency units, according to the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217). For example, `7034` in `EUR` corresponds to €70.34.\n\n:::info\nConversion between major and minor units varies by currency. For instance, `100` minor units equal £1.00 in `GBP`, whereas in `ISK` they represent 100 units. For more details, see the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217).\n:::",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "created_at": {
 ///      "description": "[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the dispute was created.",
@@ -8006,12 +9043,14 @@ impl ::std::default::Default for Dispute {
         }
     }
 }
-///`DisputeChallenge`
+///A dispute challenge response submitted by the merchant, including reason, comment, and supporting evidence.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Challenge",
+///  "description": "A dispute challenge response submitted by the merchant, including reason, comment, and supporting evidence.",
 ///  "type": "object",
 ///  "required": [
 ///    "evidences",
@@ -8044,6 +9083,7 @@ pub struct DisputeChallenge {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Challenge-Comment",
 ///  "description": "Additional explanation or comment for the challenge, if needed.",
 ///  "type": "string",
 ///  "maxLength": 250
@@ -8109,7 +9149,7 @@ impl<'de> ::serde::Deserialize<'de> for DisputeChallengeComment {
 }
 /// A list of IDs of previously uploaded evidence files to associate with this challenge.
 ///
-/// :::caution
+/// :::warning
 /// Each evidence ID can only be used for **a single challenge**. This means, that evidences already assigned to a challenge **cannot be reused** for other challenges.
 /// :::
 ///
@@ -8117,7 +9157,8 @@ impl<'de> ::serde::Deserialize<'de> for DisputeChallengeComment {
 ///
 /// ```json
 ///{
-///  "description": "A list of IDs of previously uploaded evidence files to associate with this challenge.\n\n:::caution\nEach evidence ID can only be used for **a single challenge**. This means, that evidences already assigned to a challenge **cannot be reused** for other challenges.\n:::",
+///  "title": "Dispute-Challenge-Evidences",
+///  "description": "A list of IDs of previously uploaded evidence files to associate with this challenge.\n\n:::warning\nEach evidence ID can only be used for **a single challenge**. This means, that evidences already assigned to a challenge **cannot be reused** for other challenges.\n:::",
 ///  "type": "array",
 ///  "items": {
 ///    "description": "ID of a previously uploaded evidence file.",
@@ -8155,6 +9196,7 @@ impl ::std::convert::From<Vec<::uuid::Uuid>> for DisputeChallengeEvidences {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Challenge-Reason",
 ///  "description": "The reason for challenging the dispute.",
 ///  "type": "string",
 ///  "enum": [
@@ -8227,12 +9269,14 @@ impl ::std::convert::TryFrom<::std::string::String> for DisputeChallengeReason {
         value.parse()
     }
 }
-///`DisputeEvidence`
+///The ID of an uploaded piece of dispute evidence.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Evidence",
+///  "description": "The ID of an uploaded piece of dispute evidence.",
 ///  "type": "object",
 ///  "required": [
 ///    "id"
@@ -8252,19 +9296,21 @@ pub struct DisputeEvidence {
     ///The ID of the uploaded evidence.
     pub id: ::uuid::Uuid,
 }
-///`DisputeEvidenceCreation`
+///Request body for uploading a single piece of dispute evidence.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Evidence-Creation",
+///  "description": "Request body for uploading a single piece of dispute evidence.",
 ///  "type": "object",
 ///  "required": [
 ///    "file"
 ///  ],
 ///  "properties": {
 ///    "file": {
-///      "description": "The single evidence file to upload.\n\nThe client must ensure this part has its own `Content-Type` header specifying the media type of the file (e.g., `application/pdf`, `image/png`, `image/jpeg`).\n\nMust be one of the allowed types: `PDF`, `PNG`, `JPEG`.",
+///      "description": "The single evidence file to upload, sent as a multipart form part named `file`.\n\nThe part must include a `Content-Type` header specifying the media type of the file. Allowed types: `application/pdf`, `image/png`, `image/jpeg`.\n\nMaximum file size: `10MB`.",
 ///      "type": "string",
 ///      "format": "binary"
 ///    }
@@ -8274,11 +9320,11 @@ pub struct DisputeEvidence {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct DisputeEvidenceCreation {
-    /// The single evidence file to upload.
+    /// The single evidence file to upload, sent as a multipart form part named `file`.
     ///
-    /// The client must ensure this part has its own `Content-Type` header specifying the media type of the file (e.g., `application/pdf`, `image/png`, `image/jpeg`).
+    /// The part must include a `Content-Type` header specifying the media type of the file. Allowed types: `application/pdf`, `image/png`, `image/jpeg`.
     ///
-    /// Must be one of the allowed types: `PDF`, `PNG`, `JPEG`.
+    /// Maximum file size: `10MB`.
     pub file: ::std::string::String,
 }
 ///Object containing the details of the original payment associated with the dispute.
@@ -8287,6 +9333,7 @@ pub struct DisputeEvidenceCreation {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment",
 ///  "description": "Object containing the details of the original payment associated with the dispute.",
 ///  "type": "object",
 ///  "properties": {
@@ -8355,8 +9402,10 @@ impl ::std::default::Default for DisputePayment {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Amount",
 ///  "description": "Amount of the original payment expressed in minor currency units, according to the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217). For example, `7034` in `EUR` corresponds to €70.34.\n\n:::info\nConversion between major and minor units varies by currency. For instance, `100` minor units equal £1.00 in `GBP`, whereas in `ISK` they represent 100 units. For more details, see the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217).\n:::",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -8412,6 +9461,7 @@ impl ::std::fmt::Display for DisputePaymentAmount {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Arn",
 ///  "description": "Acquirer Reference Number (ARN) of the original payment.\n\n:::note\nOnly returned for payments made by a card.\n:::",
 ///  "type": "string"
 ///}
@@ -8455,6 +9505,7 @@ impl ::std::fmt::Display for DisputePaymentArn {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Created-At",
 ///  "description": "[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the original disputed payment was created.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -8509,6 +9560,7 @@ impl ::std::fmt::Display for DisputePaymentCreatedAt {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Id",
 ///  "description": "The ID of the original payment that was disputed.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -8565,6 +9617,7 @@ impl ::std::fmt::Display for DisputePaymentId {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method",
 ///  "description": "Payment method used for the original payment.\n\nUse the `type` field to determine the specific payment method variant.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -8645,6 +9698,7 @@ impl ::std::convert::From<DisputePaymentMethodSepaDirectDebit> for DisputePaymen
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Apple-Pay",
 ///  "description": "Object containing details of a card used via Apple Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -8679,6 +9733,7 @@ pub struct DisputePaymentMethodApplePay {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Apple-Tap-To-Pay",
 ///  "description": "Object containing details of a payment made via Apple Tap to Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -8703,6 +9758,7 @@ pub struct DisputePaymentMethodAppleTapToPay {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Card",
 ///  "description": "Object containing details of the card used for the payment.",
 ///  "type": "object",
 ///  "required": [
@@ -8737,6 +9793,7 @@ pub struct DisputePaymentMethodCard {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Google-Pay",
 ///  "description": "Object containing details of a card used via Google Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -8771,6 +9828,7 @@ pub struct DisputePaymentMethodGooglePay {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Revolut-Pay-Account",
 ///  "description": "Object containing details of a payment made via Revolut Pay account.",
 ///  "type": "object",
 ///  "required": [
@@ -8795,6 +9853,7 @@ pub struct DisputePaymentMethodRevolutPayAccount {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Revolut-Pay-Card",
 ///  "description": "Object containing details of a card used via Revolut Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -8829,6 +9888,7 @@ pub struct DisputePaymentMethodRevolutPayCard {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Sepa-Direct-Debit",
 ///  "description": "Object containing details of a SEPA Direct Debit payment.",
 ///  "type": "object",
 ///  "required": [
@@ -8880,6 +9940,7 @@ pub struct DisputePaymentMethodSepaDirectDebit {
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Method-Type",
 ///  "description": "Type of the payment method used for the original payment.\n\nAvailable values:\n\n| Payment method `type` | Description |\n| --------------------- | ----------- |\n| `apple_pay` | The customer paid the order using Apple Pay. |\n| `apple_tap_to_pay` | The customer paid the order using Apple Tap to Pay. |\n| `card` | The customer paid the order using their credit or debit card. |\n| `google_pay` | The customer paid the order using Google Pay. |\n| `revolut_pay_card` | The customer paid the order via Revolut Pay using their credit or debit card. |\n| `revolut_pay_account` | The customer paid the order via Revolut Pay using their Revolut account. |\n| `sepa_direct_debit` | The customer paid the order via SEPA Direct Debit. |",
 ///  "type": "string",
 ///  "enum": [
@@ -8978,6 +10039,7 @@ impl ::std::convert::TryFrom<::std::string::String> for DisputePaymentMethodType
 ///
 /// ```json
 ///{
+///  "title": "Dispute-Payment-Order-Id",
 ///  "description": "The ID of the order linked to the original disputed payment.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -9266,6 +10328,7 @@ impl ::std::convert::TryFrom<::std::string::String> for DisputeSubstate {
 ///
 /// ```json
 ///{
+///  "title": "Disputes",
 ///  "description": "An array containing a list of disputes.",
 ///  "type": "array",
 ///  "items": {
@@ -9299,6 +10362,7 @@ impl ::std::convert::From<::std::vec::Vec<Dispute>> for Disputes {
 ///
 /// ```json
 ///{
+///  "title": "Email",
 ///  "description": "The email address of the customer.",
 ///  "type": "string",
 ///  "format": "email"
@@ -9348,6 +10412,7 @@ impl ::std::fmt::Display for Email {
 ///
 /// ```json
 ///{
+///  "title": "Enforce-Challenge-v2",
 ///  "description": "The enforce challenge mode. `automatic` is used by default.\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `automatic` | The payments created for an order will have challenge requirement calculated by our fraud mechanisms. Not all payments will trigger a 3DS challenge. |\n| `forced` | The payments created for an order will always require a 3DS challenge. Currently only supported for card payments. |",
 ///  "type": "string",
 ///  "enum": [
@@ -9417,7 +10482,7 @@ impl ::std::convert::TryFrom<::std::string::String> for EnforceChallengeV2 {
 }
 /// Environment object, indicating in which environment the payment was made.
 ///
-/// :::caution
+/// :::warning
 /// Only required if `initiator: customer`.
 /// :::
 ///
@@ -9429,7 +10494,8 @@ impl ::std::convert::TryFrom<::std::string::String> for EnforceChallengeV2 {
 ///
 /// ```json
 ///{
-///  "description": "Environment object, indicating in which environment the payment was made.\n\n:::caution\nOnly required if `initiator: customer`.\n:::\n\n:::note\nOnly `browser` is available at the moment.\n:::",
+///  "title": "Environment",
+///  "description": "Environment object, indicating in which environment the payment was made.\n\n:::warning\nOnly required if `initiator: customer`.\n:::\n\n:::note\nOnly `browser` is available at the moment.\n:::",
 ///  "type": "object",
 ///  "oneOf": [
 ///    {
@@ -9458,58 +10524,42 @@ impl ::std::convert::From<BrowserEnvironment> for Environment {
         Self(value)
     }
 }
-///`Error`
+///An error response returned by the API.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Error",
+///  "title": "Error-v2",
+///  "description": "An error response returned by the API.",
 ///  "type": "object",
 ///  "required": [
-///    "errorId",
+///    "code",
 ///    "timestamp"
 ///  ],
 ///  "properties": {
-///    "errorId": {
-///      "description": "The ID of the error. You can share this ID with Revolut support for troubleshooting.",
-///      "type": "string"
-///    },
-///    "timestamp": {
-///      "description": "The date and time the error happened.",
-///      "type": "integer"
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct Error {
-    ///The ID of the error. You can share this ID with Revolut support for troubleshooting.
-    #[serde(rename = "errorId")]
-    pub error_id: ::std::string::String,
-    ///The date and time the error happened.
-    pub timestamp: i64,
-}
-///`ErrorV2`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "title": "Error",
-///  "type": "object",
-///  "properties": {
 ///    "code": {
-///      "description": "An identifier that can be used to determine what went wrong.\n\nError codes are not globally unique, but uniqueness is guaranteed within endpoints.",
-///      "type": "string"
+///      "description": "An identifier for the error. This can be either a string (e.g., `\"validation\"`, `\"bad_state\"`) or an integer (e.g., `1005`, `2054`). Share this code with Revolut support for troubleshooting.",
+///      "oneOf": [
+///        {
+///          "type": "string"
+///        },
+///        {
+///          "type": "integer"
+///        }
+///      ]
+///    },
+///    "errorId": {
+///      "description": "A unique identifier for the error instance. Share this ID with Revolut support for troubleshooting. Not always present.",
+///      "type": "string",
+///      "format": "uuid"
 ///    },
 ///    "message": {
-///      "description": "Some human readable text describing what went wrong.",
+///      "description": "Human-readable text describing what went wrong. Not always present.",
 ///      "type": "string"
 ///    },
 ///    "timestamp": {
-///      "description": "The [UNIX timestamp](https://www.unixtimestamp.com/) of the date and time the error happened.",
+///      "description": "The [UNIX timestamp](https://www.unixtimestamp.com/) (in milliseconds) of when the error occurred.",
 ///      "type": "integer"
 ///    }
 ///  }
@@ -9518,25 +10568,56 @@ pub struct Error {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct ErrorV2 {
-    /// An identifier that can be used to determine what went wrong.
-    ///
-    /// Error codes are not globally unique, but uniqueness is guaranteed within endpoints.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub code: ::std::option::Option<::std::string::String>,
-    ///Some human readable text describing what went wrong.
+    ///An identifier for the error. This can be either a string (e.g., `"validation"`, `"bad_state"`) or an integer (e.g., `1005`, `2054`). Share this code with Revolut support for troubleshooting.
+    pub code: ErrorV2Code,
+    ///A unique identifier for the error instance. Share this ID with Revolut support for troubleshooting. Not always present.
+    #[serde(
+        rename = "errorId",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub error_id: ::std::option::Option<::uuid::Uuid>,
+    ///Human-readable text describing what went wrong. Not always present.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub message: ::std::option::Option<::std::string::String>,
-    ///The [UNIX timestamp](https://www.unixtimestamp.com/) of the date and time the error happened.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub timestamp: ::std::option::Option<i64>,
+    ///The [UNIX timestamp](https://www.unixtimestamp.com/) (in milliseconds) of when the error occurred.
+    pub timestamp: i64,
 }
-impl ::std::default::Default for ErrorV2 {
-    fn default() -> Self {
-        Self {
-            code: Default::default(),
-            message: Default::default(),
-            timestamp: Default::default(),
+///An identifier for the error. This can be either a string (e.g., `"validation"`, `"bad_state"`) or an integer (e.g., `1005`, `2054`). Share this code with Revolut support for troubleshooting.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An identifier for the error. This can be either a string (e.g., `\"validation\"`, `\"bad_state\"`) or an integer (e.g., `1005`, `2054`). Share this code with Revolut support for troubleshooting.",
+///  "oneOf": [
+///    {
+///      "type": "string"
+///    },
+///    {
+///      "type": "integer"
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(untagged)]
+pub enum ErrorV2Code {
+    String(::std::string::String),
+    Integer(i64),
+}
+impl ::std::fmt::Display for ErrorV2Code {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match self {
+            Self::String(x) => x.fmt(f),
+            Self::Integer(x) => x.fmt(f),
         }
+    }
+}
+impl ::std::convert::From<i64> for ErrorV2Code {
+    fn from(value: i64) -> Self {
+        Self::Integer(value)
     }
 }
 ///Object containing booking information about a specific event.
@@ -9545,6 +10626,7 @@ impl ::std::default::Default for ErrorV2 {
 ///
 /// ```json
 ///{
+///  "title": "Event",
 ///  "description": "Object containing booking information about a specific event. ",
 ///  "type": "object",
 ///  "properties": {
@@ -9569,47 +10651,11 @@ impl ::std::default::Default for ErrorV2 {
 ///    },
 ///    "location": {
 ///      "description": "The address of the event location.",
-///      "type": "object",
-///      "required": [
-///        "city",
-///        "country_code",
-///        "postcode",
-///        "street_line_1"
-///      ],
-///      "properties": {
-///        "city": {
-///          "description": "City of the address.",
-///          "type": "string",
-///          "maxLength": 100
-///        },
-///        "country_code": {
-///          "description": "ISO 2-letter country code.",
-///          "type": "string",
-///          "maxLength": 2,
-///          "minLength": 2,
-///          "pattern": "^[A-Z]{2}$"
-///        },
-///        "postcode": {
-///          "description": "Postal code of the address.",
-///          "type": "string",
-///          "maxLength": 100
-///        },
-///        "region": {
-///          "description": "State or province of the address.",
-///          "type": "string",
-///          "maxLength": 100
-///        },
-///        "street_line_1": {
-///          "description": "Primary address line.",
-///          "type": "string",
-///          "maxLength": 100
-///        },
-///        "street_line_2": {
-///          "description": "Secondary address line, such as floor and apartment number.",
-///          "type": "string",
-///          "maxLength": 100
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/Address-v3"
 ///        }
-///      }
+///      ]
 ///    },
 ///    "market": {
 ///      "description": "Indicates the relationship between the ticket vendor and the event organiser. \n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `primary`       | The merchant is the organiser and primary distributor of the tickets. |\n| `secondary`     | The merchant is a reseller, only distributing the tickets. |",
@@ -9654,8 +10700,9 @@ pub struct Event {
     ///[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the event ends.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub end_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///The address of the event location.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub location: ::std::option::Option<EventLocation>,
+    pub location: ::std::option::Option<AddressV3>,
     /// Indicates the relationship between the ticket vendor and the event organiser.
     ///
     /// | Parameter value | Description |
@@ -9797,498 +10844,6 @@ impl ::std::convert::TryFrom<::std::string::String> for EventCategory {
         value.parse()
     }
 }
-///The address of the event location.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "The address of the event location.",
-///  "type": "object",
-///  "required": [
-///    "city",
-///    "country_code",
-///    "postcode",
-///    "street_line_1"
-///  ],
-///  "properties": {
-///    "city": {
-///      "description": "City of the address.",
-///      "type": "string",
-///      "maxLength": 100
-///    },
-///    "country_code": {
-///      "description": "ISO 2-letter country code.",
-///      "type": "string",
-///      "maxLength": 2,
-///      "minLength": 2,
-///      "pattern": "^[A-Z]{2}$"
-///    },
-///    "postcode": {
-///      "description": "Postal code of the address.",
-///      "type": "string",
-///      "maxLength": 100
-///    },
-///    "region": {
-///      "description": "State or province of the address.",
-///      "type": "string",
-///      "maxLength": 100
-///    },
-///    "street_line_1": {
-///      "description": "Primary address line.",
-///      "type": "string",
-///      "maxLength": 100
-///    },
-///    "street_line_2": {
-///      "description": "Secondary address line, such as floor and apartment number.",
-///      "type": "string",
-///      "maxLength": 100
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct EventLocation {
-    ///City of the address.
-    pub city: EventLocationCity,
-    ///ISO 2-letter country code.
-    pub country_code: EventLocationCountryCode,
-    ///Postal code of the address.
-    pub postcode: EventLocationPostcode,
-    ///State or province of the address.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub region: ::std::option::Option<EventLocationRegion>,
-    ///Primary address line.
-    pub street_line_1: EventLocationStreetLine1,
-    ///Secondary address line, such as floor and apartment number.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub street_line_2: ::std::option::Option<EventLocationStreetLine2>,
-}
-///City of the address.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "City of the address.",
-///  "type": "string",
-///  "maxLength": 100
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationCity(::std::string::String);
-impl ::std::ops::Deref for EventLocationCity {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationCity> for ::std::string::String {
-    fn from(value: EventLocationCity) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationCity {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationCity {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationCity {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationCity {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationCity {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///ISO 2-letter country code.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "ISO 2-letter country code.",
-///  "type": "string",
-///  "maxLength": 2,
-///  "minLength": 2,
-///  "pattern": "^[A-Z]{2}$"
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationCountryCode(::std::string::String);
-impl ::std::ops::Deref for EventLocationCountryCode {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationCountryCode> for ::std::string::String {
-    fn from(value: EventLocationCountryCode) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationCountryCode {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 2usize {
-            return Err("longer than 2 characters".into());
-        }
-        if value.chars().count() < 2usize {
-            return Err("shorter than 2 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationCountryCode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationCountryCode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationCountryCode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationCountryCode {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///Postal code of the address.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Postal code of the address.",
-///  "type": "string",
-///  "maxLength": 100
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationPostcode(::std::string::String);
-impl ::std::ops::Deref for EventLocationPostcode {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationPostcode> for ::std::string::String {
-    fn from(value: EventLocationPostcode) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationPostcode {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationPostcode {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationPostcode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationPostcode {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationPostcode {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///State or province of the address.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "State or province of the address.",
-///  "type": "string",
-///  "maxLength": 100
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationRegion(::std::string::String);
-impl ::std::ops::Deref for EventLocationRegion {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationRegion> for ::std::string::String {
-    fn from(value: EventLocationRegion) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationRegion {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationRegion {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationRegion {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationRegion {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationRegion {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///Primary address line.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Primary address line.",
-///  "type": "string",
-///  "maxLength": 100
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationStreetLine1(::std::string::String);
-impl ::std::ops::Deref for EventLocationStreetLine1 {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationStreetLine1> for ::std::string::String {
-    fn from(value: EventLocationStreetLine1) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationStreetLine1 {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationStreetLine1 {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationStreetLine1 {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationStreetLine1 {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationStreetLine1 {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///Secondary address line, such as floor and apartment number.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Secondary address line, such as floor and apartment number.",
-///  "type": "string",
-///  "maxLength": 100
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct EventLocationStreetLine2(::std::string::String);
-impl ::std::ops::Deref for EventLocationStreetLine2 {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<EventLocationStreetLine2> for ::std::string::String {
-    fn from(value: EventLocationStreetLine2) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for EventLocationStreetLine2 {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for EventLocationStreetLine2 {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for EventLocationStreetLine2 {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for EventLocationStreetLine2 {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for EventLocationStreetLine2 {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
 /// Indicates the relationship between the ticket vendor and the event organiser.
 ///
 /// | Parameter value | Description |
@@ -10369,7 +10924,7 @@ impl ::std::convert::TryFrom<::std::string::String> for EventMarket {
 }
 /// Object containing booking information for a list of event tickets associated with the order.
 ///
-/// :::info
+/// :::note
 /// These are the specific data field requirements for merchants who must provide event data. Note that these requirements can be extended on a case by case basis as decided by Revolut.
 ///
 /// ```text
@@ -10385,7 +10940,8 @@ impl ::std::convert::TryFrom<::std::string::String> for EventMarket {
 ///
 /// ```json
 ///{
-///  "description": "Object containing booking information for a list of event tickets associated with the order.\n\n:::info\nThese are the specific data field requirements for merchants who must provide event data. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\nevents[].start_date\nevents[].end_date\nevents[].supplier\nevents[].tickets[].id\n```\n:::",
+///  "title": "Events-v2",
+///  "description": "Object containing booking information for a list of event tickets associated with the order.\n\n:::note\nThese are the specific data field requirements for merchants who must provide event data. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\nevents[].start_date\nevents[].end_date\nevents[].supplier\nevents[].tickets[].id\n```\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "booking_id"
@@ -10428,6 +10984,7 @@ pub struct EventsV2 {
 ///
 /// ```json
 ///{
+///  "title": "Expire-Pending-After",
 ///  "description": "Automatic expiration period for pending orders, specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nOrders in `pending` state will be automatically failed if they stay unpaid for longer than the period specified.\n\nWhen the order expires, it transitions to the `failed` state and an `ORDER_FAILED` webhook event is triggered.\n\n:::note\n- This field can only be set during order creation and cannot be updated afterward.\n- Must be between `PT1M` (1 minute) and `PT720H` (30 days).\n- Cannot be a negative value.\n:::",
 ///  "type": "string",
 ///  "format": "duration"
@@ -10466,17 +11023,20 @@ impl ::std::fmt::Display for ExpirePendingAfter {
         self.0.fmt(f)
     }
 }
-///`Fee`
+///A fee applied to an order, including its type, amount, and currency.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Fee",
+///  "description": "A fee applied to an order, including its type, amount, and currency.",
 ///  "type": "object",
 ///  "properties": {
 ///    "amount": {
 ///      "description": "The amount of the payment fee (minor currency unit). For example, enter `7034` for €70.34 in the field.",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "currency": {
 ///      "description": "The currency of the payment fee. [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
@@ -10602,6 +11162,7 @@ impl ::std::convert::TryFrom<::std::string::String> for FeeType {
 ///
 /// ```json
 ///{
+///  "title": "Fees",
 ///  "description": "The details of the order fee.",
 ///  "type": "array",
 ///  "items": {
@@ -10648,14 +11209,15 @@ impl ::std::convert::From<::std::vec::Vec<Fee>> for Fees {
 /// During your manual capture workflow, after a payment was authorised:
 ///
 ///   - Check the fingerprint status by comparing it against your maintained lists and internal business rules.
-///   - If you decide to proceed with the payment (e.g., the fingerprint is not on a blocklist, or matches a trusted customer's previous payment method): [Capture the order](https://developer.revolut.com/docs/merchant/capture-order).
-///   - If you decide not to proceed with the payment (e.g., the fingerprint matches a known fraudulent fingerprint, or exhibits suspicious patterns): [Cancel the order](https://developer.revolut.com/docs/merchant/cancel-order).
+///   - If you decide to proceed with the payment (e.g., the fingerprint is not on a blocklist, or matches a trusted customer's previous payment method): [Capture the order](https://developer.revolut.com/docs/api/merchant#capture-order).
+///   - If you decide not to proceed with the payment (e.g., the fingerprint matches a known fraudulent fingerprint, or exhibits suspicious patterns): [Cancel the order](https://developer.revolut.com/docs/api/merchant#cancel-order).
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "A unique identifier for a payment method, always 44 characters long. This fingerprint can be used to uniquely identify various payment methods.\n\n#### Fingerprint generation\n\n| Payment method | Description |\n| -------- | ----------- |\n| **All payment methods** | A fingerprint is generated for all payment methods, including cards, Revolut Pay (card, account-to-account payments), Apple Pay, and Google Pay. |\n| **Cards (Revolut Pay & Card Gateway)** | For cards, the fingerprint is based on the PAN. Cards processed via Revolut Pay and our card gateway will share the same fingerprint. Renewed cards (new expiry/CVV) retain the same fingerprint for efficient blocking. |\n| **Apple Pay & Google Pay** | Since Apple Pay and Google Pay provide us Device PANs (DPAN), the fingerprint is based on the DPAN provided by Apple/Google, not the connected card's PAN. This means that a new DPAN (and fingerprint) is generated for cards in case they are re-added to the customer's digital wallet, or added to different devices. |\n\n#### Detecting duplicate payment methods\n\nFingerprints are a valuable tool for detecting duplicate payment methods by identifying if a payment method has been seen before. This capability, in turn, helps in preventing various types of misuse (e.g., exploitation of free trials, or association with known problematic accounts, which can be a form of fraud). To effectively use fingerprints for this purpose, you will need to create and maintain your own lists (e.g., blocklists of known problematic fingerprints, allowlists for trusted customers, or tracking frequently used fingerprints). \n\nThe ideal way to utilise fingerprints is by combining them with a manual capture process. While automatic capture with subsequent refunds for problematic payments is possible, manual capture based on fingerprint validation is recommended.\n\nDuring your manual capture workflow, after a payment was authorised:\n  \n  - Check the fingerprint status by comparing it against your maintained lists and internal business rules.\n  - If you decide to proceed with the payment (e.g., the fingerprint is not on a blocklist, or matches a trusted customer's previous payment method): [Capture the order](https://developer.revolut.com/docs/merchant/capture-order).\n  - If you decide not to proceed with the payment (e.g., the fingerprint matches a known fraudulent fingerprint, or exhibits suspicious patterns): [Cancel the order](https://developer.revolut.com/docs/merchant/cancel-order).",
+///  "title": "Fingerprint",
+///  "description": "A unique identifier for a payment method, always 44 characters long. This fingerprint can be used to uniquely identify various payment methods.\n\n#### Fingerprint generation\n\n| Payment method | Description |\n| -------- | ----------- |\n| **All payment methods** | A fingerprint is generated for all payment methods, including cards, Revolut Pay (card, account-to-account payments), Apple Pay, and Google Pay. |\n| **Cards (Revolut Pay & Card Gateway)** | For cards, the fingerprint is based on the PAN. Cards processed via Revolut Pay and our card gateway will share the same fingerprint. Renewed cards (new expiry/CVV) retain the same fingerprint for efficient blocking. |\n| **Apple Pay & Google Pay** | Since Apple Pay and Google Pay provide us Device PANs (DPAN), the fingerprint is based on the DPAN provided by Apple/Google, not the connected card's PAN. This means that a new DPAN (and fingerprint) is generated for cards in case they are re-added to the customer's digital wallet, or added to different devices. |\n\n#### Detecting duplicate payment methods\n\nFingerprints are a valuable tool for detecting duplicate payment methods by identifying if a payment method has been seen before. This capability, in turn, helps in preventing various types of misuse (e.g., exploitation of free trials, or association with known problematic accounts, which can be a form of fraud). To effectively use fingerprints for this purpose, you will need to create and maintain your own lists (e.g., blocklists of known problematic fingerprints, allowlists for trusted customers, or tracking frequently used fingerprints). \n\nThe ideal way to utilise fingerprints is by combining them with a manual capture process. While automatic capture with subsequent refunds for problematic payments is possible, manual capture based on fingerprint validation is recommended.\n\nDuring your manual capture workflow, after a payment was authorised:\n  \n  - Check the fingerprint status by comparing it against your maintained lists and internal business rules.\n  - If you decide to proceed with the payment (e.g., the fingerprint is not on a blocklist, or matches a trusted customer's previous payment method): [Capture the order](https://developer.revolut.com/docs/api/merchant#capture-order).\n  - If you decide not to proceed with the payment (e.g., the fingerprint matches a known fraudulent fingerprint, or exhibits suspicious patterns): [Cancel the order](https://developer.revolut.com/docs/api/merchant#cancel-order).",
 ///  "type": "string",
 ///  "maxLength": 44,
 ///  "minLength": 44
@@ -10728,6 +11290,7 @@ impl<'de> ::serde::Deserialize<'de> for Fingerprint {
 ///
 /// ```json
 ///{
+///  "title": "Full-Name",
 ///  "description": "The full name of the customer.",
 ///  "type": "string"
 ///}
@@ -10771,6 +11334,7 @@ impl ::std::fmt::Display for FullName {
 ///
 /// ```json
 ///{
+///  "title": "Geo-Location",
 ///  "description": "Coordinates of the location.",
 ///  "type": "object",
 ///  "required": [
@@ -10786,7 +11350,7 @@ impl ::std::fmt::Display for FullName {
 ///      "minimum": -90.0
 ///    },
 ///    "lon": {
-///      "description": "To longitude of the location, in decimal degrees.",
+///      "description": "The longitude of the location, in decimal degrees.",
 ///      "type": "number",
 ///      "format": "double",
 ///      "maximum": 180.0,
@@ -10800,7 +11364,7 @@ impl ::std::fmt::Display for FullName {
 pub struct GeoLocation {
     ///The latitude of the location, in decimal degrees.
     pub lat: f64,
-    ///To longitude of the location, in decimal degrees.
+    ///The longitude of the location, in decimal degrees.
     pub lon: f64,
 }
 ///Object containing details of a card used via Google Pay.
@@ -10809,6 +11373,7 @@ pub struct GeoLocation {
 ///
 /// ```json
 ///{
+///  "title": "Google-Pay",
 ///  "description": "Object containing details of a card used via Google Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -10861,6 +11426,9 @@ pub struct GeoLocation {
 ///    "checks": {
 ///      "$ref": "#/components/schemas/Card-Checks-v2"
 ///    },
+///    "commercial": {
+///      "$ref": "#/components/schemas/Payment-Method-Commercial"
+///    },
 ///    "fingerprint": {
 ///      "$ref": "#/components/schemas/Fingerprint"
 ///    },
@@ -10874,12 +11442,13 @@ pub struct GeoLocation {
 ///      ]
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "network_transaction_id": {
 ///      "$ref": "#/components/schemas/Network-Transaction-Id"
+///    },
+///    "terminal_hardware_id": {
+///      "$ref": "#/components/schemas/Terminal-Hardware-Id"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type"
@@ -10917,19 +11486,18 @@ pub struct GooglePay {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub checks: ::std::option::Option<CardChecksV2>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub commercial: ::std::option::Option<PaymentMethodCommercial>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub fingerprint: ::std::option::Option<Fingerprint>,
     ///The type of card funding.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub funding: ::std::option::Option<GooglePayFunding>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub network_transaction_id: ::std::option::Option<NetworkTransactionId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<TerminalHardwareId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodType,
 }
@@ -11235,12 +11803,14 @@ impl ::std::convert::TryFrom<::std::string::String> for GooglePayFunding {
         value.parse()
     }
 }
-///`Guest`
+///A guest's first and last name, used in travel-related order data.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Guest",
+///  "description": "A guest's first and last name, used in travel-related order data.",
 ///  "type": "object",
 ///  "required": [
 ///    "first_name",
@@ -11272,6 +11842,7 @@ pub struct Guest {
 ///
 /// ```json
 ///{
+///  "title": "Guests",
 ///  "description": "List of guests associated with the booking.",
 ///  "type": "array",
 ///  "items": {
@@ -11307,6 +11878,7 @@ impl ::std::convert::From<::std::vec::Vec<Guest>> for Guests {
 ///
 /// ```json
 ///{
+///  "title": "Icpp-Charge-Id",
 ///  "description": "Permanent ID of of the IC++ fee related to a payout transaction.\n\nThis ID can be obtained from the `related_icpp_charge_id` column of a payout statement report.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -11357,7 +11929,7 @@ impl ::std::fmt::Display for IcppChargeId {
 }
 /// URL to an image associated with the line item.
 ///
-/// :::caution
+/// :::warning
 /// Restrictions:
 /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
 /// - URI scheme is required and must be either `http` or `https`
@@ -11370,11 +11942,12 @@ impl ::std::fmt::Display for IcppChargeId {
 ///
 /// ```json
 ///{
-///  "description": "URL to an image associated with the line item.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///  "title": "Image-Url",
+///  "description": "URL to an image associated with the line item.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///  "type": "string",
 ///  "format": "uri",
 ///  "maxLength": 2000,
-///  "pattern": "^https?:\\/{2}.+/gi"
+///  "pattern": "^https?:\\/{2}.+"
 ///}
 /// ```text
 /// </details>
@@ -11415,7 +11988,7 @@ impl ::std::fmt::Display for ImageUrl {
 /// This should be the **full new amount**, not the increment value.
 /// For example, if the current authorised amount is `500` and you want to add 100, pass `600`.
 ///
-/// :::caution
+/// :::warning
 /// - Must be greater than or equal to the current authorised amount (incrementing with same amount allowed to extend capture deadline for Mastercard)
 /// - The sum of all increment amounts cannot exceed 5x the initial authorised amount (e.g., initial amount £100 allows up to £500 in total increments)
 /// :::
@@ -11424,8 +11997,10 @@ impl ::std::fmt::Display for ImageUrl {
 ///
 /// ```json
 ///{
-///  "description": "The new total amount to be authorised (in minor units, e.g., cents).\n\nThis should be the **full new amount**, not the increment value.\nFor example, if the current authorised amount is `500` and you want to add 100, pass `600`.\n\n:::caution\n- Must be greater than or equal to the current authorised amount (incrementing with same amount allowed to extend capture deadline for Mastercard)\n- The sum of all increment amounts cannot exceed 5x the initial authorised amount (e.g., initial amount £100 allows up to £500 in total increments)\n:::",
+///  "title": "Increment-Amount",
+///  "description": "The new total amount to be authorised (in minor units, e.g., cents).\n\nThis should be the **full new amount**, not the increment value.\nFor example, if the current authorised amount is `500` and you want to add 100, pass `600`.\n\n:::warning\n- Must be greater than or equal to the current authorised amount (incrementing with same amount allowed to extend capture deadline for Mastercard)\n- The sum of all increment amounts cannot exceed 5x the initial authorised amount (e.g., initial amount £100 allows up to £500 in total increments)\n:::",
 ///  "type": "integer",
+///  "format": "int64",
 ///  "minimum": 1.0
 ///}
 /// ```text
@@ -11482,6 +12057,7 @@ impl ::std::fmt::Display for IncrementAmount {
 ///
 /// ```json
 ///{
+///  "title": "Increment-Reference",
 ///  "description": "External reference for this incremental authorisation.\n\n:::tip\nUse your internal charge or invoice ID. This reference is returned in webhooks for easy matching to your system.\n:::",
 ///  "type": "string",
 ///  "maxLength": 255
@@ -11553,6 +12129,7 @@ impl<'de> ::serde::Deserialize<'de> for IncrementReference {
 ///
 /// ```json
 ///{
+///  "title": "Incremental-Authorisation",
 ///  "description": "Represents a single incremental authorisation attempt on an order.\n\nThe `incremental_authorisations` array tracks all increment attempts (successful and failed) in chronological order.",
 ///  "type": "object",
 ///  "properties": {
@@ -11565,11 +12142,13 @@ impl<'de> ::serde::Deserialize<'de> for IncrementReference {
 ///    },
 ///    "new_amount": {
 ///      "description": "The new total amount requested in this increment (in minor units).",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "old_amount": {
 ///      "description": "The previously authorised amount before this increment (in minor units).",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "reason": {
 ///      "description": "Reason why increment was declined or failed.\n\n:::note\nOnly present when `state` is `declined` or `failed`.\n:::",
@@ -11641,12 +12220,14 @@ impl ::std::default::Default for IncrementalAuthorisation {
         }
     }
 }
-///`IncrementalAuthorisationRequest`
+///Request body for incrementing an existing payment authorisation with additional amount, reference, or line items.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Incremental-Authorisation-Request",
+///  "description": "Request body for incrementing an existing payment authorisation with additional amount, reference, or line items.",
 ///  "type": "object",
 ///  "required": [
 ///    "amount"
@@ -11779,6 +12360,7 @@ impl ::std::convert::TryFrom<::std::string::String> for IncrementalAuthorisation
 ///
 /// ```json
 ///{
+///  "title": "Incremental-Authorisations",
 ///  "description": "History of incremental authorisation attempts for this order.\n\nOnly present for orders with `authorisation_type: pre_authorisation`.\n\nContains all increment attempts in chronological order.",
 ///  "type": "array",
 ///  "items": {
@@ -11810,7 +12392,7 @@ impl ::std::convert::From<::std::vec::Vec<IncrementalAuthorisation>> for Increme
 ///
 /// You can provide data for one or multiple industries in a single order.
 ///
-/// :::info
+/// :::note
 /// In the following cases, industry-specific info is required. Omitting this information may trigger additional scrutiny and risk mitigation actions by the Revolut risk team.
 ///
 ///   | Transaction type | Required for |
@@ -11827,7 +12409,8 @@ impl ::std::convert::From<::std::vec::Vec<IncrementalAuthorisation>> for Increme
 ///
 /// ```json
 ///{
-///  "description": "Object containing industry-specific information associated with the order.\n\nYou can provide data for one or multiple industries in a single order.\n\n:::info\nIn the following cases, industry-specific info is required. Omitting this information may trigger additional scrutiny and risk mitigation actions by the Revolut risk team.\n\n  | Transaction type | Required for |\n  | ---------------- | ----------- |\n  | `airline`        | Airlines and Online Travel Agencies (OTAs). |\n  | `car_rental`     | Car Rental Merchants and Online Travel Agencies (OTAs). |\n  | `crypto`         | Crypto merchants. |\n  | `marketplace`    | Marketplace merchants. |\n  | `event`          | Event ticket sellers. |\n  | `lodging`        | Lodging providers. |\n:::",
+///  "title": "Industry-Data-v3",
+///  "description": "Object containing industry-specific information associated with the order.\n\nYou can provide data for one or multiple industries in a single order.\n\n:::note\nIn the following cases, industry-specific info is required. Omitting this information may trigger additional scrutiny and risk mitigation actions by the Revolut risk team.\n\n  | Transaction type | Required for |\n  | ---------------- | ----------- |\n  | `airline`        | Airlines and Online Travel Agencies (OTAs). |\n  | `car_rental`     | Car Rental Merchants and Online Travel Agencies (OTAs). |\n  | `crypto`         | Crypto merchants. |\n  | `marketplace`    | Marketplace merchants. |\n  | `event`          | Event ticket sellers. |\n  | `lodging`        | Lodging providers. |\n:::",
 ///  "type": "object",
 ///  "properties": {
 ///    "airline": {
@@ -11879,12 +12462,14 @@ impl ::std::default::Default for IndustryDataV3 {
         }
     }
 }
-///`JourneyLeg`
+///A single leg of a journey, including departure and arrival airports, flight details, and airline information.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Journey-Leg",
+///  "description": "A single leg of a journey, including departure and arrival airports, flight details, and airline information.",
 ///  "type": "object",
 ///  "required": [
 ///    "airline_code",
@@ -11920,9 +12505,8 @@ impl ::std::default::Default for IndustryDataV3 {
 ///      "type": "string"
 ///    },
 ///    "pnr": {
-///      "description": "The Passenger Name Record (PNR) for the journey leg issued by the airline. \n\nPNR is a unique identifier for the booking, acting as a digital certificate allowing passengers to retrieve or manage their booking details.\n\n:::caution\nThis is a required field for OTAs.\n:::",
+///      "description": "The Passenger Name Record (PNR) for the journey leg issued by the airline. \n\nPNR is a unique identifier for the booking, acting as a digital certificate allowing passengers to retrieve or manage their booking details.\n\n:::warning\nThis is a required field for OTAs.\n:::",
 ///      "type": "string",
-///      "format": "alphanumeric",
 ///      "maxLength": 20,
 ///      "pattern": "^[a-zA-Z0-9]*$"
 ///    },
@@ -11959,11 +12543,11 @@ pub struct JourneyLeg {
     ///
     /// PNR is a unique identifier for the booking, acting as a digital certificate allowing passengers to retrieve or manage their booking details.
     ///
-    /// :::caution
+    /// :::warning
     /// This is a required field for OTAs.
     /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub pnr: ::std::option::Option<::std::string::String>,
+    pub pnr: ::std::option::Option<JourneyLegPnr>,
     /// Sequence of the journey legs. Increment by 1 for each flight included in the ticket.
     ///
     /// For example: For a `FRA > LHR > DUB > LHR > FRA` journey the sequence will be assigned as:
@@ -11975,9 +12559,90 @@ pub struct JourneyLeg {
     ///The UTC date and time of the flight departure for the given journey leg.
     pub travel_date: ::chrono::DateTime<::chrono::offset::Utc>,
 }
+/// The Passenger Name Record (PNR) for the journey leg issued by the airline.
+///
+/// PNR is a unique identifier for the booking, acting as a digital certificate allowing passengers to retrieve or manage their booking details.
+///
+/// :::warning
+/// This is a required field for OTAs.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The Passenger Name Record (PNR) for the journey leg issued by the airline. \n\nPNR is a unique identifier for the booking, acting as a digital certificate allowing passengers to retrieve or manage their booking details.\n\n:::warning\nThis is a required field for OTAs.\n:::",
+///  "type": "string",
+///  "maxLength": 20,
+///  "pattern": "^[a-zA-Z0-9]*$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct JourneyLegPnr(::std::string::String);
+impl ::std::ops::Deref for JourneyLegPnr {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<JourneyLegPnr> for ::std::string::String {
+    fn from(value: JourneyLegPnr) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for JourneyLegPnr {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 20usize {
+            return Err("longer than 20 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[a-zA-Z0-9]*$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[a-zA-Z0-9]*$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for JourneyLegPnr {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for JourneyLegPnr {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for JourneyLegPnr {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for JourneyLegPnr {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
 /// Array containing information of journey legs associated with the booking.
 ///
-/// :::info
+/// :::note
 /// This field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app.
 ///
 /// This information is used to compile a tracking widget that provides real-time updates on flight status and sends notifications, such as a check-in reminders, boarding alerts, and notifications for cancellations or delays.
@@ -11999,7 +12664,8 @@ pub struct JourneyLeg {
 ///
 /// ```json
 ///{
-///  "description": "Array containing information of journey legs associated with the booking.\n\n:::info\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app. \n\nThis information is used to compile a tracking widget that provides real-time updates on flight status and sends notifications, such as a check-in reminders, boarding alerts, and notifications for cancellations or delays. \n\nTo enable the widget the following fields are required on order creation or update, before capturing the order:\n\n  ```\n  sequence,\n  departure_airport_code,\n  arrival_airport_code,\n  flight_number,\n  travel_date,\n  airline_name,\n  airline_code,\n  ```\n:::",
+///  "title": "Journey-Legs",
+///  "description": "Array containing information of journey legs associated with the booking.\n\n:::note\nThis field is required for activating **Revolut Flight Alerts** functionalities within the Revolut app. \n\nThis information is used to compile a tracking widget that provides real-time updates on flight status and sends notifications, such as a check-in reminders, boarding alerts, and notifications for cancellations or delays. \n\nTo enable the widget the following fields are required on order creation or update, before capturing the order:\n\n  ```\n  sequence,\n  departure_airport_code,\n  arrival_airport_code,\n  flight_number,\n  travel_date,\n  airline_name,\n  airline_code,\n  ```\n:::",
 ///  "type": "array",
 ///  "items": {
 ///    "$ref": "#/components/schemas/Journey-Leg"
@@ -12026,12 +12692,14 @@ impl ::std::convert::From<::std::vec::Vec<JourneyLeg>> for JourneyLegs {
         Self(value)
     }
 }
-///`LineItem`
+///A single line item in an order, describing a product or service with its quantity and price details.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Line-Item",
+///  "description": "A single line item in an order, describing a product or service with its quantity and price details.",
 ///  "type": "object",
 ///  "required": [
 ///    "name",
@@ -12103,11 +12771,11 @@ impl ::std::convert::From<::std::vec::Vec<JourneyLeg>> for JourneyLegs {
 ///      "minimum": 0.0
 ///    },
 ///    "url": {
-///      "description": "An HTTP/HTTPS URL that links to more information about the line item, such as a product page or details.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "An HTTP/HTTPS URL that links to more information about the line item, such as a product page or details.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 2000,
-///      "pattern": "^https?:\\/{2}.+/gi"
+///      "pattern": "^https?:\\/{2}.+"
 ///    }
 ///  }
 ///}
@@ -12142,7 +12810,7 @@ pub struct LineItem {
     pub unit_price_amount: i64,
     /// An HTTP/HTTPS URL that links to more information about the line item, such as a product page or details.
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be either `http` or `https`
@@ -12435,7 +13103,7 @@ impl ::std::convert::TryFrom<::std::string::String> for LineItemType {
 }
 /// An array of line items included in the order. Each line item represents an individual product or service, along with its quantity, price, taxes, and discounts.
 ///
-/// :::info
+/// :::note
 /// Required for merchants collecting payment for one or multiple products/services in one transaction. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.
 /// :::
 ///
@@ -12443,7 +13111,8 @@ impl ::std::convert::TryFrom<::std::string::String> for LineItemType {
 ///
 /// ```json
 ///{
-///  "description": "An array of line items included in the order. Each line item represents an individual product or service, along with its quantity, price, taxes, and discounts.\n\n:::info\nRequired for merchants collecting payment for one or multiple products/services in one transaction. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.\n:::",
+///  "title": "Line-Items",
+///  "description": "An array of line items included in the order. Each line item represents an individual product or service, along with its quantity, price, taxes, and discounts.\n\n:::note\nRequired for merchants collecting payment for one or multiple products/services in one transaction. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.\n:::",
 ///  "type": "array",
 ///  "items": {
 ///    "$ref": "#/components/schemas/Line-Item"
@@ -12513,6 +13182,7 @@ impl ::std::convert::From<LocationPhysical> for Location {
 ///
 /// ```json
 ///{
+///  "title": "Location-Creation",
 ///  "description": "Request body for creating a location. The structure of the `details` object depends on the `type` of the location.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -12542,12 +13212,14 @@ impl ::std::convert::From<LocationCreationPhysical> for LocationCreation {
         Self::Physical(value)
     }
 }
-///`LocationCreationOnline`
+///Request body for creating an online merchant location.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Location-Creation-Online",
+///  "description": "Request body for creating an online merchant location.",
 ///  "type": "object",
 ///  "required": [
 ///    "details",
@@ -12575,12 +13247,14 @@ pub struct LocationCreationOnline {
     #[serde(rename = "type")]
     pub type_: LocationType,
 }
-///`LocationCreationPhysical`
+///Request body for creating a physical merchant location.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Location-Creation-Physical",
+///  "description": "Request body for creating a physical merchant location.",
 ///  "type": "object",
 ///  "required": [
 ///    "details",
@@ -12589,7 +13263,7 @@ pub struct LocationCreationOnline {
 ///  ],
 ///  "properties": {
 ///    "details": {
-///      "$ref": "#/components/schemas/Location-Physical-Details"
+///      "$ref": "#/components/schemas/Location-Creation-Physical-Details"
 ///    },
 ///    "name": {
 ///      "$ref": "#/components/schemas/Location-Name"
@@ -12603,22 +13277,57 @@ pub struct LocationCreationOnline {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LocationCreationPhysical {
-    pub details: LocationPhysicalDetails,
+    pub details: LocationCreationPhysicalDetails,
     pub name: LocationName,
     #[serde(rename = "type")]
     pub type_: LocationType,
 }
+///Additional details of the physical location to create. All fields are required.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Location-Creation-Physical-Details",
+///  "description": "Additional details of the physical location to create. All fields are required.",
+///  "type": "object",
+///  "required": [
+///    "address",
+///    "geo_location",
+///    "opening_hours"
+///  ],
+///  "properties": {
+///    "address": {
+///      "$ref": "#/components/schemas/Address-v3"
+///    },
+///    "geo_location": {
+///      "$ref": "#/components/schemas/Geo-Location"
+///    },
+///    "opening_hours": {
+///      "$ref": "#/components/schemas/Opening-Hours"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct LocationCreationPhysicalDetails {
+    pub address: AddressV3,
+    pub geo_location: GeoLocation,
+    pub opening_hours: OpeningHours,
+}
 /// Unique ID representing the location where merchants sells products.
 ///
 /// :::info
-/// For more information, see: [Locations](https://developer.revolut.com/docs/merchant/locations).
+/// For more information, see: [Locations](https://developer.revolut.com/docs/api/merchant#tag-locations).
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Unique ID representing the location where merchants sells products.\n\n:::info\nFor more information, see: [Locations](https://developer.revolut.com/docs/merchant/locations).\n:::        ",
+///  "title": "Location-Id",
+///  "description": "Unique ID representing the location where merchants sells products.\n\n:::info\nFor more information, see: [Locations](https://developer.revolut.com/docs/api/merchant#tag-locations).\n:::        ",
 ///  "type": "string",
 ///  "format": "uuid"
 ///}
@@ -12668,7 +13377,7 @@ impl ::std::fmt::Display for LocationId {
 }
 /// Name of the location.
 ///
-/// :::caution
+/// :::warning
 /// The `name` parameter's value must be unique across all locations.
 /// :::
 ///
@@ -12676,7 +13385,8 @@ impl ::std::fmt::Display for LocationId {
 ///
 /// ```json
 ///{
-///  "description": "Name of the location. \n\n:::caution\nThe `name` parameter's value must be unique across all locations.\n:::",
+///  "title": "Location-Name",
+///  "description": "Name of the location. \n\n:::warning\nThe `name` parameter's value must be unique across all locations.\n:::",
 ///  "type": "string"
 ///}
 /// ```text
@@ -12713,12 +13423,14 @@ impl ::std::fmt::Display for LocationName {
         self.0.fmt(f)
     }
 }
-///`LocationOnline`
+///An online merchant location, including its ID, name, type, and details.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Location-Online",
+///  "description": "An online merchant location, including its ID, name, type, and details.",
 ///  "type": "object",
 ///  "required": [
 ///    "details",
@@ -12757,6 +13469,7 @@ pub struct LocationOnline {
 ///
 /// ```json
 ///{
+///  "title": "Location-Online-Details",
 ///  "description": "Additional details of the location.",
 ///  "type": "object",
 ///  "required": [
@@ -12764,7 +13477,7 @@ pub struct LocationOnline {
 ///  ],
 ///  "properties": {
 ///    "domain": {
-///      "description": "Domain address of the location. Required for online locations.\n\n:::caution\nThe `domain` parameter's value must be unique across all locations.\n:::",
+///      "description": "Domain address of the location. Required for online locations.",
 ///      "type": "string"
 ///    }
 ///  }
@@ -12773,20 +13486,17 @@ pub struct LocationOnline {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LocationOnlineDetails {
-    /// Domain address of the location. Required for online locations.
-    ///
-    /// :::caution
-    /// The `domain` parameter's value must be unique across all locations.
-    /// :::
+    ///Domain address of the location. Required for online locations.
     pub domain: ::std::string::String,
 }
-///`LocationPhysical`
+///A physical merchant location, including its ID, name, type, and details.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Location",
+///  "title": "Location-Physical",
+///  "description": "A physical merchant location, including its ID, name, type, and details.",
 ///  "type": "object",
 ///  "required": [
 ///    "details",
@@ -12819,17 +13529,21 @@ pub struct LocationPhysical {
     #[serde(rename = "type")]
     pub type_: LocationType,
 }
-///Additional details of the location.
+/// Additional details of a physical location, as returned in API responses.
+///
+/// :::note
+/// The `geo_location` field may be absent for locations created outside the API, for example in the Revolut Dashboard.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Additional details of the location.",
+///  "title": "Location-Physical-Details",
+///  "description": "Additional details of a physical location, as returned in API responses.\n\n:::note\nThe `geo_location` field may be absent for locations created outside the API, for example in the Revolut Dashboard.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "address",
-///    "geo_location",
 ///    "opening_hours"
 ///  ],
 ///  "properties": {
@@ -12849,7 +13563,8 @@ pub struct LocationPhysical {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LocationPhysicalDetails {
     pub address: AddressV3,
-    pub geo_location: GeoLocation,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub geo_location: ::std::option::Option<GeoLocation>,
     pub opening_hours: OpeningHours,
 }
 /// Type of the location.
@@ -12863,6 +13578,7 @@ pub struct LocationPhysicalDetails {
 ///
 /// ```json
 ///{
+///  "title": "Location-Type",
 ///  "description": "Type of the location.\n\n| Value | Description |\n| ----- | ----------- |\n| `online` | Represents an online store. |\n| `physical` | Represents a physical point of sale. |",
 ///  "type": "string",
 ///  "enum": [
@@ -12936,6 +13652,7 @@ impl ::std::convert::TryFrom<::std::string::String> for LocationType {
 ///
 /// ```json
 ///{
+///  "title": "Location-Update",
 ///  "description": "Request body for updating a location. The structure of the `details` object depends on the `type` of the location.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -12965,19 +13682,31 @@ impl ::std::convert::From<LocationUpdatePhysical> for LocationUpdate {
         Self::Physical(value)
     }
 }
-///`LocationUpdateOnline`
+///Request body for updating an online merchant location.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Location-Update-Online",
+///  "description": "Request body for updating an online merchant location.",
 ///  "type": "object",
+///  "required": [
+///    "type"
+///  ],
 ///  "properties": {
 ///    "details": {
-///      "$ref": "#/components/schemas/Location-Online-Details"
+///      "$ref": "#/components/schemas/Location-Update-Online-Details"
 ///    },
 ///    "name": {
 ///      "$ref": "#/components/schemas/Location-Name"
+///    },
+///    "type": {
+///      "description": "Type of the location to update.",
+///      "type": "string",
+///      "enum": [
+///        "online"
+///      ]
 ///    }
 ///  }
 ///}
@@ -12986,52 +13715,261 @@ impl ::std::convert::From<LocationUpdatePhysical> for LocationUpdate {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct LocationUpdateOnline {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub details: ::std::option::Option<LocationOnlineDetails>,
+    pub details: ::std::option::Option<LocationUpdateOnlineDetails>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<LocationName>,
+    ///Type of the location to update.
+    #[serde(rename = "type")]
+    pub type_: LocationUpdateOnlineType,
 }
-impl ::std::default::Default for LocationUpdateOnline {
-    fn default() -> Self {
-        Self {
-            details: Default::default(),
-            name: Default::default(),
-        }
-    }
-}
-///Location object represents merchant locations depending on type.
+///Additional details of the online location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Location",
-///  "description": "Location object represents merchant locations depending on type.",
+///  "title": "Location-Update-Online-Details",
+///  "description": "Additional details of the online location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.",
 ///  "type": "object",
-///  "oneOf": [
-///    {
-///      "$ref": "#/components/schemas/Location-Online"
-///    },
-///    {
-///      "$ref": "#/components/schemas/Location-Physical"
+///  "properties": {
+///    "domain": {
+///      "description": "Domain address of the location.",
+///      "type": "string"
 ///    }
-///  ]
+///  }
 ///}
 /// ```text
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-#[serde(untagged)]
-pub enum LocationUpdatePhysical {
-    Online(LocationOnline),
-    Physical(LocationPhysical),
+pub struct LocationUpdateOnlineDetails {
+    ///Domain address of the location.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub domain: ::std::option::Option<::std::string::String>,
 }
-impl ::std::convert::From<LocationOnline> for LocationUpdatePhysical {
-    fn from(value: LocationOnline) -> Self {
-        Self::Online(value)
+impl ::std::default::Default for LocationUpdateOnlineDetails {
+    fn default() -> Self {
+        Self {
+            domain: Default::default(),
+        }
     }
 }
-impl ::std::convert::From<LocationPhysical> for LocationUpdatePhysical {
-    fn from(value: LocationPhysical) -> Self {
-        Self::Physical(value)
+///Type of the location to update.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the location to update.",
+///  "type": "string",
+///  "enum": [
+///    "online"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum LocationUpdateOnlineType {
+    #[serde(rename = "online")]
+    Online,
+}
+impl ::std::fmt::Display for LocationUpdateOnlineType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Online => f.write_str("online"),
+        }
+    }
+}
+impl ::std::str::FromStr for LocationUpdateOnlineType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "online" => Ok(Self::Online),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for LocationUpdateOnlineType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for LocationUpdateOnlineType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for LocationUpdateOnlineType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Request body for updating a physical merchant location.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Location-Update-Physical",
+///  "description": "Request body for updating a physical merchant location.",
+///  "type": "object",
+///  "required": [
+///    "type"
+///  ],
+///  "properties": {
+///    "details": {
+///      "$ref": "#/components/schemas/Location-Update-Physical-Details"
+///    },
+///    "name": {
+///      "$ref": "#/components/schemas/Location-Name"
+///    },
+///    "type": {
+///      "description": "Type of the location to update.",
+///      "type": "string",
+///      "enum": [
+///        "physical"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct LocationUpdatePhysical {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub details: ::std::option::Option<LocationUpdatePhysicalDetails>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name: ::std::option::Option<LocationName>,
+    ///Type of the location to update.
+    #[serde(rename = "type")]
+    pub type_: LocationUpdatePhysicalType,
+}
+/// Additional details of the physical location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.
+///
+/// Each provided object replaces the stored value in full. For example, an `opening_hours` update replaces the complete weekly schedule; days not included in the request are removed.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Location-Update-Physical-Details",
+///  "description": "Additional details of the physical location to update. Only the fields provided in the request are updated; any omitted fields retain their current values.\n\nEach provided object replaces the stored value in full. For example, an `opening_hours` update replaces the complete weekly schedule; days not included in the request are removed.",
+///  "type": "object",
+///  "properties": {
+///    "address": {
+///      "$ref": "#/components/schemas/Address-v3"
+///    },
+///    "geo_location": {
+///      "$ref": "#/components/schemas/Geo-Location"
+///    },
+///    "opening_hours": {
+///      "$ref": "#/components/schemas/Opening-Hours"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct LocationUpdatePhysicalDetails {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub address: ::std::option::Option<AddressV3>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub geo_location: ::std::option::Option<GeoLocation>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub opening_hours: ::std::option::Option<OpeningHours>,
+}
+impl ::std::default::Default for LocationUpdatePhysicalDetails {
+    fn default() -> Self {
+        Self {
+            address: Default::default(),
+            geo_location: Default::default(),
+            opening_hours: Default::default(),
+        }
+    }
+}
+///Type of the location to update.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the location to update.",
+///  "type": "string",
+///  "enum": [
+///    "physical"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum LocationUpdatePhysicalType {
+    #[serde(rename = "physical")]
+    Physical,
+}
+impl ::std::fmt::Display for LocationUpdatePhysicalType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Physical => f.write_str("physical"),
+        }
+    }
+}
+impl ::std::str::FromStr for LocationUpdatePhysicalType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "physical" => Ok(Self::Physical),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for LocationUpdatePhysicalType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for LocationUpdatePhysicalType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for LocationUpdatePhysicalType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
     }
 }
 /// Indicates whether the booking terms are fixed or flexible.
@@ -13045,6 +13983,7 @@ impl ::std::convert::From<LocationPhysical> for LocationUpdatePhysical {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Booking-Type",
 ///  "description": "Indicates whether the booking terms are fixed or flexible.\n\n| Parameter value | Description |\n| --------------- | ----------- |\n| `fixed`         | Non-modifiable once confirmed. |\n| `flexible`      | Allows modifications or cancellations under specified conditions.",
 ///  "type": "string",
 ///  "enum": [
@@ -13118,6 +14057,7 @@ impl ::std::convert::TryFrom<::std::string::String> for LodgingBookingType {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Category",
 ///  "description": "The type of the accommodation associated with the booking.",
 ///  "type": "string",
 ///  "enum": [
@@ -13206,6 +14146,7 @@ impl ::std::convert::TryFrom<::std::string::String> for LodgingCategory {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Check-In-Date",
 ///  "description": "[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-in.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -13260,6 +14201,7 @@ impl ::std::fmt::Display for LodgingCheckInDate {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Check-Out-Date",
 ///  "description": "[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time of the check-out.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -13314,6 +14256,7 @@ impl ::std::fmt::Display for LodgingCheckOutDate {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Item",
 ///  "description": "Object containing details of an individual lodging entry.",
 ///  "type": "object",
 ///  "properties": {
@@ -13384,6 +14327,7 @@ impl ::std::default::Default for LodgingItem {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Location",
 ///  "description": "Address of the accommodation.",
 ///  "type": "object",
 ///  "required": [
@@ -13876,6 +14820,7 @@ impl<'de> ::serde::Deserialize<'de> for LodgingLocationStreetLine2 {
 ///
 /// ```json
 ///{
+///  "title": "Lodging-Supplier",
 ///  "description": "Object containing supplier information about the lodging provider.",
 ///  "type": "object",
 ///  "properties": {
@@ -13916,7 +14861,7 @@ impl ::std::default::Default for LodgingSupplier {
 }
 /// Object containing details of a lodging booking.
 ///
-/// :::info
+/// :::note
 /// These are the specific data field requirements for merchants who must provide lodging data. Note that these requirements can be extended on a case by case basis as decided by Revolut.
 ///
 /// ```text
@@ -13931,7 +14876,8 @@ impl ::std::default::Default for LodgingSupplier {
 ///
 /// ```json
 ///{
-///  "description": "Object containing details of a lodging booking.\n\n:::info\nThese are the specific data field requirements for merchants who must provide lodging data. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\nlodgings[].check_in_date\nlodgings[].check_out_date\nlodgings[].supplier.payment_date\n```\n:::",
+///  "title": "Lodging-v3",
+///  "description": "Object containing details of a lodging booking.\n\n:::note\nThese are the specific data field requirements for merchants who must provide lodging data. Note that these requirements can be extended on a case by case basis as decided by Revolut.\n\n```\nbooking_id\nlodgings[].check_in_date\nlodgings[].check_out_date\nlodgings[].supplier.payment_date\n```\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "booking_id"
@@ -13958,83 +14904,13 @@ pub struct LodgingV3 {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub lodgings: ::std::vec::Vec<LodgingItem>,
 }
-/// This object is required by Mastercard and Visa for merchants operating as marketplaces under the Merchant Category Code (MCC) `5262`. The marketplace object ensures compliance with the card schemes' regulations by providing detailed information about the seller involved in the transaction.
-///
-/// :::info
-/// These are the specific data field requirements for merchants who must provide marketplace data.
-///
-/// ```text
-/// seller.id
-/// seller.name
-/// seller.website
-/// seller.phone
-/// seller.address
-/// ```text
-/// :::
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "This object is required by Mastercard and Visa for merchants operating as marketplaces under the Merchant Category Code (MCC) `5262`. The marketplace object ensures compliance with the card schemes' regulations by providing detailed information about the seller involved in the transaction.\n\n:::info\nThese are the specific data field requirements for merchants who must provide marketplace data.\n\n```\nseller.id\nseller.name\nseller.website\nseller.phone\nseller.address\n```\n:::",
-///  "type": "object",
-///  "required": [
-///    "seller"
-///  ],
-///  "properties": {
-///    "seller": {
-///      "description": "Information about the subseller on the marketplace platform.",
-///      "type": "object",
-///      "required": [
-///        "address",
-///        "id",
-///        "name",
-///        "phone",
-///        "website"
-///      ],
-///      "properties": {
-///        "address": {
-///          "$ref": "#/components/schemas/Address-v4"
-///        },
-///        "id": {
-///          "description": "The ID of the seller in the merchant's internal system.",
-///          "type": "string",
-///          "maxLength": 15,
-///          "minLength": 1
-///        },
-///        "name": {
-///          "description": "The business or legal name of the seller.",
-///          "type": "string",
-///          "maxLength": 50,
-///          "minLength": 1
-///        },
-///        "phone": {
-///          "description": "The phone number of the seller.",
-///          "type": "string"
-///        },
-///        "website": {
-///          "description": "The URL of the website of the seller.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
-///          "type": "string",
-///          "format": "uri",
-///          "maxLength": 255,
-///          "pattern": "^https?:\\/{2}.+/gi"
-///        }
-///      }
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct MarketplaceV3 {
-    pub seller: MarketplaceV3Seller,
-}
 ///Information about the subseller on the marketplace platform.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Marketplace-Seller",
 ///  "description": "Information about the subseller on the marketplace platform.",
 ///  "type": "object",
 ///  "required": [
@@ -14065,28 +14941,28 @@ pub struct MarketplaceV3 {
 ///      "type": "string"
 ///    },
 ///    "website": {
-///      "description": "The URL of the website of the seller.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "The URL of the website of the seller.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `255`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 255,
-///      "pattern": "^https?:\\/{2}.+/gi"
+///      "pattern": "^https?:\\/{2}.+"
 ///    }
 ///  }
 ///}
 /// ```text
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct MarketplaceV3Seller {
+pub struct MarketplaceSeller {
     pub address: AddressV4,
     ///The ID of the seller in the merchant's internal system.
-    pub id: MarketplaceV3SellerId,
+    pub id: MarketplaceSellerId,
     ///The business or legal name of the seller.
-    pub name: MarketplaceV3SellerName,
+    pub name: MarketplaceSellerName,
     ///The phone number of the seller.
     pub phone: ::std::string::String,
     /// The URL of the website of the seller.
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be either `http` or `https`
@@ -14111,19 +14987,19 @@ pub struct MarketplaceV3Seller {
 /// </details>
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
-pub struct MarketplaceV3SellerId(::std::string::String);
-impl ::std::ops::Deref for MarketplaceV3SellerId {
+pub struct MarketplaceSellerId(::std::string::String);
+impl ::std::ops::Deref for MarketplaceSellerId {
     type Target = ::std::string::String;
     fn deref(&self) -> &::std::string::String {
         &self.0
     }
 }
-impl ::std::convert::From<MarketplaceV3SellerId> for ::std::string::String {
-    fn from(value: MarketplaceV3SellerId) -> Self {
+impl ::std::convert::From<MarketplaceSellerId> for ::std::string::String {
+    fn from(value: MarketplaceSellerId) -> Self {
         value.0
     }
 }
-impl ::std::str::FromStr for MarketplaceV3SellerId {
+impl ::std::str::FromStr for MarketplaceSellerId {
     type Err = self::error::ConversionError;
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         if value.chars().count() > 15usize {
@@ -14135,13 +15011,13 @@ impl ::std::str::FromStr for MarketplaceV3SellerId {
         Ok(Self(value.to_string()))
     }
 }
-impl ::std::convert::TryFrom<&str> for MarketplaceV3SellerId {
+impl ::std::convert::TryFrom<&str> for MarketplaceSellerId {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceV3SellerId {
+impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceSellerId {
     type Error = self::error::ConversionError;
     fn try_from(
         value: &::std::string::String,
@@ -14149,7 +15025,7 @@ impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceV3SellerId {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<::std::string::String> for MarketplaceV3SellerId {
+impl ::std::convert::TryFrom<::std::string::String> for MarketplaceSellerId {
     type Error = self::error::ConversionError;
     fn try_from(
         value: ::std::string::String,
@@ -14157,7 +15033,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MarketplaceV3SellerId {
         value.parse()
     }
 }
-impl<'de> ::serde::Deserialize<'de> for MarketplaceV3SellerId {
+impl<'de> ::serde::Deserialize<'de> for MarketplaceSellerId {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -14184,19 +15060,19 @@ impl<'de> ::serde::Deserialize<'de> for MarketplaceV3SellerId {
 /// </details>
 #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
-pub struct MarketplaceV3SellerName(::std::string::String);
-impl ::std::ops::Deref for MarketplaceV3SellerName {
+pub struct MarketplaceSellerName(::std::string::String);
+impl ::std::ops::Deref for MarketplaceSellerName {
     type Target = ::std::string::String;
     fn deref(&self) -> &::std::string::String {
         &self.0
     }
 }
-impl ::std::convert::From<MarketplaceV3SellerName> for ::std::string::String {
-    fn from(value: MarketplaceV3SellerName) -> Self {
+impl ::std::convert::From<MarketplaceSellerName> for ::std::string::String {
+    fn from(value: MarketplaceSellerName) -> Self {
         value.0
     }
 }
-impl ::std::str::FromStr for MarketplaceV3SellerName {
+impl ::std::str::FromStr for MarketplaceSellerName {
     type Err = self::error::ConversionError;
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         if value.chars().count() > 50usize {
@@ -14208,13 +15084,13 @@ impl ::std::str::FromStr for MarketplaceV3SellerName {
         Ok(Self(value.to_string()))
     }
 }
-impl ::std::convert::TryFrom<&str> for MarketplaceV3SellerName {
+impl ::std::convert::TryFrom<&str> for MarketplaceSellerName {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceV3SellerName {
+impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceSellerName {
     type Error = self::error::ConversionError;
     fn try_from(
         value: &::std::string::String,
@@ -14222,7 +15098,7 @@ impl ::std::convert::TryFrom<&::std::string::String> for MarketplaceV3SellerName
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<::std::string::String> for MarketplaceV3SellerName {
+impl ::std::convert::TryFrom<::std::string::String> for MarketplaceSellerName {
     type Error = self::error::ConversionError;
     fn try_from(
         value: ::std::string::String,
@@ -14230,7 +15106,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MarketplaceV3SellerName 
         value.parse()
     }
 }
-impl<'de> ::serde::Deserialize<'de> for MarketplaceV3SellerName {
+impl<'de> ::serde::Deserialize<'de> for MarketplaceSellerName {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -14242,84 +15118,41 @@ impl<'de> ::serde::Deserialize<'de> for MarketplaceV3SellerName {
             })
     }
 }
-///A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.
+/// This object is required by Mastercard and Visa for merchants operating as marketplaces under the Merchant Category Code (MCC) `5262`. The marketplace object ensures compliance with the card schemes' regulations by providing detailed information about the seller involved in the transaction.
+///
+/// :::note
+/// These are the specific data field requirements for merchants who must provide marketplace data.
+///
+/// ```text
+/// seller.id
+/// seller.name
+/// seller.website
+/// seller.phone
+/// seller.address
+/// ```text
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "A string representing the four-digit [Merchant Category Code (MCC)](https://en.wikipedia.org/wiki/Merchant_category_code) of the conversion affiliate.",
-///  "type": "string",
-///  "maxLength": 4,
-///  "minLength": 4,
-///  "pattern": "^\\d{4}$"
+///  "title": "Marketplace-v3",
+///  "description": "This object is required by Mastercard and Visa for merchants operating as marketplaces under the Merchant Category Code (MCC) `5262`. The marketplace object ensures compliance with the card schemes' regulations by providing detailed information about the seller involved in the transaction.\n\n:::note\nThese are the specific data field requirements for merchants who must provide marketplace data.\n\n```\nseller.id\nseller.name\nseller.website\nseller.phone\nseller.address\n```\n:::",
+///  "type": "object",
+///  "required": [
+///    "seller"
+///  ],
+///  "properties": {
+///    "seller": {
+///      "$ref": "#/components/schemas/Marketplace-Seller"
+///    }
+///  }
 ///}
 /// ```text
 /// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct Mcc(::std::string::String);
-impl ::std::ops::Deref for Mcc {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
-}
-impl ::std::convert::From<Mcc> for ::std::string::String {
-    fn from(value: Mcc) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for Mcc {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 4usize {
-            return Err("longer than 4 characters".into());
-        }
-        if value.chars().count() < 4usize {
-            return Err("shorter than 4 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^\\d{4}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^\\d{4}$\"".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for Mcc {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for Mcc {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for Mcc {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for Mcc {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct MarketplaceV3 {
+    pub seller: MarketplaceSeller,
 }
 ///Object for providing additional information stored in the merchant's order management system.
 ///
@@ -14327,6 +15160,7 @@ impl<'de> ::serde::Deserialize<'de> for Mcc {
 ///
 /// ```json
 ///{
+///  "title": "Merchant-Order-Data",
 ///  "description": "Object for providing additional information stored in the merchant's order management system. ",
 ///  "type": "object",
 ///  "properties": {
@@ -14363,6 +15197,7 @@ impl ::std::default::Default for MerchantOrderData {
 ///
 /// ```json
 ///{
+///  "title": "Merchant-Order-External-Reference",
 ///  "description": "Merchant order ID for external reference.\n\nUse this field to set the ID that your own system can use to easily track orders.",
 ///  "type": "string"
 ///}
@@ -14404,7 +15239,7 @@ impl ::std::fmt::Display for MerchantOrderExternalReference {
 ///
 /// This URL will be included in the order confirmation email for payments made via Revolut Pay. If specified, this URL will override the default link to the merchant's **Business website** configured in the Revolut Business account.
 ///
-/// :::caution
+/// :::warning
 /// Restrictions:
 /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
 /// - URI scheme is required and must be either `http` or `https`
@@ -14417,11 +15252,12 @@ impl ::std::fmt::Display for MerchantOrderExternalReference {
 ///
 /// ```json
 ///{
-///  "description": "The URL of the order stored in the merchant's order management system.\n\nThis URL will be included in the order confirmation email for payments made via Revolut Pay. If specified, this URL will override the default link to the merchant's **Business website** configured in the Revolut Business account.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///  "title": "Merchant-Order-Url",
+///  "description": "The URL of the order stored in the merchant's order management system.\n\nThis URL will be included in the order confirmation email for payments made via Revolut Pay. If specified, this URL will override the default link to the merchant's **Business website** configured in the Revolut Business account.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///  "type": "string",
 ///  "format": "uri",
 ///  "maxLength": 2000,
-///  "pattern": "^https?:\\/{2}.+/gi"
+///  "pattern": "^https?:\\/{2}.+"
 ///}
 /// ```text
 /// </details>
@@ -14459,7 +15295,7 @@ impl ::std::fmt::Display for MerchantOrderUrl {
 }
 /// Additional information to track your orders in your system, by providing custom metadata using `"<key>" : "<value>"` pairs.
 ///
-/// :::caution
+/// :::warning
 /// **Restrictions:**
 ///
 /// - Both keys and values must be `string`s
@@ -14473,7 +15309,8 @@ impl ::std::fmt::Display for MerchantOrderUrl {
 ///
 /// ```json
 ///{
-///  "description": "Additional information to track your orders in your system, by providing custom metadata using `\"<key>\" : \"<value>\"` pairs.\n\n:::caution \n**Restrictions:**\n\n- Both keys and values must be `string`s\n- Values cannot be `null`.\n- Max number of key-value pairs: `50`\n- Max length of values: `500` characters\n- Format of keys: Must start with a letter and contain only letters, digits, and underscores. Max 40 characters. Pattern: `^[a-zA-Z][a-zA-Z\\\\d_]{0,39}$`\n:::",
+///  "title": "Metadata",
+///  "description": "Additional information to track your orders in your system, by providing custom metadata using `\"<key>\" : \"<value>\"` pairs.\n\n:::warning\n**Restrictions:**\n\n- Both keys and values must be `string`s\n- Values cannot be `null`.\n- Max number of key-value pairs: `50`\n- Max length of values: `500` characters\n- Format of keys: Must start with a letter and contain only letters, digits, and underscores. Max 40 characters. Pattern: `^[a-zA-Z][a-zA-Z\\\\d_]{0,39}$`\n:::",
 ///  "type": "object",
 ///  "maxProperties": 50,
 ///  "additionalProperties": {
@@ -14584,6 +15421,7 @@ impl<'de> ::serde::Deserialize<'de> for MetadataValue {
 ///
 /// ```json
 ///{
+///  "title": "Network-Transaction-Id",
 ///  "description": "The Network Transaction ID (NTI) is a unique identifier assigned by the card scheme (e.g., Visa or Mastercard) to a card transaction.\n\nIt can be used to trace the transaction across the payment network, link recurring or instalment payments to the original authorisation, and support dispute resolution.",
 ///  "type": "string"
 ///}
@@ -14629,31 +15467,53 @@ impl ::std::fmt::Display for NetworkTransactionId {
 ///
 /// ```json
 ///{
+///  "title": "Next-Page-Token",
 ///  "description": "Token for retrieving the next page of results. Use this token as the value of the `page_token` query parameter in your next request to retrieve the next page.\n\nIf not present, there are no more results to retrieve.",
-///  "type": [
-///    "string",
-///    "null"
-///  ]
+///  "type": "string",
+///  "format": "uuid"
 ///}
 /// ```text
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(transparent)]
-pub struct NextPageToken(pub ::std::option::Option<::std::string::String>);
+pub struct NextPageToken(pub ::uuid::Uuid);
 impl ::std::ops::Deref for NextPageToken {
-    type Target = ::std::option::Option<::std::string::String>;
-    fn deref(&self) -> &::std::option::Option<::std::string::String> {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
         &self.0
     }
 }
-impl ::std::convert::From<NextPageToken> for ::std::option::Option<::std::string::String> {
+impl ::std::convert::From<NextPageToken> for ::uuid::Uuid {
     fn from(value: NextPageToken) -> Self {
         value.0
     }
 }
-impl ::std::convert::From<::std::option::Option<::std::string::String>> for NextPageToken {
-    fn from(value: ::std::option::Option<::std::string::String>) -> Self {
+impl ::std::convert::From<::uuid::Uuid> for NextPageToken {
+    fn from(value: ::uuid::Uuid) -> Self {
         Self(value)
+    }
+}
+impl ::std::str::FromStr for NextPageToken {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for NextPageToken {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for NextPageToken {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for NextPageToken {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
     }
 }
 /// An object containing the opening hours for each day of the week.
@@ -14664,6 +15524,7 @@ impl ::std::convert::From<::std::option::Option<::std::string::String>> for Next
 ///
 /// ```json
 ///{
+///  "title": "Opening-Hours",
 ///  "description": "An object containing the opening hours for each day of the week.\n\nA day can have multiple intervals (e.g., closing for a lunch break).",
 ///  "type": "object",
 ///  "properties": {
@@ -14734,8 +15595,10 @@ impl ::std::default::Default for OpeningHours {
 ///
 /// ```json
 ///{
+///  "title": "Order-Amount-v2",
 ///  "description": "The order total expressed in minor currency units, according to the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217). For example, `7034` in `EUR` corresponds to €70.34.\n\n:::info\n- Conversion between major and minor units varies by currency. For instance, `100` minor units equal £1.00 in `GBP`, whereas in `ISK` they represent 100 units. For more details, see the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217).\n- If `line_items` are provided, the order `amount` must equal the sum of all line items' `total_amount`.\n- For card payments with a non-zero amount, the order `amount` must be at least **$0.005** (or equivalent in different currencies, calculated using Revolut's exchange rate on the payment date). Otherwise, card payments can't be performed.\n:::",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -14793,8 +15656,10 @@ impl ::std::fmt::Display for OrderAmountV2 {
 ///
 /// ```json
 ///{
+///  "title": "Order-Capture-Amount",
 ///  "description": "Specify an amount to capture, in minor currency units. The amount must not exceed the authorised amount.\n\nAn order can only be captured once. Partial capture is supported by sending an amount lower than the authorised amount. The uncaptured amount will be voided.\n\nIf you resend a capture request for an order that is already captured, no additional capture is performed. Resending with the same amount returns the current order state, while resending with a different amount returns an error.\n\nIf not provided, it defaults to the authorised amount (full capture will be executed).",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -14844,7 +15709,7 @@ impl ::std::fmt::Display for OrderCaptureAmount {
 ///
 /// You can optionally provide line items when capturing an order. This is useful when you need to adjust the final order details at capture time (for example, when doing partial captures with specific items, or when the final delivered items differ from the initial authorisation).
 ///
-/// :::caution
+/// :::warning
 /// If you provide `line_items` when capturing, they will **overwrite** the original line items that were provided during order creation or update. Make sure to include all the items you want to be associated with the captured order.
 /// :::
 ///
@@ -14852,7 +15717,8 @@ impl ::std::fmt::Display for OrderCaptureAmount {
 ///
 /// ```json
 ///{
-///  "description": "Order capture request parameters.\n\nYou can optionally provide line items when capturing an order. This is useful when you need to adjust the final order details at capture time (for example, when doing partial captures with specific items, or when the final delivered items differ from the initial authorisation).\n\n:::caution\nIf you provide `line_items` when capturing, they will **overwrite** the original line items that were provided during order creation or update. Make sure to include all the items you want to be associated with the captured order.\n:::",
+///  "title": "Order-Capture-v2",
+///  "description": "Order capture request parameters.\n\nYou can optionally provide line items when capturing an order. This is useful when you need to adjust the final order details at capture time (for example, when doing partial captures with specific items, or when the final delivered items differ from the initial authorisation).\n\n:::warning\nIf you provide `line_items` when capturing, they will **overwrite** the original line items that were provided during order creation or update. Make sure to include all the items you want to be associated with the captured order.\n:::",
 ///  "type": "object",
 ///  "properties": {
 ///    "amount": {
@@ -14886,6 +15752,7 @@ impl ::std::default::Default for OrderCaptureV2 {
 ///
 /// ```json
 ///{
+///  "title": "Order-Creation-v7",
 ///  "description": "Object schema containing information about order creation body request parameters.",
 ///  "type": "object",
 ///  "required": [
@@ -14995,14 +15862,14 @@ pub struct OrderCreationV7 {
 }
 /// A lightweight customer object embedded in an order.
 ///
-/// This is a simplified representation intended for the order context. For the full customer object including all payment methods, use the [Retrieve a customer](https://developer.revolut.com/docs/merchant/retrieve-customer) endpoint.
+/// This is a simplified representation intended for the order context. For the full customer object including all payment methods, use the [Retrieve a customer](https://developer.revolut.com/docs/api/merchant#retrieve-customer) endpoint.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Order customer",
-///  "description": "A lightweight customer object embedded in an order.\n\nThis is a simplified representation intended for the order context. For the full customer object including all payment methods, use the [Retrieve a customer](https://developer.revolut.com/docs/merchant/retrieve-customer) endpoint.",
+///  "title": "Order-Customer-v2",
+///  "description": "A lightweight customer object embedded in an order.\n\nThis is a simplified representation intended for the order context. For the full customer object including all payment methods, use the [Retrieve a customer](https://developer.revolut.com/docs/api/merchant#retrieve-customer) endpoint.",
 ///  "type": "object",
 ///  "required": [
 ///    "id"
@@ -15045,6 +15912,7 @@ pub struct OrderCustomerV2 {
 ///
 /// ```json
 ///{
+///  "title": "Order-Description",
 ///  "description": "The description of the order.",
 ///  "type": "string"
 ///}
@@ -15088,6 +15956,7 @@ impl ::std::fmt::Display for OrderDescription {
 ///
 /// ```json
 ///{
+///  "title": "Order-Id",
 ///  "description": "Permanent order ID used to retrieve, capture, cancel, or refund an order after authorization.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -15142,6 +16011,7 @@ impl ::std::fmt::Display for OrderId {
 ///
 /// ```json
 ///{
+///  "title": "Order-Refund-v2",
 ///  "description": "The request body for creating a refund order.",
 ///  "type": "object",
 ///  "required": [
@@ -15217,14 +16087,14 @@ impl ::std::default::Default for OrderRefundV2MerchantOrderData {
 }
 /// A simplified order object returned in list responses.
 ///
-/// To get the full details of an order, use the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint.
+/// To get the full details of an order, use the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Simplified order",
-///  "description": "A simplified order object returned in list responses.\n\nTo get the full details of an order, use the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint.",
+///  "title": "Order-Simplified-v2",
+///  "description": "A simplified order object returned in list responses.\n\nTo get the full details of an order, use the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint.",
 ///  "type": "object",
 ///  "required": [
 ///    "amount",
@@ -15298,6 +16168,9 @@ impl ::std::default::Default for OrderRefundV2MerchantOrderData {
 ///    "statement_descriptor_suffix": {
 ///      "$ref": "#/components/schemas/Statement-Descriptor-Suffix"
 ///    },
+///    "subscription_data": {
+///      "$ref": "#/components/schemas/Subscription-Data"
+///    },
 ///    "token": {
 ///      "$ref": "#/components/schemas/Order-Token"
 ///    },
@@ -15347,6 +16220,8 @@ pub struct OrderSimplifiedV2 {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub statement_descriptor_suffix: ::std::option::Option<StatementDescriptorSuffix>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub subscription_data: ::std::option::Option<SubscriptionData>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub token: ::std::option::Option<OrderToken>,
     #[serde(rename = "type")]
     pub type_: OrderTypeV2,
@@ -15364,13 +16239,16 @@ pub struct OrderSimplifiedV2 {
 /// | `cancelled` | Order was cancelled |
 /// | `failed` | Payment failed |
 ///
+/// :::info
 /// For more information, see: [Order and payment lifecycle](https://developer.revolut.com/docs/guides/merchant/reference/order-lifecycle)
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The state of the order in its lifecycle.\n\n| State | Description |\n|-------|-------------|\n| `pending` | Order created, awaiting payment |\n| `processing` | Payment is being processed |\n| `authorised` | Payment authorised but not yet captured (for manual capture) |\n| `completed` | Payment successfully captured and settled |\n| `cancelled` | Order was cancelled |\n| `failed` | Payment failed |\n\nFor more information, see: [Order and payment lifecycle](https://developer.revolut.com/docs/guides/merchant/reference/order-lifecycle)",
+///  "title": "Order-State",
+///  "description": "The state of the order in its lifecycle.\n\n| State | Description |\n|-------|-------------|\n| `pending` | Order created, awaiting payment |\n| `processing` | Payment is being processed |\n| `authorised` | Payment authorised but not yet captured (for manual capture) |\n| `completed` | Payment successfully captured and settled |\n| `cancelled` | Order was cancelled |\n| `failed` | Payment failed |\n\n:::info\nFor more information, see: [Order and payment lifecycle](https://developer.revolut.com/docs/guides/merchant/reference/order-lifecycle)\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "pending",
@@ -15461,7 +16339,7 @@ impl ::std::convert::TryFrom<::std::string::String> for OrderState {
 ///
 /// The order `token` is used for [token-based initialisation](https://developer.revolut.com/docs/sdks/merchant-web-sdk/initialisation/token-based), and is returned by the `createOrder` callback in the following payment methods:
 ///
-/// - [Embedded Checkout](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout#embeddedcheckout options-interface)
+/// - [Embedded Checkout](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout#embeddedcheckoutoptions-interface)
 /// - [Revolut Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/revolut-pay#widgetpaymentsrevolutpayoptions)
 /// - [Apple Pay and Google Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/apple-pay-google-pay#paymentrequestoptions-interface)
 /// - [Pay by Bank](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/pay-by-bank#paybybankoptions-interface)
@@ -15470,7 +16348,8 @@ impl ::std::convert::TryFrom<::std::string::String> for OrderState {
 ///
 /// ```json
 ///{
-///  "description": "Temporary ID for the order, which expires when the payment is authorised.\n\nThe order `token` is used for [token-based initialisation](https://developer.revolut.com/docs/sdks/merchant-web-sdk/initialisation/token-based), and is returned by the `createOrder` callback in the following payment methods:\n\n- [Embedded Checkout](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout#embeddedcheckout options-interface)\n- [Revolut Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/revolut-pay#widgetpaymentsrevolutpayoptions)\n- [Apple Pay and Google Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/apple-pay-google-pay#paymentrequestoptions-interface)\n- [Pay by Bank](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/pay-by-bank#paybybankoptions-interface)",
+///  "title": "Order-Token",
+///  "description": "Temporary ID for the order, which expires when the payment is authorised.\n\nThe order `token` is used for [token-based initialisation](https://developer.revolut.com/docs/sdks/merchant-web-sdk/initialisation/token-based), and is returned by the `createOrder` callback in the following payment methods:\n\n- [Embedded Checkout](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/embedded-checkout#embeddedcheckoutoptions-interface)\n- [Revolut Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/revolut-pay#widgetpaymentsrevolutpayoptions)\n- [Apple Pay and Google Pay](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/apple-pay-google-pay#paymentrequestoptions-interface)\n- [Pay by Bank](https://developer.revolut.com/docs/sdks/merchant-web-sdk/payment-methods/pay-by-bank#paybybankoptions-interface)",
 ///  "type": "string"
 ///}
 /// ```text
@@ -15513,6 +16392,7 @@ impl ::std::fmt::Display for OrderToken {
 ///
 /// ```json
 ///{
+///  "title": "Order-Type-v2",
 ///  "description": "The type of the order.",
 ///  "type": "string",
 ///  "enum": [
@@ -15606,6 +16486,7 @@ impl ::std::convert::TryFrom<::std::string::String> for OrderTypeV2 {
 ///
 /// ```json
 ///{
+///  "title": "Order-Update-v7",
 ///  "description": "Object schema containing information about order update body request parameters.",
 ///  "type": "object",
 ///  "properties": {
@@ -15724,14 +16605,14 @@ impl ::std::default::Default for OrderUpdateV7 {
         }
     }
 }
-///To process the order from a credit or debit card, you create an `Order` object. You can then retrieve, capture, cancel, refund, or pay an order using its unique `id`. Alternatively, you can use its unique `token` to process a card payment with the Revolut Checkout Widget.
+///An order object with its current state, amount, and payment details. Use its unique `id` to retrieve, capture, cancel, or refund the order.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Order v7",
-///  "description": "To process the order from a credit or debit card, you create an `Order` object. You can then retrieve, capture, cancel, refund, or pay an order using its unique `id`. Alternatively, you can use its unique `token` to process a card payment with the Revolut Checkout Widget.",
+///  "title": "Order-v7",
+///  "description": "An order object with its current state, amount, and payment details. Use its unique `id` to retrieve, capture, cancel, or refund the order.",
 ///  "type": "object",
 ///  "properties": {
 ///    "amount": {
@@ -15791,7 +16672,7 @@ impl ::std::default::Default for OrderUpdateV7 {
 ///      "$ref": "#/components/schemas/Outstanding-Amount"
 ///    },
 ///    "payments": {
-///      "description": "The details of all the payments that have been made towards this order (successful or unsuccessful).",
+///      "description": "The details of all the payments that have been made towards this order (successful or unsuccessful). If no payment attempts have been submitted towards this order, this array is omitted from the response.",
 ///      "type": "array",
 ///      "items": {
 ///        "$ref": "#/components/schemas/Payment-v3"
@@ -15817,6 +16698,9 @@ impl ::std::default::Default for OrderUpdateV7 {
 ///    },
 ///    "statement_descriptor_suffix": {
 ///      "$ref": "#/components/schemas/Statement-Descriptor-Suffix"
+///    },
+///    "subscription_data": {
+///      "$ref": "#/components/schemas/Subscription-Data"
 ///    },
 ///    "token": {
 ///      "$ref": "#/components/schemas/Order-Token"
@@ -15875,7 +16759,7 @@ pub struct OrderV7 {
     pub metadata: ::std::option::Option<Metadata>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub outstanding_amount: ::std::option::Option<OutstandingAmount>,
-    ///The details of all the payments that have been made towards this order (successful or unsuccessful).
+    ///The details of all the payments that have been made towards this order (successful or unsuccessful). If no payment attempts have been submitted towards this order, this array is omitted from the response.
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub payments: ::std::vec::Vec<PaymentV3>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
@@ -15892,6 +16776,8 @@ pub struct OrderV7 {
     pub state: ::std::option::Option<OrderState>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub statement_descriptor_suffix: ::std::option::Option<StatementDescriptorSuffix>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub subscription_data: ::std::option::Option<SubscriptionData>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub token: ::std::option::Option<OrderToken>,
     #[serde(
@@ -15935,6 +16821,7 @@ impl ::std::default::Default for OrderV7 {
             shipping: Default::default(),
             state: Default::default(),
             statement_descriptor_suffix: Default::default(),
+            subscription_data: Default::default(),
             token: Default::default(),
             type_: Default::default(),
             upcoming_payment_data: Default::default(),
@@ -15942,12 +16829,14 @@ impl ::std::default::Default for OrderV7 {
         }
     }
 }
-///`OrdersV2`
+///A paginated list of orders.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Orders-v2",
+///  "description": "A paginated list of orders.",
 ///  "type": "object",
 ///  "required": [
 ///    "orders"
@@ -15977,8 +16866,10 @@ pub struct OrdersV2 {
 ///
 /// ```json
 ///{
+///  "title": "Outstanding-Amount",
 ///  "description": "The amount not yet paid for a given order (in minor currency units). For example, `7034` represents €70.34. \n\nThe value in this field may differ from `amount` if there are partial payments associated with the order.",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -16024,12 +16915,14 @@ impl ::std::fmt::Display for OutstandingAmount {
         self.0.fmt(f)
     }
 }
-///`Passenger`
+///A passenger's first and last name, used in travel-related order data.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Passenger",
+///  "description": "A passenger's first and last name, used in travel-related order data.",
 ///  "type": "object",
 ///  "required": [
 ///    "first_name",
@@ -16061,6 +16954,7 @@ pub struct Passenger {
 ///
 /// ```json
 ///{
+///  "title": "Passengers",
 ///  "description": "Array containing information of passengers associated with the booking.",
 ///  "type": "array",
 ///  "items": {
@@ -16133,7 +17027,7 @@ impl ::std::default::Default for Payer {
 /// | Pre-authorised payment | `authorisation_started` | New amount being authorised (during increment processing) |
 /// | Pre-authorised payment | `authorised` | Currently authorised amount (equals `authorised_amount`) |
 ///
-/// :::info
+/// :::note
 /// For pre-authorised payments, see the `authorised_amount` field for tracking the currently authorised amount separately.
 /// :::
 ///
@@ -16141,7 +17035,8 @@ impl ::std::default::Default for Payer {
 ///
 /// ```json
 ///{
-///  "description": "The payment amount in minor units (e.g., cents). The value of this field depends on the payment type and state.\n\n| Payment type | State | Amount value |\n|--------------|-------|--------------|\n| Standard payment | Any | Total payment amount |\n| Pre-authorised payment | `authorisation_started` | New amount being authorised (during increment processing) |\n| Pre-authorised payment | `authorised` | Currently authorised amount (equals `authorised_amount`) |\n\n:::info\nFor pre-authorised payments, see the `authorised_amount` field for tracking the currently authorised amount separately.\n:::",
+///  "title": "Payment-Amount",
+///  "description": "The payment amount in minor units (e.g., cents). The value of this field depends on the payment type and state.\n\n| Payment type | State | Amount value |\n|--------------|-------|--------------|\n| Standard payment | Any | Total payment amount |\n| Pre-authorised payment | `authorisation_started` | New amount being authorised (during increment processing) |\n| Pre-authorised payment | `authorised` | Currently authorised amount (equals `authorised_amount`) |\n\n:::note\nFor pre-authorised payments, see the `authorised_amount` field for tracking the currently authorised amount separately.\n:::",
 ///  "type": "integer",
 ///  "format": "int64",
 ///  "minimum": 0.0
@@ -16204,8 +17099,10 @@ impl ::std::fmt::Display for PaymentAmount {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Authorised-Amount",
 ///  "description": "The currently authorised amount for this payment (in minor units).\n\nFor pre-authorised payments with incremental authorization:\n- Initially equals the `amount` field\n- Remains unchanged during increment processing\n- Updates to new amount upon successful increment\n- Remains at original amount if increment is declined\n\nFor standard payments, this field may not be present or will equal the `amount` field.",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -16257,6 +17154,7 @@ impl ::std::fmt::Display for PaymentAuthorisedAmount {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Created",
 ///  "description": "The date and time the payment was created.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -16311,6 +17209,7 @@ impl ::std::fmt::Display for PaymentCreated {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Id",
 ///  "description": "The ID of the payment.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -16361,14 +17260,14 @@ impl ::std::fmt::Display for PaymentId {
 }
 /// Represents a payment intent that has been pushed to a Revolut Terminal device.
 ///
-/// When the payment intent reaches `completed` state, it includes a `payment_id` that can be used to [retrieve the final payment status](https://developer.revolut.com/docs/merchant/retrieve-payment-details).
+/// When the payment intent reaches `completed` state, it includes a `payment_id` that can be used to [retrieve the final payment status](https://developer.revolut.com/docs/api/merchant#retrieve-payment-details).
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Payment Intent",
-///  "description": "Represents a payment intent that has been pushed to a Revolut Terminal device.\n\nWhen the payment intent reaches `completed` state, it includes a `payment_id` that can be used to [retrieve the final payment status](https://developer.revolut.com/docs/merchant/retrieve-payment-details).",
+///  "title": "Payment-Intent",
+///  "description": "Represents a payment intent that has been pushed to a Revolut Terminal device.\n\nWhen the payment intent reaches `completed` state, it includes a `payment_id` that can be used to [retrieve the final payment status](https://developer.revolut.com/docs/api/merchant#retrieve-payment-details).",
 ///  "type": "object",
 ///  "required": [
 ///    "amount",
@@ -16441,9 +17340,10 @@ pub struct PaymentIntent {
 ///
 /// ```json
 ///{
-///  "title": "Payment Intent amount",
+///  "title": "Payment-Intent-Amount",
 ///  "description": "The payment amount expressed in minor currency units, according to the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217). For example, `7034` in `EUR` corresponds to €70.34.\n\n:::info\nConversion between major and minor units varies by currency. For instance, `100` minor units equal £1.00 in `GBP`, whereas in `ISK` they represent 100 units. For more details, see the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217).\n:::",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -16495,7 +17395,7 @@ impl ::std::fmt::Display for PaymentIntentAmount {
 ///
 /// ```json
 ///{
-///  "title": "Payment Intent creation",
+///  "title": "Payment-Intent-Creation",
 ///  "description": "Request body for creating a payment intent to push to a terminal.",
 ///  "type": "object",
 ///  "required": [
@@ -16524,7 +17424,7 @@ pub struct PaymentIntentCreation {
 ///
 /// ```json
 ///{
-///  "title": "Payment Intent ID",
+///  "title": "Payment-Intent-Id",
 ///  "description": "The unique identifier of the payment intent.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -16587,6 +17487,7 @@ impl ::std::fmt::Display for PaymentIntentId {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Intent-State",
 ///  "description": "The current state of the payment intent.\n\n| State | Description |\n|-------|-------------|\n| `pending` | Payment intent created and sent to terminal, customer has not yet started interacting |\n| `processing` | Customer is actively interacting with the terminal (e.g., inserting card, entering PIN) |\n| `completed` | Payment authorization is complete, includes a `payment_id` in the response |\n| `cancelled` | Payment intent was cancelled (by system or customer) |\n| `failed` | Payment intent failed due to technical issues (timeout, terminal unavailable, network error) |",
 ///  "type": "string",
 ///  "enum": [
@@ -16669,12 +17570,71 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentIntentState {
         value.parse()
     }
 }
+/// Indicates whether the customer paid with a commercial payment method, for example a business card or a commercial Revolut account.
+///
+/// :::note
+/// If the commercial classification is unavailable, the field is omitted for card payments and returned as `false` for Revolut Pay account payments.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Payment-Method-Commercial",
+///  "description": "Indicates whether the customer paid with a commercial payment method, for example a business card or a commercial Revolut account.\n\n:::note\nIf the commercial classification is unavailable, the field is omitted for card payments and returned as `false` for Revolut Pay account payments.\n:::",
+///  "type": "boolean"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct PaymentMethodCommercial(pub bool);
+impl ::std::ops::Deref for PaymentMethodCommercial {
+    type Target = bool;
+    fn deref(&self) -> &bool {
+        &self.0
+    }
+}
+impl ::std::convert::From<PaymentMethodCommercial> for bool {
+    fn from(value: PaymentMethodCommercial) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<bool> for PaymentMethodCommercial {
+    fn from(value: bool) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for PaymentMethodCommercial {
+    type Err = <bool as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for PaymentMethodCommercial {
+    type Error = <bool as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for PaymentMethodCommercial {
+    type Error = <bool as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for PaymentMethodCommercial {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///The date and time the payment method was added.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Payment-Method-Created-At",
 ///  "description": "The date and time the payment method was added.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -16729,6 +17689,7 @@ impl ::std::fmt::Display for PaymentMethodCreatedAt {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Method-Id",
 ///  "description": "Unique identifier for the payment method.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -16794,6 +17755,7 @@ impl ::std::fmt::Display for PaymentMethodId {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Method-Type",
 ///  "description": "The type of payment method used to pay for the order.\n\nAvailable values:\n\n| Payment method `type` | Description |\n| --------------------- | ----------- |\n| `apple_pay` | The customer paid the order using Apple Pay. |\n| `card` | The customer paid the order using their credit or debit card. |\n| `google_pay` | The customer paid the order using Google Pay. |\n| `revolut_pay_card` | The customer paid the order via Revolut Pay using their credit or debit card. |\n| `revolut_pay_account` | The customer paid the order via Revolut Pay using their Revolut account. |\n| `sepa_direct_debit` | The customer paid the order using SEPA Direct Debit. |",
 ///  "type": "string",
 ///  "enum": [
@@ -16887,6 +17849,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentMethodType {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Method-Type-v2",
 ///  "description": "The type of the payment method.",
 ///  "type": "string",
 ///  "enum": [
@@ -16965,7 +17928,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentMethodTypeV2 {
 ///
 /// ```json
 ///{
-///  "title": "Payment method update",
+///  "title": "Payment-Method-Update",
 ///  "description": "Fields to update on a saved payment method.",
 ///  "type": "object",
 ///  "properties": {
@@ -17079,6 +18042,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentMethodUpdateSaved
 ///
 /// ```json
 ///{
+///  "title": "Payment-Method-v2",
 ///  "description": "The details of the payment method used to make the payment.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -17158,7 +18122,7 @@ impl ::std::convert::From<SepaDirectDebit> for PaymentMethodV2 {
 ///
 /// ```json
 ///{
-///  "title": "Payment method",
+///  "title": "Payment-Method-v4",
 ///  "description": "A saved payment method on a customer profile.\n\nUse the `type` field to determine the specific payment method variant.\n\n:::note\nThis schema represents a stored credential available for future charges and supports three types: `card`, `revolut_pay`, and `sepa_direct_debit`.\n\nIt differs from the `payment_method` object on a Payment, which is a transactional snapshot of how a specific charge was executed and includes additional detail such as wallet wrappers (`apple_pay`, `google_pay`) and Revolut Pay funding source (`revolut_pay_card` vs `revolut_pay_account`).\n:::",
 ///  "oneOf": [
 ///    {
@@ -17196,12 +18160,14 @@ impl ::std::convert::From<SepaDirectDebitV2> for PaymentMethodV4 {
         Self::SepaDirectDebitV2(value)
     }
 }
-///`PaymentRetrieval`
+///A payment object retrieved from the API, including its method, amount, state, and optional authentication challenge.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Payment-Retrieval",
+///  "description": "A payment object retrieved from the API, including its method, amount, state, and optional authentication challenge.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -17323,6 +18289,7 @@ impl ::std::convert::From<SepaDirectDebit> for PaymentRetrievalPaymentMethod {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Retrieval-v3",
 ///  "description": "Represents a payment for an order.\n\nFor pre-authorised payments, the `authorised_amount` field tracks the currently authorised amount, which may differ from `amount` during incremental authorisation processing.",
 ///  "type": "object",
 ///  "required": [
@@ -17441,6 +18408,7 @@ pub struct PaymentRetrievalV3 {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Risk-Level",
 ///  "description": "The risk level of the card.\n\nIf the risk level is `high`, the payment might be declined.",
 ///  "type": "string",
 ///  "enum": [
@@ -17514,8 +18482,10 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentRiskLevel {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Settled-Amount",
 ///  "description": "The amount of the settled payment (minor currency unit). For example, `7034` stands for €70.34.",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -17571,6 +18541,7 @@ impl ::std::fmt::Display for PaymentSettledAmount {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Settled-Currency",
 ///  "description": "The currency of the settled payment. [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
 ///  "type": "string"
 ///}
@@ -17614,6 +18585,7 @@ impl ::std::fmt::Display for PaymentSettledCurrency {
 ///
 /// ```json
 ///{
+///  "title": "Payment-State-v2",
 ///  "description": "The status of the payment.",
 ///  "type": "string",
 ///  "enum": [
@@ -17779,6 +18751,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentStateV2 {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Token",
 ///  "description": "Temporary token of the payment used to fetch the reward offer during checkout and link user registrations to the given offers. \n\nThe token is only valid for a limited time.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -17833,6 +18806,7 @@ impl ::std::fmt::Display for PaymentToken {
 ///
 /// ```json
 ///{
+///  "title": "Payment-Updated",
 ///  "description": "The date and time the payment was last updated.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -17889,6 +18863,7 @@ impl ::std::fmt::Display for PaymentUpdated {
 ///
 /// ```json
 ///{
+///  "title": "Payment-v3",
 ///  "description": "Represents a payment for an order.\n\nFor pre-authorised payments, the `authorised_amount` field tracks the currently authorised amount, which may differ from `amount` during incremental authorisation processing.",
 ///  "type": "object",
 ///  "required": [
@@ -17991,12 +18966,14 @@ pub struct PaymentV3 {
     pub token: ::std::option::Option<PaymentToken>,
     pub updated_at: PaymentUpdated,
 }
-///`Payout`
+///A payout to a merchant, including its state, amount, currency, and destination type.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Payout",
+///  "description": "A payout to a merchant, including its state, amount, currency, and destination type.",
 ///  "type": "object",
 ///  "required": [
 ///    "created_at",
@@ -18047,8 +19024,10 @@ pub struct Payout {
 ///
 /// ```json
 ///{
+///  "title": "Payout-Amount",
 ///  "description": "The total amount of the payout in minor currency units. For example, `7034` represents €70.34.",
 ///  "type": "integer",
+///  "format": "int64",
 ///  "minimum": 1.0
 ///}
 /// ```text
@@ -18106,6 +19085,7 @@ impl ::std::fmt::Display for PayoutAmount {
 ///
 /// ```json
 ///{
+///  "title": "Payout-Destination-Type",
 ///  "description": "The destination of the payout funds when a merchant initiates a withdrawal from their merchant account.\n\n| Destination type | Description |\n| ---------------- | ----------- |\n| `current_pocket` | The funds were moved from the merchant account to the business account within the platform. This indicates an **internal transfer**, allowing the merchant to access the funds within their own business account. |\n| `external_beneficiary` | The funds were transferred to an external bank account or beneficiary outside the platform. This indicates a **transfer to an external account**, enabling the merchant to withdraw funds to external financial institutions. |",
 ///  "type": "string",
 ///  "enum": [
@@ -18179,6 +19159,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PayoutDestinationType {
 ///
 /// ```json
 ///{
+///  "title": "Payout-Id",
 ///  "description": "Permanent payout ID used for payouts operations.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -18233,6 +19214,7 @@ impl ::std::fmt::Display for PayoutId {
 ///
 /// ```json
 ///{
+///  "title": "Payout-State",
 ///  "description": "The state of the payout.",
 ///  "type": "string",
 ///  "enum": [
@@ -18311,6 +19293,7 @@ impl ::std::convert::TryFrom<::std::string::String> for PayoutState {
 ///
 /// ```json
 ///{
+///  "title": "Phone",
 ///  "description": "The phone number of the customer in [E.164 format](https://en.wikipedia.org/wiki/E.164).",
 ///  "type": "string"
 ///}
@@ -18356,6 +19339,7 @@ impl ::std::fmt::Display for Phone {
 ///
 /// ```json
 ///{
+///  "title": "Previous-Cycle-Id",
 ///  "description": "The unique identifier of the previous billing cycle.\n\nThis field is `null` for the first cycle in a subscription.",
 ///  "type": [
 ///    "string",
@@ -18390,6 +19374,7 @@ impl ::std::convert::From<::std::option::Option<::uuid::Uuid>> for PreviousCycle
 ///
 /// ```json
 ///{
+///  "title": "Quantity",
 ///  "description": "Object representing the quantity details of a line item, including the amount and its associated unit of measurement.",
 ///  "type": "object",
 ///  "required": [
@@ -18488,418 +19473,12 @@ impl<'de> ::serde::Deserialize<'de> for QuantityUnit {
             })
     }
 }
-///`RPayAccount`
+/// The URL your customer will be redirected to after completing a payment flow.
 ///
-/// <details><summary>JSON schema</summary>
+/// - **Hosted Checkout Page** (`checkout_url`): This is the post-success URL - the customer is redirected only after a successful payment.
+/// - **Embedded Revolut Pay** (Revolut Checkout widget): This URL is used for all redirect outcomes - success, failure, and cancellation.
 ///
-/// ```json
-///{
-///  "required": [
-///    "subtype",
-///    "type"
-///  ],
-///  "properties": {
-///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned if the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
-///    },
-///    "subtype": {
-///      "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
-///      "type": "string",
-///      "enum": [
-///        "revolut_account",
-///        "card"
-///      ]
-///    },
-///    "type": {
-///      "description": "The type of payment method used to pay for the order.",
-///      "type": "string",
-///      "enum": [
-///        "card",
-///        "revolut_pay"
-///      ]
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct RPayAccount {
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned if the payment method is saved.
-    /// :::
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
-    ///Indicates whether the customer used their card or Revolut account via Revolut Pay.
-    pub subtype: RPayAccountSubtype,
-    ///The type of payment method used to pay for the order.
-    #[serde(rename = "type")]
-    pub type_: RPayAccountType,
-}
-///Indicates whether the customer used their card or Revolut account via Revolut Pay.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
-///  "type": "string",
-///  "enum": [
-///    "revolut_account",
-///    "card"
-///  ]
-///}
-/// ```text
-/// </details>
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Copy,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-)]
-pub enum RPayAccountSubtype {
-    #[serde(rename = "revolut_account")]
-    RevolutAccount,
-    #[serde(rename = "card")]
-    Card,
-}
-impl ::std::fmt::Display for RPayAccountSubtype {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        match *self {
-            Self::RevolutAccount => f.write_str("revolut_account"),
-            Self::Card => f.write_str("card"),
-        }
-    }
-}
-impl ::std::str::FromStr for RPayAccountSubtype {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        match value {
-            "revolut_account" => Ok(Self::RevolutAccount),
-            "card" => Ok(Self::Card),
-            _ => Err("invalid value".into()),
-        }
-    }
-}
-impl ::std::convert::TryFrom<&str> for RPayAccountSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for RPayAccountSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for RPayAccountSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-///The type of payment method used to pay for the order.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "The type of payment method used to pay for the order.",
-///  "type": "string",
-///  "enum": [
-///    "card",
-///    "revolut_pay"
-///  ]
-///}
-/// ```text
-/// </details>
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Copy,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-)]
-pub enum RPayAccountType {
-    #[serde(rename = "card")]
-    Card,
-    #[serde(rename = "revolut_pay")]
-    RevolutPay,
-}
-impl ::std::fmt::Display for RPayAccountType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        match *self {
-            Self::Card => f.write_str("card"),
-            Self::RevolutPay => f.write_str("revolut_pay"),
-        }
-    }
-}
-impl ::std::str::FromStr for RPayAccountType {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        match value {
-            "card" => Ok(Self::Card),
-            "revolut_pay" => Ok(Self::RevolutPay),
-            _ => Err("invalid value".into()),
-        }
-    }
-}
-impl ::std::convert::TryFrom<&str> for RPayAccountType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for RPayAccountType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for RPayAccountType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-///`RPayCard`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "required": [
-///    "subtype",
-///    "type"
-///  ],
-///  "properties": {
-///    "brand": {
-///      "description": "The type of the card.",
-///      "type": "string"
-///    },
-///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned if the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
-///    },
-///    "last_four": {
-///      "description": "The last four digits of the card number.",
-///      "type": "string"
-///    },
-///    "subtype": {
-///      "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
-///      "type": "string",
-///      "enum": [
-///        "revolut_account",
-///        "card"
-///      ]
-///    },
-///    "type": {
-///      "description": "The type of payment method used to pay for the order.",
-///      "type": "string",
-///      "enum": [
-///        "card",
-///        "revolut_pay"
-///      ]
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct RPayCard {
-    ///The type of the card.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub brand: ::std::option::Option<::std::string::String>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned if the payment method is saved.
-    /// :::
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
-    ///The last four digits of the card number.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub last_four: ::std::option::Option<::std::string::String>,
-    ///Indicates whether the customer used their card or Revolut account via Revolut Pay.
-    pub subtype: RPayCardSubtype,
-    ///The type of payment method used to pay for the order.
-    #[serde(rename = "type")]
-    pub type_: RPayCardType,
-}
-///Indicates whether the customer used their card or Revolut account via Revolut Pay.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
-///  "type": "string",
-///  "enum": [
-///    "revolut_account",
-///    "card"
-///  ]
-///}
-/// ```text
-/// </details>
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Copy,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-)]
-pub enum RPayCardSubtype {
-    #[serde(rename = "revolut_account")]
-    RevolutAccount,
-    #[serde(rename = "card")]
-    Card,
-}
-impl ::std::fmt::Display for RPayCardSubtype {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        match *self {
-            Self::RevolutAccount => f.write_str("revolut_account"),
-            Self::Card => f.write_str("card"),
-        }
-    }
-}
-impl ::std::str::FromStr for RPayCardSubtype {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        match value {
-            "revolut_account" => Ok(Self::RevolutAccount),
-            "card" => Ok(Self::Card),
-            _ => Err("invalid value".into()),
-        }
-    }
-}
-impl ::std::convert::TryFrom<&str> for RPayCardSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for RPayCardSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for RPayCardSubtype {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-///The type of payment method used to pay for the order.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "The type of payment method used to pay for the order.",
-///  "type": "string",
-///  "enum": [
-///    "card",
-///    "revolut_pay"
-///  ]
-///}
-/// ```text
-/// </details>
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Copy,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-)]
-pub enum RPayCardType {
-    #[serde(rename = "card")]
-    Card,
-    #[serde(rename = "revolut_pay")]
-    RevolutPay,
-}
-impl ::std::fmt::Display for RPayCardType {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        match *self {
-            Self::Card => f.write_str("card"),
-            Self::RevolutPay => f.write_str("revolut_pay"),
-        }
-    }
-}
-impl ::std::str::FromStr for RPayCardType {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        match value {
-            "card" => Ok(Self::Card),
-            "revolut_pay" => Ok(Self::RevolutPay),
-            _ => Err("invalid value".into()),
-        }
-    }
-}
-impl ::std::convert::TryFrom<&str> for RPayCardType {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for RPayCardType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for RPayCardType {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-/// The URL your customer will be redirected to after a successful payment on the hosted checkout page (`checkout_url` parameter's value of the order).
-///
-/// :::caution
-/// Restrictions:
+/// :::warning [Restrictions]
 /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
 /// - URI scheme is required and must be either `http` or `https`
 /// - URI host is required and cannot be `localhost` or an IP address
@@ -18907,19 +19486,27 @@ impl ::std::convert::TryFrom<::std::string::String> for RPayCardType {
 /// - Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)
 /// :::
 ///
+/// :::note [Revolut Checkout]
+/// - Revolut Pay will not appear in the widget on mobile devices unless redirect targets are configured - either via this `redirect_url` parameter or the SDK-level `revolutPayOptions.mobileRedirectUrls` option.
+/// - If `redirect_url` is set on the order, it takes precedence over `revolutPayOptions.mobileRedirectUrls` and is used for all redirect outcomes (success, failure, cancel).
+/// :::
+///
 /// :::info
-/// For more information on how to use the `redirect_url`, see: [Custom redirection via the API](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/hosted-checkout-page/api#custom-post-payment-redirection-optional)
+/// For more information, see:
+/// - [Hosted Checkout Page: Custom redirection](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/hosted-checkout-page/api#1-create-an-order)
+/// - [Revolut Checkout: Configure mobile redirects](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-checkout/web#35-configure-revolut-pay-mobile-redirects)
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The URL your customer will be redirected to after a successful payment on the hosted checkout page (`checkout_url` parameter's value of the order).\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::\n\n:::info\nFor more information on how to use the `redirect_url`, see: [Custom redirection via the API](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/hosted-checkout-page/api#custom-post-payment-redirection-optional)\n:::",
+///  "title": "Redirect-Url",
+///  "description": "The URL your customer will be redirected to after completing a payment flow.\n\n- **Hosted Checkout Page** (`checkout_url`): This is the post-success URL - the customer is redirected only after a successful payment.\n- **Embedded Revolut Pay** (Revolut Checkout widget): This URL is used for all redirect outcomes - success, failure, and cancellation.\n\n:::warning [Restrictions]\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::\n\n:::note [Revolut Checkout]\n- Revolut Pay will not appear in the widget on mobile devices unless redirect targets are configured - either via this `redirect_url` parameter or the SDK-level `revolutPayOptions.mobileRedirectUrls` option.\n- If `redirect_url` is set on the order, it takes precedence over `revolutPayOptions.mobileRedirectUrls` and is used for all redirect outcomes (success, failure, cancel).\n:::\n\n:::info\nFor more information, see:\n- [Hosted Checkout Page: Custom redirection](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/hosted-checkout-page/api#1-create-an-order)\n- [Revolut Checkout: Configure mobile redirects](https://developer.revolut.com/docs/guides/merchant/accept-payments/online-payments/revolut-checkout/web#35-configure-revolut-pay-mobile-redirects)\n:::",
 ///  "type": "string",
 ///  "format": "uri",
 ///  "maxLength": 2000,
-///  "pattern": "^https?:\\/{2}.+/gi"
+///  "pattern": "^https?:\\/{2}.+"
 ///}
 /// ```text
 /// </details>
@@ -18961,8 +19548,10 @@ impl ::std::fmt::Display for RedirectUrl {
 ///
 /// ```json
 ///{
+///  "title": "Refund-Amount",
 ///  "description": "The amount to be refunded, specified in the smallest currency unit (e.g., cents for USD, pence for GBP).",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -19020,19 +19609,17 @@ impl ::std::fmt::Display for RefundAmount {
 ///
 /// ```json
 ///{
+///  "title": "Refund-Currency",
 ///  "description": "[ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.\n\n**Must match the `currency` of the original order to be refunded.**\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
 ///  "type": "string",
-///  "format": "ISO 4217",
 ///  "maxLength": 3,
 ///  "minLength": 3
 ///}
 /// ```text
 /// </details>
-#[derive(
-    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
-)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
-pub struct RefundCurrency(pub ::std::string::String);
+pub struct RefundCurrency(::std::string::String);
 impl ::std::ops::Deref for RefundCurrency {
     type Target = ::std::string::String;
     fn deref(&self) -> &::std::string::String {
@@ -19044,20 +19631,50 @@ impl ::std::convert::From<RefundCurrency> for ::std::string::String {
         value.0
     }
 }
-impl ::std::convert::From<::std::string::String> for RefundCurrency {
-    fn from(value: ::std::string::String) -> Self {
-        Self(value)
-    }
-}
 impl ::std::str::FromStr for RefundCurrency {
-    type Err = ::std::convert::Infallible;
-    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 3usize {
+            return Err("longer than 3 characters".into());
+        }
+        if value.chars().count() < 3usize {
+            return Err("shorter than 3 characters".into());
+        }
         Ok(Self(value.to_string()))
     }
 }
-impl ::std::fmt::Display for RefundCurrency {
-    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-        self.0.fmt(f)
+impl ::std::convert::TryFrom<&str> for RefundCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for RefundCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for RefundCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for RefundCurrency {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
     }
 }
 ///Parameter indicating whether the booking is refundable, partially refundable, or not refundable.
@@ -19066,6 +19683,7 @@ impl ::std::fmt::Display for RefundCurrency {
 ///
 /// ```json
 ///{
+///  "title": "Refundability",
 ///  "description": "Parameter indicating whether the booking is refundable, partially refundable, or not refundable.",
 ///  "type": "string",
 ///  "enum": [
@@ -19146,8 +19764,10 @@ impl ::std::convert::TryFrom<::std::string::String> for Refundability {
 ///
 /// ```json
 ///{
+///  "title": "Refunded-Amount",
 ///  "description": "The amount that was refunded from the order (in minor currency units). For example, `7034` represents €70.34. \n\nThis applies to orders that have been refunded (i.e., orders of type `payment` that have a related `refund` order).",
-///  "type": "integer"
+///  "type": "integer",
+///  "format": "int64"
 ///}
 /// ```text
 /// </details>
@@ -19193,7 +19813,7 @@ impl ::std::fmt::Display for RefundedAmount {
         self.0.fmt(f)
     }
 }
-/// The unique ID of the original order that was refunded and this refund is associated with. You can use this ID to get more information about the related order using the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) operation.
+/// The unique ID of the original order that was refunded and this refund is associated with. You can use this ID to get more information about the related order using the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) operation.
 ///
 /// :::note
 /// This field is only returned for orders with `type: refund`.
@@ -19203,7 +19823,8 @@ impl ::std::fmt::Display for RefundedAmount {
 ///
 /// ```json
 ///{
-///  "description": "The unique ID of the original order that was refunded and this refund is associated with. You can use this ID to get more information about the related order using the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) operation.\n\n:::note\nThis field is only returned for orders with `type: refund`.\n:::",
+///  "title": "Related-Order-Id",
+///  "description": "The unique ID of the original order that was refunded and this refund is associated with. You can use this ID to get more information about the related order using the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) operation.\n\n:::note\nThis field is only returned for orders with `type: refund`.\n:::",
 ///  "type": "string",
 ///  "format": "uuid"
 ///}
@@ -19251,6 +19872,3048 @@ impl ::std::fmt::Display for RelatedOrderId {
         self.0.fmt(f)
     }
 }
+///The `ReportRunDetails` object contains all information associated with a specific report run, identified by the `report_run_id`.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run",
+///  "description": "The `ReportRunDetails` object contains all information associated with a specific report run, identified by the `report_run_id`.",
+///  "type": "object",
+///  "required": [
+///    "report_run_id",
+///    "status"
+///  ],
+///  "properties": {
+///    "file_url": {
+///      "description": "Use this link to download the report file. Available only when `status` is `completed`, and only for 24 hours after report generation finishes.",
+///      "type": "string"
+///    },
+///    "report_run_id": {
+///      "description": "Unique ID used for accessing report details. Use this to check report generation status.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "status": {
+///      "description": "Current status of the report run.\n\n| Value | Description |\n| ----- | ----------- |\n| `processing` | Report generation is still in progress. |\n| `completed` | Report generation finished successfully and the file is available to download for 24 hours via `file_url`. |\n| `failed` | Report generation failed and no report file is available. |\n| `expired` | Report generation previously completed, but the 24-hour file availability window has elapsed and the file can no longer be downloaded. |",
+///      "type": "string",
+///      "enum": [
+///        "processing",
+///        "completed",
+///        "failed",
+///        "expired"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRun {
+    ///Use this link to download the report file. Available only when `status` is `completed`, and only for 24 hours after report generation finishes.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub file_url: ::std::option::Option<::std::string::String>,
+    ///Unique ID used for accessing report details. Use this to check report generation status.
+    pub report_run_id: ::uuid::Uuid,
+    /// Current status of the report run.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `processing` | Report generation is still in progress. |
+    /// | `completed` | Report generation finished successfully and the file is available to download for 24 hours via `file_url`. |
+    /// | `failed` | Report generation failed and no report file is available. |
+    /// | `expired` | Report generation previously completed, but the 24-hour file availability window has elapsed and the file can no longer be downloaded. |
+    pub status: ReportRunStatus,
+}
+/// CSV output for `custom_report` report type. Contains settled and processing transactions with a configurable set of columns.
+///
+/// The first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.
+///
+/// The columns included in the response depend on the `options.columns` list specified in the request. If no columns list was provided, all available columns are included.
+///
+/// Custom metadata columns can also be requested using the `metadata.` prefix, for example `metadata.custom_attribute`.
+///
+/// :::note
+/// The actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Csv-Custom",
+///  "description": "CSV output for `custom_report` report type. Contains settled and processing transactions with a configurable set of columns.\n\nThe first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.\n\nThe columns included in the response depend on the `options.columns` list specified in the request. If no columns list was provided, all available columns are included.\n\nCustom metadata columns can also be requested using the `metadata.` prefix, for example `metadata.custom_attribute`.\n\n:::note\nThe actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.\n:::",
+///  "type": "object",
+///  "properties": {
+///    "account_balance": {
+///      "description": "Account balance at the time of the transaction.",
+///      "type": "number"
+///    },
+///    "account_id": {
+///      "description": "Unique identifier of the merchant account.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "amount": {
+///      "description": "Total amount of the order.",
+///      "type": "number"
+///    },
+///    "beneficiary_account_number": {
+///      "description": "Account number of the beneficiary, for bank transfer payments.",
+///      "type": "string"
+///    },
+///    "beneficiary_name": {
+///      "description": "Name of the beneficiary, for bank transfer payments.",
+///      "type": "string"
+///    },
+///    "browser_url": {
+///      "description": "The URL where the customer initiated the payment.",
+///      "type": "string",
+///      "format": "uri"
+///    },
+///    "completed_date": {
+///      "description": "Date and time the row's source record was completed. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "created_date": {
+///      "description": "Date and time the order was created.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order.",
+///      "type": "string"
+///    },
+///    "customer_card_brand": {
+///      "description": "Card brand used for the payment. Derived from BIN data. Example values include `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`.",
+///      "type": "string"
+///    },
+///    "customer_card_category": {
+///      "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `consumer` | Personal card. |\n| `commercial` | Business or corporate card. |",
+///      "type": "string",
+///      "enum": [
+///        "consumer",
+///        "commercial"
+///      ]
+///    },
+///    "customer_card_number": {
+///      "description": "Masked card number used for the payment.",
+///      "type": "string"
+///    },
+///    "customer_card_type": {
+///      "description": "Card funding type.\n\n| Value | Description |\n| ----- | ----------- |\n| `DEBIT` | Debit card. |\n| `CREDIT` | Credit card. |\n| `PREPAID` | Prepaid card. |\n| `DEFERRED_DEBIT` | Deferred debit card. |\n| `CHARGE` | Charge card. |",
+///      "type": "string",
+///      "enum": [
+///        "DEBIT",
+///        "CREDIT",
+///        "PREPAID",
+///        "DEFERRED_DEBIT",
+///        "CHARGE"
+///      ]
+///    },
+///    "customer_email": {
+///      "description": "Email address of the customer.",
+///      "type": "string",
+///      "format": "email"
+///    },
+///    "customer_id": {
+///      "description": "Unique identifier of the customer related to the order.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "customer_name": {
+///      "description": "Name of the customer.",
+///      "type": "string"
+///    },
+///    "description": {
+///      "description": "Description of the transaction.",
+///      "type": "string"
+///    },
+///    "dispute_id": {
+///      "description": "Unique identifier of the dispute, if applicable.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "exchange_rate": {
+///      "description": "Exchange rate applied if currency conversion occurred.",
+///      "type": "number"
+///    },
+///    "fee_amount": {
+///      "description": "Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees).",
+///      "type": "number"
+///    },
+///    "fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee.",
+///      "type": "string"
+///    },
+///    "fx_fee_amount": {
+///      "description": "Foreign exchange fee amount, if applicable.",
+///      "type": "number"
+///    },
+///    "fx_fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the FX fee.",
+///      "type": "string"
+///    },
+///    "invoice_reference": {
+///      "description": "Invoice reference associated with the order, if any.",
+///      "type": "string"
+///    },
+///    "legacy_type": {
+///      "description": "Legacy type value for backwards compatibility.",
+///      "type": "string"
+///    },
+///    "location_id": {
+///      "description": "Unique identifier of the location related to the transaction.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "location_name": {
+///      "description": "Name of the location related to the transaction.",
+///      "type": "string"
+///    },
+///    "merchant_order_ext_ref": {
+///      "description": "Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.",
+///      "type": "string"
+///    },
+///    "offline_payment_state": {
+///      "description": "State of an offline payment, if applicable.",
+///      "type": "string"
+///    },
+///    "order_authorisation_type": {
+///      "description": "Authorisation type of the order, for example `FULL` or `PRE_AUTH`.",
+///      "type": "string"
+///    },
+///    "order_channel": {
+///      "description": "Channel through which the order was created.\n\nThe value depends on the order source and integration. It may reflect platform-specific or externally provided values, so the set of returned values should not be treated as a fixed enum.",
+///      "type": "string"
+///    },
+///    "order_created_by": {
+///      "description": "Identifier of the user who created the order.",
+///      "type": "string"
+///    },
+///    "order_custom_field_name": {
+///      "description": "Name of a custom field set on the order.",
+///      "type": "string"
+///    },
+///    "order_custom_field_value": {
+///      "description": "Value of a custom field set on the order.",
+///      "type": "string"
+///    },
+///    "order_customer_note": {
+///      "description": "Note added by the customer at the time of the order.",
+///      "type": "string"
+///    },
+///    "order_description": {
+///      "description": "Description of the order.",
+///      "type": "string"
+///    },
+///    "order_id": {
+///      "description": "Unique identifier of the order. An order is the top-level entity that groups one or more payment attempts against it. `order_id` is consistent across all report types and can be used to cross-reference between the payments report and the settlement or payout reports.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "order_line_items": {
+///      "description": "Line items included in the order, if any.",
+///      "type": "string"
+///    },
+///    "order_surcharge_amount": {
+///      "description": "Surcharge amount set at the order level.",
+///      "type": "number"
+///    },
+///    "order_tip_amount": {
+///      "description": "Tip amount set at the order level.",
+///      "type": "number"
+///    },
+///    "original_order_ext_ref": {
+///      "description": "Merchant's order identifier of the original order for external reference.",
+///      "type": "string"
+///    },
+///    "original_order_id": {
+///      "description": "For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payment_captured_date": {
+///      "description": "Payment capture timestamp for rows linked to a captured payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds, non-payment-related rows, or payments not captured. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payment_created_date": {
+///      "description": "Payment authorisation or creation timestamp for rows linked to a payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds and non-payment-related rows where no payment timestamp applies. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payment_initiated_by": {
+///      "description": "Identifier of who initiated the payment.",
+///      "type": "string"
+///    },
+///    "payment_method": {
+///      "description": "Payment method the customer used to pay for the order.",
+///      "type": "string"
+///    },
+///    "payout_id": {
+///      "description": "Unique identifier of the payout that this transaction contributed to. Use to cross-reference with the payout statement report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payout_reference": {
+///      "description": "Reference of the payout transfer associated with the transaction.",
+///      "type": "string"
+///    },
+///    "processing_fee_amount": {
+///      "description": "Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees.",
+///      "type": "number"
+///    },
+///    "processing_fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee.",
+///      "type": "string"
+///    },
+///    "refunded_amount": {
+///      "description": "Amount refunded for the order.",
+///      "type": "number"
+///    },
+///    "related_transaction_id": {
+///      "description": "For refund and chargeback transactions, the ledger transaction ID of the original payment that this transaction reverses. Corresponds to `original_transaction_id` in the payout statement report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "settlement_amount": {
+///      "description": "Total amount settled on the merchant's account.",
+///      "type": "number"
+///    },
+///    "settlement_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.",
+///      "type": "string"
+///    },
+///    "started_date": {
+///      "description": "Date and time the row's source record was started. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "state": {
+///      "description": "State of the transaction.",
+///      "type": "string"
+///    },
+///    "statement_descriptor": {
+///      "description": "Statement descriptor shown on the customer's bank statement.",
+///      "type": "string"
+///    },
+///    "surcharge_amount": {
+///      "description": "Surcharge amount applied to the transaction. Omitted when no surcharge applies.",
+///      "type": "number"
+///    },
+///    "terminal_hardware_id": {
+///      "description": "Identifier of the card reader hardware used, for in-person payments.",
+///      "type": "string"
+///    },
+///    "tip_amount": {
+///      "description": "Tip amount included in the transaction.",
+///      "type": "number"
+///    },
+///    "transaction_description": {
+///      "description": "Description of the transaction.",
+///      "type": "string"
+///    },
+///    "transaction_id": {
+///      "description": "Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the settlement and payout reports for the same event. Not the same as `payment_id` in the payments report — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the payments report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "type": {
+///      "description": "Type of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `SETTLEMENT` | Settlement of a payment into the merchant balance. |\n| `RESERVE` | Reserve entry holding funds on the merchant balance. |\n| `REFUND` | Refund entry reducing the merchant balance. |\n| `TOPUP` | Balance top-up entry. |\n| `TOPUP_RETURN` | Reversal of a top-up entry. |\n| `CHARGEBACK` | Dispute withdrawal from the merchant balance. |\n| `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback. |\n| `CREDIT_REIMBURSEMENT` | Credit reimbursement entry. |\n| `FEE` | Fee charged against the merchant balance. |\n| `PAYOUT` | Payout-related ledger entry. |\n| `TRANSFER` | Balance transfer entry. |\n| `REVOLUT_REFUND` | Refund-related entry specific to Revolut internal flows. |\n| `REVOLUT_FEE` | Fee-related entry specific to Revolut internal flows. |\n| `WRITE_OFF` | Write-off entry. |\n| `CHARGE` | Charge entry posted to the merchant balance. |",
+///      "type": "string",
+///      "enum": [
+///        "SETTLEMENT",
+///        "RESERVE",
+///        "REFUND",
+///        "TOPUP",
+///        "TOPUP_RETURN",
+///        "CHARGEBACK",
+///        "CHARGEBACK_REVERSAL",
+///        "CREDIT_REIMBURSEMENT",
+///        "FEE",
+///        "PAYOUT",
+///        "TRANSFER",
+///        "REVOLUT_REFUND",
+///        "REVOLUT_FEE",
+///        "WRITE_OFF",
+///        "CHARGE"
+///      ]
+///    },
+///    "updated_date": {
+///      "description": "Date and time the row's source record was last updated. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCsvCustom {
+    ///Account balance at the time of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_balance: ::std::option::Option<f64>,
+    ///Unique identifier of the merchant account.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_id: ::std::option::Option<::uuid::Uuid>,
+    ///Total amount of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub amount: ::std::option::Option<f64>,
+    ///Account number of the beneficiary, for bank transfer payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub beneficiary_account_number: ::std::option::Option<::std::string::String>,
+    ///Name of the beneficiary, for bank transfer payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub beneficiary_name: ::std::option::Option<::std::string::String>,
+    ///The URL where the customer initiated the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub browser_url: ::std::option::Option<::std::string::String>,
+    ///Date and time the row's source record was completed. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub completed_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Date and time the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<::std::string::String>,
+    ///Card brand used for the payment. Derived from BIN data. Example values include `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_brand: ::std::option::Option<::std::string::String>,
+    /// Card commercial category.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `consumer` | Personal card. |
+    /// | `commercial` | Business or corporate card. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_category: ::std::option::Option<ReportRunCsvCustomCustomerCardCategory>,
+    ///Masked card number used for the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_number: ::std::option::Option<::std::string::String>,
+    /// Card funding type.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `DEBIT` | Debit card. |
+    /// | `CREDIT` | Credit card. |
+    /// | `PREPAID` | Prepaid card. |
+    /// | `DEFERRED_DEBIT` | Deferred debit card. |
+    /// | `CHARGE` | Charge card. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_type: ::std::option::Option<ReportRunCsvCustomCustomerCardType>,
+    ///Email address of the customer.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_email: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the customer related to the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_id: ::std::option::Option<::uuid::Uuid>,
+    ///Name of the customer.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_name: ::std::option::Option<::std::string::String>,
+    ///Description of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub description: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the dispute, if applicable.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub dispute_id: ::std::option::Option<::uuid::Uuid>,
+    ///Exchange rate applied if currency conversion occurred.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub exchange_rate: ::std::option::Option<f64>,
+    ///Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees).
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_currency: ::std::option::Option<::std::string::String>,
+    ///Foreign exchange fee amount, if applicable.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fx_fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the FX fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fx_fee_currency: ::std::option::Option<::std::string::String>,
+    ///Invoice reference associated with the order, if any.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub invoice_reference: ::std::option::Option<::std::string::String>,
+    ///Legacy type value for backwards compatibility.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub legacy_type: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the location related to the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_id: ::std::option::Option<::uuid::Uuid>,
+    ///Name of the location related to the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_name: ::std::option::Option<::std::string::String>,
+    ///Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_order_ext_ref: ::std::option::Option<::std::string::String>,
+    ///State of an offline payment, if applicable.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub offline_payment_state: ::std::option::Option<::std::string::String>,
+    ///Authorisation type of the order, for example `FULL` or `PRE_AUTH`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_authorisation_type: ::std::option::Option<::std::string::String>,
+    /// Channel through which the order was created.
+    ///
+    /// The value depends on the order source and integration. It may reflect platform-specific or externally provided values, so the set of returned values should not be treated as a fixed enum.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_channel: ::std::option::Option<::std::string::String>,
+    ///Identifier of the user who created the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_created_by: ::std::option::Option<::std::string::String>,
+    ///Name of a custom field set on the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_custom_field_name: ::std::option::Option<::std::string::String>,
+    ///Value of a custom field set on the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_custom_field_value: ::std::option::Option<::std::string::String>,
+    ///Note added by the customer at the time of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_customer_note: ::std::option::Option<::std::string::String>,
+    ///Description of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_description: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the order. An order is the top-level entity that groups one or more payment attempts against it. `order_id` is consistent across all report types and can be used to cross-reference between the payments report and the settlement or payout reports.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_id: ::std::option::Option<::uuid::Uuid>,
+    ///Line items included in the order, if any.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_line_items: ::std::option::Option<::std::string::String>,
+    ///Surcharge amount set at the order level.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_surcharge_amount: ::std::option::Option<f64>,
+    ///Tip amount set at the order level.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_tip_amount: ::std::option::Option<f64>,
+    ///Merchant's order identifier of the original order for external reference.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_order_ext_ref: ::std::option::Option<::std::string::String>,
+    ///For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_order_id: ::std::option::Option<::uuid::Uuid>,
+    ///Payment capture timestamp for rows linked to a captured payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds, non-payment-related rows, or payments not captured. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_captured_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Payment authorisation or creation timestamp for rows linked to a payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds and non-payment-related rows where no payment timestamp applies. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_created_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Identifier of who initiated the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_initiated_by: ::std::option::Option<::std::string::String>,
+    ///Payment method the customer used to pay for the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_method: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the payout that this transaction contributed to. Use to cross-reference with the payout statement report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_id: ::std::option::Option<::uuid::Uuid>,
+    ///Reference of the payout transfer associated with the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_reference: ::std::option::Option<::std::string::String>,
+    ///Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub processing_fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub processing_fee_currency: ::std::option::Option<::std::string::String>,
+    ///Amount refunded for the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub refunded_amount: ::std::option::Option<f64>,
+    ///For refund and chargeback transactions, the ledger transaction ID of the original payment that this transaction reverses. Corresponds to `original_transaction_id` in the payout statement report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub related_transaction_id: ::std::option::Option<::uuid::Uuid>,
+    ///Total amount settled on the merchant's account.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_currency: ::std::option::Option<::std::string::String>,
+    ///Date and time the row's source record was started. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub started_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///State of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub state: ::std::option::Option<::std::string::String>,
+    ///Statement descriptor shown on the customer's bank statement.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub statement_descriptor: ::std::option::Option<::std::string::String>,
+    ///Surcharge amount applied to the transaction. Omitted when no surcharge applies.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub surcharge_amount: ::std::option::Option<f64>,
+    ///Identifier of the card reader hardware used, for in-person payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<::std::string::String>,
+    ///Tip amount included in the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub tip_amount: ::std::option::Option<f64>,
+    ///Description of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_description: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the settlement and payout reports for the same event. Not the same as `payment_id` in the payments report — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the payments report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_id: ::std::option::Option<::uuid::Uuid>,
+    /// Type of the transaction.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `SETTLEMENT` | Settlement of a payment into the merchant balance. |
+    /// | `RESERVE` | Reserve entry holding funds on the merchant balance. |
+    /// | `REFUND` | Refund entry reducing the merchant balance. |
+    /// | `TOPUP` | Balance top-up entry. |
+    /// | `TOPUP_RETURN` | Reversal of a top-up entry. |
+    /// | `CHARGEBACK` | Dispute withdrawal from the merchant balance. |
+    /// | `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback. |
+    /// | `CREDIT_REIMBURSEMENT` | Credit reimbursement entry. |
+    /// | `FEE` | Fee charged against the merchant balance. |
+    /// | `PAYOUT` | Payout-related ledger entry. |
+    /// | `TRANSFER` | Balance transfer entry. |
+    /// | `REVOLUT_REFUND` | Refund-related entry specific to Revolut internal flows. |
+    /// | `REVOLUT_FEE` | Fee-related entry specific to Revolut internal flows. |
+    /// | `WRITE_OFF` | Write-off entry. |
+    /// | `CHARGE` | Charge entry posted to the merchant balance. |
+    #[serde(
+        rename = "type",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub type_: ::std::option::Option<ReportRunCsvCustomType>,
+    ///Date and time the row's source record was last updated. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub updated_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+}
+impl ::std::default::Default for ReportRunCsvCustom {
+    fn default() -> Self {
+        Self {
+            account_balance: Default::default(),
+            account_id: Default::default(),
+            amount: Default::default(),
+            beneficiary_account_number: Default::default(),
+            beneficiary_name: Default::default(),
+            browser_url: Default::default(),
+            completed_date: Default::default(),
+            created_date: Default::default(),
+            currency: Default::default(),
+            customer_card_brand: Default::default(),
+            customer_card_category: Default::default(),
+            customer_card_number: Default::default(),
+            customer_card_type: Default::default(),
+            customer_email: Default::default(),
+            customer_id: Default::default(),
+            customer_name: Default::default(),
+            description: Default::default(),
+            dispute_id: Default::default(),
+            exchange_rate: Default::default(),
+            fee_amount: Default::default(),
+            fee_currency: Default::default(),
+            fx_fee_amount: Default::default(),
+            fx_fee_currency: Default::default(),
+            invoice_reference: Default::default(),
+            legacy_type: Default::default(),
+            location_id: Default::default(),
+            location_name: Default::default(),
+            merchant_order_ext_ref: Default::default(),
+            offline_payment_state: Default::default(),
+            order_authorisation_type: Default::default(),
+            order_channel: Default::default(),
+            order_created_by: Default::default(),
+            order_custom_field_name: Default::default(),
+            order_custom_field_value: Default::default(),
+            order_customer_note: Default::default(),
+            order_description: Default::default(),
+            order_id: Default::default(),
+            order_line_items: Default::default(),
+            order_surcharge_amount: Default::default(),
+            order_tip_amount: Default::default(),
+            original_order_ext_ref: Default::default(),
+            original_order_id: Default::default(),
+            payment_captured_date: Default::default(),
+            payment_created_date: Default::default(),
+            payment_initiated_by: Default::default(),
+            payment_method: Default::default(),
+            payout_id: Default::default(),
+            payout_reference: Default::default(),
+            processing_fee_amount: Default::default(),
+            processing_fee_currency: Default::default(),
+            refunded_amount: Default::default(),
+            related_transaction_id: Default::default(),
+            settlement_amount: Default::default(),
+            settlement_currency: Default::default(),
+            started_date: Default::default(),
+            state: Default::default(),
+            statement_descriptor: Default::default(),
+            surcharge_amount: Default::default(),
+            terminal_hardware_id: Default::default(),
+            tip_amount: Default::default(),
+            transaction_description: Default::default(),
+            transaction_id: Default::default(),
+            type_: Default::default(),
+            updated_date: Default::default(),
+        }
+    }
+}
+/// Card commercial category.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `consumer` | Personal card. |
+/// | `commercial` | Business or corporate card. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `consumer` | Personal card. |\n| `commercial` | Business or corporate card. |",
+///  "type": "string",
+///  "enum": [
+///    "consumer",
+///    "commercial"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvCustomCustomerCardCategory {
+    #[serde(rename = "consumer")]
+    Consumer,
+    #[serde(rename = "commercial")]
+    Commercial,
+}
+impl ::std::fmt::Display for ReportRunCsvCustomCustomerCardCategory {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Consumer => f.write_str("consumer"),
+            Self::Commercial => f.write_str("commercial"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvCustomCustomerCardCategory {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "consumer" => Ok(Self::Consumer),
+            "commercial" => Ok(Self::Commercial),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvCustomCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvCustomCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvCustomCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Card funding type.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `DEBIT` | Debit card. |
+/// | `CREDIT` | Credit card. |
+/// | `PREPAID` | Prepaid card. |
+/// | `DEFERRED_DEBIT` | Deferred debit card. |
+/// | `CHARGE` | Charge card. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Card funding type.\n\n| Value | Description |\n| ----- | ----------- |\n| `DEBIT` | Debit card. |\n| `CREDIT` | Credit card. |\n| `PREPAID` | Prepaid card. |\n| `DEFERRED_DEBIT` | Deferred debit card. |\n| `CHARGE` | Charge card. |",
+///  "type": "string",
+///  "enum": [
+///    "DEBIT",
+///    "CREDIT",
+///    "PREPAID",
+///    "DEFERRED_DEBIT",
+///    "CHARGE"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvCustomCustomerCardType {
+    #[serde(rename = "DEBIT")]
+    Debit,
+    #[serde(rename = "CREDIT")]
+    Credit,
+    #[serde(rename = "PREPAID")]
+    Prepaid,
+    #[serde(rename = "DEFERRED_DEBIT")]
+    DeferredDebit,
+    #[serde(rename = "CHARGE")]
+    Charge,
+}
+impl ::std::fmt::Display for ReportRunCsvCustomCustomerCardType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Debit => f.write_str("DEBIT"),
+            Self::Credit => f.write_str("CREDIT"),
+            Self::Prepaid => f.write_str("PREPAID"),
+            Self::DeferredDebit => f.write_str("DEFERRED_DEBIT"),
+            Self::Charge => f.write_str("CHARGE"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvCustomCustomerCardType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "DEBIT" => Ok(Self::Debit),
+            "CREDIT" => Ok(Self::Credit),
+            "PREPAID" => Ok(Self::Prepaid),
+            "DEFERRED_DEBIT" => Ok(Self::DeferredDebit),
+            "CHARGE" => Ok(Self::Charge),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvCustomCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvCustomCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvCustomCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Type of the transaction.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `SETTLEMENT` | Settlement of a payment into the merchant balance. |
+/// | `RESERVE` | Reserve entry holding funds on the merchant balance. |
+/// | `REFUND` | Refund entry reducing the merchant balance. |
+/// | `TOPUP` | Balance top-up entry. |
+/// | `TOPUP_RETURN` | Reversal of a top-up entry. |
+/// | `CHARGEBACK` | Dispute withdrawal from the merchant balance. |
+/// | `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback. |
+/// | `CREDIT_REIMBURSEMENT` | Credit reimbursement entry. |
+/// | `FEE` | Fee charged against the merchant balance. |
+/// | `PAYOUT` | Payout-related ledger entry. |
+/// | `TRANSFER` | Balance transfer entry. |
+/// | `REVOLUT_REFUND` | Refund-related entry specific to Revolut internal flows. |
+/// | `REVOLUT_FEE` | Fee-related entry specific to Revolut internal flows. |
+/// | `WRITE_OFF` | Write-off entry. |
+/// | `CHARGE` | Charge entry posted to the merchant balance. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `SETTLEMENT` | Settlement of a payment into the merchant balance. |\n| `RESERVE` | Reserve entry holding funds on the merchant balance. |\n| `REFUND` | Refund entry reducing the merchant balance. |\n| `TOPUP` | Balance top-up entry. |\n| `TOPUP_RETURN` | Reversal of a top-up entry. |\n| `CHARGEBACK` | Dispute withdrawal from the merchant balance. |\n| `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback. |\n| `CREDIT_REIMBURSEMENT` | Credit reimbursement entry. |\n| `FEE` | Fee charged against the merchant balance. |\n| `PAYOUT` | Payout-related ledger entry. |\n| `TRANSFER` | Balance transfer entry. |\n| `REVOLUT_REFUND` | Refund-related entry specific to Revolut internal flows. |\n| `REVOLUT_FEE` | Fee-related entry specific to Revolut internal flows. |\n| `WRITE_OFF` | Write-off entry. |\n| `CHARGE` | Charge entry posted to the merchant balance. |",
+///  "type": "string",
+///  "enum": [
+///    "SETTLEMENT",
+///    "RESERVE",
+///    "REFUND",
+///    "TOPUP",
+///    "TOPUP_RETURN",
+///    "CHARGEBACK",
+///    "CHARGEBACK_REVERSAL",
+///    "CREDIT_REIMBURSEMENT",
+///    "FEE",
+///    "PAYOUT",
+///    "TRANSFER",
+///    "REVOLUT_REFUND",
+///    "REVOLUT_FEE",
+///    "WRITE_OFF",
+///    "CHARGE"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvCustomType {
+    #[serde(rename = "SETTLEMENT")]
+    Settlement,
+    #[serde(rename = "RESERVE")]
+    Reserve,
+    #[serde(rename = "REFUND")]
+    Refund,
+    #[serde(rename = "TOPUP")]
+    Topup,
+    #[serde(rename = "TOPUP_RETURN")]
+    TopupReturn,
+    #[serde(rename = "CHARGEBACK")]
+    Chargeback,
+    #[serde(rename = "CHARGEBACK_REVERSAL")]
+    ChargebackReversal,
+    #[serde(rename = "CREDIT_REIMBURSEMENT")]
+    CreditReimbursement,
+    #[serde(rename = "FEE")]
+    Fee,
+    #[serde(rename = "PAYOUT")]
+    Payout,
+    #[serde(rename = "TRANSFER")]
+    Transfer,
+    #[serde(rename = "REVOLUT_REFUND")]
+    RevolutRefund,
+    #[serde(rename = "REVOLUT_FEE")]
+    RevolutFee,
+    #[serde(rename = "WRITE_OFF")]
+    WriteOff,
+    #[serde(rename = "CHARGE")]
+    Charge,
+}
+impl ::std::fmt::Display for ReportRunCsvCustomType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Settlement => f.write_str("SETTLEMENT"),
+            Self::Reserve => f.write_str("RESERVE"),
+            Self::Refund => f.write_str("REFUND"),
+            Self::Topup => f.write_str("TOPUP"),
+            Self::TopupReturn => f.write_str("TOPUP_RETURN"),
+            Self::Chargeback => f.write_str("CHARGEBACK"),
+            Self::ChargebackReversal => f.write_str("CHARGEBACK_REVERSAL"),
+            Self::CreditReimbursement => f.write_str("CREDIT_REIMBURSEMENT"),
+            Self::Fee => f.write_str("FEE"),
+            Self::Payout => f.write_str("PAYOUT"),
+            Self::Transfer => f.write_str("TRANSFER"),
+            Self::RevolutRefund => f.write_str("REVOLUT_REFUND"),
+            Self::RevolutFee => f.write_str("REVOLUT_FEE"),
+            Self::WriteOff => f.write_str("WRITE_OFF"),
+            Self::Charge => f.write_str("CHARGE"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvCustomType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "SETTLEMENT" => Ok(Self::Settlement),
+            "RESERVE" => Ok(Self::Reserve),
+            "REFUND" => Ok(Self::Refund),
+            "TOPUP" => Ok(Self::Topup),
+            "TOPUP_RETURN" => Ok(Self::TopupReturn),
+            "CHARGEBACK" => Ok(Self::Chargeback),
+            "CHARGEBACK_REVERSAL" => Ok(Self::ChargebackReversal),
+            "CREDIT_REIMBURSEMENT" => Ok(Self::CreditReimbursement),
+            "FEE" => Ok(Self::Fee),
+            "PAYOUT" => Ok(Self::Payout),
+            "TRANSFER" => Ok(Self::Transfer),
+            "REVOLUT_REFUND" => Ok(Self::RevolutRefund),
+            "REVOLUT_FEE" => Ok(Self::RevolutFee),
+            "WRITE_OFF" => Ok(Self::WriteOff),
+            "CHARGE" => Ok(Self::Charge),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvCustomType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvCustomType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvCustomType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// CSV output for `icpp_fee_breakdown_report` report type. Contains IC++ fee components broken down per transaction for a specific IC++ charge.
+///
+/// The first row is a header row with column names. Subsequent rows contain one row per transaction.
+///
+/// `card_interchange_fee_amount` and `card_scheme_fee_amount` are omitted for Revolut Pay transactions.
+///
+/// :::note
+/// The actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.
+///
+/// `payment_method` in this report returns `REVOLUT_PAY` for Revolut Pay transactions. Other reports use `PAY_WITH_REVOLUT` for the same payment method.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Csv-Icpp",
+///  "description": "CSV output for `icpp_fee_breakdown_report` report type. Contains IC++ fee components broken down per transaction for a specific IC++ charge.\n\nThe first row is a header row with column names. Subsequent rows contain one row per transaction.\n\n`card_interchange_fee_amount` and `card_scheme_fee_amount` are omitted for Revolut Pay transactions.\n\n:::note\nThe actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.\n\n`payment_method` in this report returns `REVOLUT_PAY` for Revolut Pay transactions. Other reports use `PAY_WITH_REVOLUT` for the same payment method.\n:::",
+///  "type": "object",
+///  "properties": {
+///    "acquiring_fee_amount": {
+///      "description": "IC++ acquiring markup fee component.",
+///      "type": "number"
+///    },
+///    "amount": {
+///      "description": "Transaction amount.",
+///      "type": "number"
+///    },
+///    "card_country": {
+///      "description": "Country of the card, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///      "type": "string"
+///    },
+///    "card_funding": {
+///      "description": "Card funding type.",
+///      "type": "string"
+///    },
+///    "card_interchange_fee_amount": {
+///      "description": "Interchange fee component. Omitted for Revolut Pay transactions.",
+///      "type": "number"
+///    },
+///    "card_scheme": {
+///      "description": "Card BIN scheme.",
+///      "type": "string"
+///    },
+///    "card_scheme_fee_amount": {
+///      "description": "Card scheme fee component. Omitted for Revolut Pay transactions.",
+///      "type": "number"
+///    },
+///    "card_type": {
+///      "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMMERCIAL` | Business or corporate card. |\n| `CONSUMER` | Personal card. |",
+///      "type": "string",
+///      "enum": [
+///        "COMMERCIAL",
+///        "CONSUMER"
+///      ]
+///    },
+///    "created_at": {
+///      "description": "Date and time the payment was created.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction.",
+///      "type": "string"
+///    },
+///    "id": {
+///      "description": "Unique identifier of the payment in the acquiring system. Corresponds to `payment_id` in the payments report for the same payment.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "operation": {
+///      "description": "Type of the IC++ transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `SALE` | Fee breakdown for a payment sale. |\n| `REFUND` | Fee breakdown for a refund. |\n| `DISPUTE` | Fee breakdown for a dispute-related transaction. |",
+///      "type": "string",
+///      "enum": [
+///        "SALE",
+///        "REFUND",
+///        "DISPUTE"
+///      ]
+///    },
+///    "order_channel": {
+///      "description": "Channel through which the order was created.",
+///      "type": "string"
+///    },
+///    "order_description": {
+///      "description": "Description of the order.",
+///      "type": "string"
+///    },
+///    "order_merchant_external_ref": {
+///      "description": "Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.",
+///      "type": "string"
+///    },
+///    "original_operation_id": {
+///      "description": "For refunds and disputes, the acquiring ID of the original payment. Corresponds to `original_payment_id` in the payments report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payment_method": {
+///      "description": "Payment method used. Returns `REVOLUT_PAY` for Revolut Pay, or the card scheme name for card payments.",
+///      "type": "string"
+///    },
+///    "settlement_amount": {
+///      "description": "Amount settled on the merchant's account.",
+///      "type": "number"
+///    },
+///    "settlement_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCsvIcpp {
+    ///IC++ acquiring markup fee component.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub acquiring_fee_amount: ::std::option::Option<f64>,
+    ///Transaction amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub amount: ::std::option::Option<f64>,
+    ///Country of the card, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_country: ::std::option::Option<::std::string::String>,
+    ///Card funding type.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_funding: ::std::option::Option<::std::string::String>,
+    ///Interchange fee component. Omitted for Revolut Pay transactions.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_interchange_fee_amount: ::std::option::Option<f64>,
+    ///Card BIN scheme.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_scheme: ::std::option::Option<::std::string::String>,
+    ///Card scheme fee component. Omitted for Revolut Pay transactions.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_scheme_fee_amount: ::std::option::Option<f64>,
+    /// Card commercial category.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `COMMERCIAL` | Business or corporate card. |
+    /// | `CONSUMER` | Personal card. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub card_type: ::std::option::Option<ReportRunCsvIcppCardType>,
+    ///Date and time the payment was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the payment in the acquiring system. Corresponds to `payment_id` in the payments report for the same payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<::uuid::Uuid>,
+    /// Type of the IC++ transaction.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `SALE` | Fee breakdown for a payment sale. |
+    /// | `REFUND` | Fee breakdown for a refund. |
+    /// | `DISPUTE` | Fee breakdown for a dispute-related transaction. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub operation: ::std::option::Option<ReportRunCsvIcppOperation>,
+    ///Channel through which the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_channel: ::std::option::Option<::std::string::String>,
+    ///Description of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_description: ::std::option::Option<::std::string::String>,
+    ///Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_merchant_external_ref: ::std::option::Option<::std::string::String>,
+    ///For refunds and disputes, the acquiring ID of the original payment. Corresponds to `original_payment_id` in the payments report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_operation_id: ::std::option::Option<::uuid::Uuid>,
+    ///Payment method used. Returns `REVOLUT_PAY` for Revolut Pay, or the card scheme name for card payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_method: ::std::option::Option<::std::string::String>,
+    ///Amount settled on the merchant's account.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_currency: ::std::option::Option<::std::string::String>,
+}
+impl ::std::default::Default for ReportRunCsvIcpp {
+    fn default() -> Self {
+        Self {
+            acquiring_fee_amount: Default::default(),
+            amount: Default::default(),
+            card_country: Default::default(),
+            card_funding: Default::default(),
+            card_interchange_fee_amount: Default::default(),
+            card_scheme: Default::default(),
+            card_scheme_fee_amount: Default::default(),
+            card_type: Default::default(),
+            created_at: Default::default(),
+            currency: Default::default(),
+            id: Default::default(),
+            operation: Default::default(),
+            order_channel: Default::default(),
+            order_description: Default::default(),
+            order_merchant_external_ref: Default::default(),
+            original_operation_id: Default::default(),
+            payment_method: Default::default(),
+            settlement_amount: Default::default(),
+            settlement_currency: Default::default(),
+        }
+    }
+}
+/// Card commercial category.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `COMMERCIAL` | Business or corporate card. |
+/// | `CONSUMER` | Personal card. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMMERCIAL` | Business or corporate card. |\n| `CONSUMER` | Personal card. |",
+///  "type": "string",
+///  "enum": [
+///    "COMMERCIAL",
+///    "CONSUMER"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvIcppCardType {
+    #[serde(rename = "COMMERCIAL")]
+    Commercial,
+    #[serde(rename = "CONSUMER")]
+    Consumer,
+}
+impl ::std::fmt::Display for ReportRunCsvIcppCardType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Commercial => f.write_str("COMMERCIAL"),
+            Self::Consumer => f.write_str("CONSUMER"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvIcppCardType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "COMMERCIAL" => Ok(Self::Commercial),
+            "CONSUMER" => Ok(Self::Consumer),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvIcppCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvIcppCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvIcppCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Type of the IC++ transaction.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `SALE` | Fee breakdown for a payment sale. |
+/// | `REFUND` | Fee breakdown for a refund. |
+/// | `DISPUTE` | Fee breakdown for a dispute-related transaction. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the IC++ transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `SALE` | Fee breakdown for a payment sale. |\n| `REFUND` | Fee breakdown for a refund. |\n| `DISPUTE` | Fee breakdown for a dispute-related transaction. |",
+///  "type": "string",
+///  "enum": [
+///    "SALE",
+///    "REFUND",
+///    "DISPUTE"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvIcppOperation {
+    #[serde(rename = "SALE")]
+    Sale,
+    #[serde(rename = "REFUND")]
+    Refund,
+    #[serde(rename = "DISPUTE")]
+    Dispute,
+}
+impl ::std::fmt::Display for ReportRunCsvIcppOperation {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Sale => f.write_str("SALE"),
+            Self::Refund => f.write_str("REFUND"),
+            Self::Dispute => f.write_str("DISPUTE"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvIcppOperation {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "SALE" => Ok(Self::Sale),
+            "REFUND" => Ok(Self::Refund),
+            "DISPUTE" => Ok(Self::Dispute),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvIcppOperation {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvIcppOperation {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvIcppOperation {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// CSV output for `payments_report` report type. Contains all payments including failed and declined ones.
+///
+/// The first row is a header row with column names. Subsequent rows contain payment data, one row per payment.
+///
+/// For failed and declined payments, `fee_amount` and `fee_currency` are omitted. For payments made without a card, card-related columns are omitted.
+///
+/// :::note
+/// The actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Csv-Payments",
+///  "description": "CSV output for `payments_report` report type. Contains all payments including failed and declined ones.\n\nThe first row is a header row with column names. Subsequent rows contain payment data, one row per payment.\n\nFor failed and declined payments, `fee_amount` and `fee_currency` are omitted. For payments made without a card, card-related columns are omitted.\n\n:::note\nThe actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.\n:::",
+///  "type": "object",
+///  "properties": {
+///    "amount": {
+///      "description": "Total amount of the payment.",
+///      "type": "number"
+///    },
+///    "captured_date": {
+///      "description": "Date and time the payment was captured, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty when the payment has not been captured.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "created_date": {
+///      "description": "Date and time the payment was created.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the payment.",
+///      "type": "string"
+///    },
+///    "customer_card_brand": {
+///      "description": "Card brand used for the payment. Derived from BIN data. Example values include `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`.",
+///      "type": "string"
+///    },
+///    "customer_card_category": {
+///      "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `consumer` | Personal card. |\n| `commercial` | Business or corporate card. |",
+///      "type": "string",
+///      "enum": [
+///        "consumer",
+///        "commercial"
+///      ]
+///    },
+///    "customer_card_country": {
+///      "description": "Country of the card used for the payment, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///      "type": "string"
+///    },
+///    "customer_card_number": {
+///      "description": "Masked card number used for the payment.",
+///      "type": "string"
+///    },
+///    "customer_card_type": {
+///      "description": "Card funding type.\n\n| Value | Description |\n| ----- | ----------- |\n| `DEBIT` | Debit card. |\n| `CREDIT` | Credit card. |\n| `PREPAID` | Prepaid card. |\n| `DEFERRED_DEBIT` | Deferred debit card. |\n| `CHARGE` | Charge card. |",
+///      "type": "string",
+///      "enum": [
+///        "DEBIT",
+///        "CREDIT",
+///        "PREPAID",
+///        "DEFERRED_DEBIT",
+///        "CHARGE"
+///      ]
+///    },
+///    "customer_email": {
+///      "description": "Email address of the customer.",
+///      "type": "string",
+///      "format": "email"
+///    },
+///    "customer_id": {
+///      "description": "Unique identifier of the customer.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "description": {
+///      "description": "Description of the payment.",
+///      "type": "string"
+///    },
+///    "fee_amount": {
+///      "description": "Total fee amount charged for the payment. Omitted for failed and declined payments.",
+///      "type": "number"
+///    },
+///    "fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. Omitted for failed and declined payments.",
+///      "type": "string"
+///    },
+///    "location_id": {
+///      "description": "Unique identifier of the location where the payment was made.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "merchant_order_ext_ref": {
+///      "description": "Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.",
+///      "type": "string"
+///    },
+///    "order_id": {
+///      "description": "Unique identifier of the order associated with this payment. An order can have multiple payment attempts — for example, a retry after a declined payment. Use `order_id` to cross-reference with the settlement or payout reports.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_payment_id": {
+///      "description": "For refunds, the acquiring ID of the original payment that this record reverses. Corresponds to `payment_id` on the original payment row. Populated only when `type` is `REFUND`.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payment_id": {
+///      "description": "Unique identifier of the payment attempt in the acquiring system. Corresponds to `id` in the IC++ fee breakdown report for the same payment. Not the same as `transaction_id` in the settlement or payout reports — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the settlement or payout reports.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payment_method": {
+///      "description": "Payment method used.",
+///      "type": "string"
+///    },
+///    "reason": {
+///      "description": "Reason code for a failed or declined payment. Present only when `state` is `FAILED` or `DECLINED`.\n\nExample values: `INSUFFICIENT_FUNDS`, `DO_NOT_HONOUR`, `EXPIRED_CARD`, `INVALID_CVV`, `THREE_DS_CHALLENGE_FAILED`, `SUSPECTED_FRAUD`, `LOST_CARD`, `STOLEN_CARD`, `TECHNICAL_ERROR`.",
+///      "type": "string"
+///    },
+///    "refunded_amount": {
+///      "description": "Amount refunded for the payment.",
+///      "type": "number"
+///    },
+///    "state": {
+///      "description": "State of the payment.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMPLETED` | The payment completed successfully. |\n| `FAILED` | The payment failed during processing. |\n| `DECLINED` | The payment was rejected by the issuer or payment flow. |\n| `CANCELLED` | The payment was cancelled before completion. |\n| `PROCESSING` | The payment is still being processed. |",
+///      "type": "string",
+///      "enum": [
+///        "COMPLETED",
+///        "FAILED",
+///        "DECLINED",
+///        "CANCELLED",
+///        "PROCESSING"
+///      ]
+///    },
+///    "surcharge_amount": {
+///      "description": "Surcharge amount applied to the payment. Empty when no surcharge applies — this field is empty, not set to `0`.",
+///      "type": "number"
+///    },
+///    "tip_amount": {
+///      "description": "Tip amount included in the payment, if any.",
+///      "type": "number"
+///    },
+///    "type": {
+///      "description": "Type of the payment.\n\n| Value | Description |\n| ----- | ----------- |\n| `PAYMENT` | A payment attempt made against the order. |\n| `REFUND` | A refund record reversing a previously completed payment. |",
+///      "type": "string",
+///      "enum": [
+///        "PAYMENT",
+///        "REFUND"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCsvPayments {
+    ///Total amount of the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub amount: ::std::option::Option<f64>,
+    ///Date and time the payment was captured, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty when the payment has not been captured.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub captured_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Date and time the payment was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<::std::string::String>,
+    ///Card brand used for the payment. Derived from BIN data. Example values include `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_brand: ::std::option::Option<::std::string::String>,
+    /// Card commercial category.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `consumer` | Personal card. |
+    /// | `commercial` | Business or corporate card. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_category: ::std::option::Option<ReportRunCsvPaymentsCustomerCardCategory>,
+    ///Country of the card used for the payment, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_country: ::std::option::Option<::std::string::String>,
+    ///Masked card number used for the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_number: ::std::option::Option<::std::string::String>,
+    /// Card funding type.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `DEBIT` | Debit card. |
+    /// | `CREDIT` | Credit card. |
+    /// | `PREPAID` | Prepaid card. |
+    /// | `DEFERRED_DEBIT` | Deferred debit card. |
+    /// | `CHARGE` | Charge card. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_card_type: ::std::option::Option<ReportRunCsvPaymentsCustomerCardType>,
+    ///Email address of the customer.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_email: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the customer.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_id: ::std::option::Option<::uuid::Uuid>,
+    ///Description of the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub description: ::std::option::Option<::std::string::String>,
+    ///Total fee amount charged for the payment. Omitted for failed and declined payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. Omitted for failed and declined payments.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the location where the payment was made.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_id: ::std::option::Option<::uuid::Uuid>,
+    ///Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_order_ext_ref: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the order associated with this payment. An order can have multiple payment attempts — for example, a retry after a declined payment. Use `order_id` to cross-reference with the settlement or payout reports.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_id: ::std::option::Option<::uuid::Uuid>,
+    ///For refunds, the acquiring ID of the original payment that this record reverses. Corresponds to `payment_id` on the original payment row. Populated only when `type` is `REFUND`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_payment_id: ::std::option::Option<::uuid::Uuid>,
+    ///Unique identifier of the payment attempt in the acquiring system. Corresponds to `id` in the IC++ fee breakdown report for the same payment. Not the same as `transaction_id` in the settlement or payout reports — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the settlement or payout reports.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_id: ::std::option::Option<::uuid::Uuid>,
+    ///Payment method used.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_method: ::std::option::Option<::std::string::String>,
+    /// Reason code for a failed or declined payment. Present only when `state` is `FAILED` or `DECLINED`.
+    ///
+    /// Example values: `INSUFFICIENT_FUNDS`, `DO_NOT_HONOUR`, `EXPIRED_CARD`, `INVALID_CVV`, `THREE_DS_CHALLENGE_FAILED`, `SUSPECTED_FRAUD`, `LOST_CARD`, `STOLEN_CARD`, `TECHNICAL_ERROR`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub reason: ::std::option::Option<::std::string::String>,
+    ///Amount refunded for the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub refunded_amount: ::std::option::Option<f64>,
+    /// State of the payment.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `COMPLETED` | The payment completed successfully. |
+    /// | `FAILED` | The payment failed during processing. |
+    /// | `DECLINED` | The payment was rejected by the issuer or payment flow. |
+    /// | `CANCELLED` | The payment was cancelled before completion. |
+    /// | `PROCESSING` | The payment is still being processed. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub state: ::std::option::Option<ReportRunCsvPaymentsState>,
+    ///Surcharge amount applied to the payment. Empty when no surcharge applies — this field is empty, not set to `0`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub surcharge_amount: ::std::option::Option<f64>,
+    ///Tip amount included in the payment, if any.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub tip_amount: ::std::option::Option<f64>,
+    /// Type of the payment.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `PAYMENT` | A payment attempt made against the order. |
+    /// | `REFUND` | A refund record reversing a previously completed payment. |
+    #[serde(
+        rename = "type",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub type_: ::std::option::Option<ReportRunCsvPaymentsType>,
+}
+impl ::std::default::Default for ReportRunCsvPayments {
+    fn default() -> Self {
+        Self {
+            amount: Default::default(),
+            captured_date: Default::default(),
+            created_date: Default::default(),
+            currency: Default::default(),
+            customer_card_brand: Default::default(),
+            customer_card_category: Default::default(),
+            customer_card_country: Default::default(),
+            customer_card_number: Default::default(),
+            customer_card_type: Default::default(),
+            customer_email: Default::default(),
+            customer_id: Default::default(),
+            description: Default::default(),
+            fee_amount: Default::default(),
+            fee_currency: Default::default(),
+            location_id: Default::default(),
+            merchant_order_ext_ref: Default::default(),
+            order_id: Default::default(),
+            original_payment_id: Default::default(),
+            payment_id: Default::default(),
+            payment_method: Default::default(),
+            reason: Default::default(),
+            refunded_amount: Default::default(),
+            state: Default::default(),
+            surcharge_amount: Default::default(),
+            tip_amount: Default::default(),
+            type_: Default::default(),
+        }
+    }
+}
+/// Card commercial category.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `consumer` | Personal card. |
+/// | `commercial` | Business or corporate card. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Card commercial category.\n\n| Value | Description |\n| ----- | ----------- |\n| `consumer` | Personal card. |\n| `commercial` | Business or corporate card. |",
+///  "type": "string",
+///  "enum": [
+///    "consumer",
+///    "commercial"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPaymentsCustomerCardCategory {
+    #[serde(rename = "consumer")]
+    Consumer,
+    #[serde(rename = "commercial")]
+    Commercial,
+}
+impl ::std::fmt::Display for ReportRunCsvPaymentsCustomerCardCategory {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Consumer => f.write_str("consumer"),
+            Self::Commercial => f.write_str("commercial"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPaymentsCustomerCardCategory {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "consumer" => Ok(Self::Consumer),
+            "commercial" => Ok(Self::Commercial),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPaymentsCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPaymentsCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPaymentsCustomerCardCategory {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Card funding type.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `DEBIT` | Debit card. |
+/// | `CREDIT` | Credit card. |
+/// | `PREPAID` | Prepaid card. |
+/// | `DEFERRED_DEBIT` | Deferred debit card. |
+/// | `CHARGE` | Charge card. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Card funding type.\n\n| Value | Description |\n| ----- | ----------- |\n| `DEBIT` | Debit card. |\n| `CREDIT` | Credit card. |\n| `PREPAID` | Prepaid card. |\n| `DEFERRED_DEBIT` | Deferred debit card. |\n| `CHARGE` | Charge card. |",
+///  "type": "string",
+///  "enum": [
+///    "DEBIT",
+///    "CREDIT",
+///    "PREPAID",
+///    "DEFERRED_DEBIT",
+///    "CHARGE"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPaymentsCustomerCardType {
+    #[serde(rename = "DEBIT")]
+    Debit,
+    #[serde(rename = "CREDIT")]
+    Credit,
+    #[serde(rename = "PREPAID")]
+    Prepaid,
+    #[serde(rename = "DEFERRED_DEBIT")]
+    DeferredDebit,
+    #[serde(rename = "CHARGE")]
+    Charge,
+}
+impl ::std::fmt::Display for ReportRunCsvPaymentsCustomerCardType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Debit => f.write_str("DEBIT"),
+            Self::Credit => f.write_str("CREDIT"),
+            Self::Prepaid => f.write_str("PREPAID"),
+            Self::DeferredDebit => f.write_str("DEFERRED_DEBIT"),
+            Self::Charge => f.write_str("CHARGE"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPaymentsCustomerCardType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "DEBIT" => Ok(Self::Debit),
+            "CREDIT" => Ok(Self::Credit),
+            "PREPAID" => Ok(Self::Prepaid),
+            "DEFERRED_DEBIT" => Ok(Self::DeferredDebit),
+            "CHARGE" => Ok(Self::Charge),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPaymentsCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPaymentsCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPaymentsCustomerCardType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// State of the payment.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `COMPLETED` | The payment completed successfully. |
+/// | `FAILED` | The payment failed during processing. |
+/// | `DECLINED` | The payment was rejected by the issuer or payment flow. |
+/// | `CANCELLED` | The payment was cancelled before completion. |
+/// | `PROCESSING` | The payment is still being processed. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "State of the payment.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMPLETED` | The payment completed successfully. |\n| `FAILED` | The payment failed during processing. |\n| `DECLINED` | The payment was rejected by the issuer or payment flow. |\n| `CANCELLED` | The payment was cancelled before completion. |\n| `PROCESSING` | The payment is still being processed. |",
+///  "type": "string",
+///  "enum": [
+///    "COMPLETED",
+///    "FAILED",
+///    "DECLINED",
+///    "CANCELLED",
+///    "PROCESSING"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPaymentsState {
+    #[serde(rename = "COMPLETED")]
+    Completed,
+    #[serde(rename = "FAILED")]
+    Failed,
+    #[serde(rename = "DECLINED")]
+    Declined,
+    #[serde(rename = "CANCELLED")]
+    Cancelled,
+    #[serde(rename = "PROCESSING")]
+    Processing,
+}
+impl ::std::fmt::Display for ReportRunCsvPaymentsState {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Completed => f.write_str("COMPLETED"),
+            Self::Failed => f.write_str("FAILED"),
+            Self::Declined => f.write_str("DECLINED"),
+            Self::Cancelled => f.write_str("CANCELLED"),
+            Self::Processing => f.write_str("PROCESSING"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPaymentsState {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "COMPLETED" => Ok(Self::Completed),
+            "FAILED" => Ok(Self::Failed),
+            "DECLINED" => Ok(Self::Declined),
+            "CANCELLED" => Ok(Self::Cancelled),
+            "PROCESSING" => Ok(Self::Processing),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPaymentsState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPaymentsState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPaymentsState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Type of the payment.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `PAYMENT` | A payment attempt made against the order. |
+/// | `REFUND` | A refund record reversing a previously completed payment. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the payment.\n\n| Value | Description |\n| ----- | ----------- |\n| `PAYMENT` | A payment attempt made against the order. |\n| `REFUND` | A refund record reversing a previously completed payment. |",
+///  "type": "string",
+///  "enum": [
+///    "PAYMENT",
+///    "REFUND"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPaymentsType {
+    #[serde(rename = "PAYMENT")]
+    Payment,
+    #[serde(rename = "REFUND")]
+    Refund,
+}
+impl ::std::fmt::Display for ReportRunCsvPaymentsType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Payment => f.write_str("PAYMENT"),
+            Self::Refund => f.write_str("REFUND"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPaymentsType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "PAYMENT" => Ok(Self::Payment),
+            "REFUND" => Ok(Self::Refund),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPaymentsType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPaymentsType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPaymentsType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// CSV output for `payout_statement_report` report type. Contains all transactions that contributed to a specific payout.
+///
+/// The first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.
+///
+/// :::note
+/// The actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Csv-Payout",
+///  "description": "CSV output for `payout_statement_report` report type. Contains all transactions that contributed to a specific payout.\n\nThe first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.\n\n:::note\nThe actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.\n:::",
+///  "type": "object",
+///  "properties": {
+///    "affected_payout_amount": {
+///      "description": "Indicates whether this transaction contributed to the payout amount (`true`) or not (`false`).\n\n:::note\nDespite the name implying a monetary amount, this field is a boolean flag. The payout statement report only includes transactions where `affected_payout_amount` is `true` - transactions that did not affect the payout amount are excluded from the report.\n:::",
+///      "type": "boolean"
+///    },
+///    "billing_amount": {
+///      "description": "Amount of the transaction in the billing currency.",
+///      "type": "number"
+///    },
+///    "billing_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the billing amount.",
+///      "type": "string"
+///    },
+///    "completed_date": {
+///      "description": "Date and time the transaction was completed.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "created_date": {
+///      "description": "Date and time the transaction was created.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "dispute_id": {
+///      "description": "Unique identifier of the dispute associated with a chargeback or chargeback reversal transaction. Empty for rows not related to a dispute.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "fee_amount": {
+///      "description": "Total fee amount charged for the transaction.",
+///      "type": "number"
+///    },
+///    "fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee.",
+///      "type": "string"
+///    },
+///    "location_id": {
+///      "description": "Unique identifier of the location associated with the transaction.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "location_name": {
+///      "description": "Name of the location associated with the transaction.",
+///      "type": "string"
+///    },
+///    "merchant_order_reference": {
+///      "description": "Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.",
+///      "type": "string"
+///    },
+///    "order_id": {
+///      "description": "Unique identifier of the order associated with this transaction. Use `order_id` to cross-reference with the payments report or settlement report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_merchant_order_reference": {
+///      "description": "Merchant's order reference for the original order. The value of the `merchant_order_data.reference` field set when the original order was created.",
+///      "type": "string"
+///    },
+///    "original_order_channel": {
+///      "description": "Channel through which the original order was created.\n\nThe value depends on the original order source and integration. It may reflect platform-specific or externally provided values, so the set of returned values should not be treated as a fixed enum.",
+///      "type": "string"
+///    },
+///    "original_order_id": {
+///      "description": "For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_transaction_amount": {
+///      "description": "Amount of the original transaction.",
+///      "type": "number"
+///    },
+///    "original_transaction_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the original transaction.",
+///      "type": "string"
+///    },
+///    "original_transaction_id": {
+///      "description": "For refunds and chargebacks, the ledger transaction ID of the original payment that this transaction reverses. Corresponds to `transaction_id` on the original settlement row. \n\n:::note\nPopulated only for reversal-type rows - for example, when `type` is `Refund` or `Customer dispute - withdrawal`.\n:::",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payout_affected_date": {
+///      "description": "Date and time the payout was affected by this transaction.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payout_date": {
+///      "description": "Date and time the payout covered by this report was created, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. This value is the same across all rows in the report, as each report covers a single payout.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payout_total_amount": {
+///      "description": "Total amount of this payout. This value is the same across all rows in the report, as each report covers a single payout.",
+///      "type": "number"
+///    },
+///    "payout_transfer_reference": {
+///      "description": "Reference of the bank transfer for this payout. This value is the same across all rows in the report, as each report covers a single payout.",
+///      "type": "string"
+///    },
+///    "related_icpp_charge_id": {
+///      "description": "Unique identifier of the IC++ charge related to the transaction, if applicable.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "settlement_amount": {
+///      "description": "Total amount settled on the merchant's account.",
+///      "type": "number"
+///    },
+///    "settlement_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.",
+///      "type": "string"
+///    },
+///    "state": {
+///      "description": "State of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMPLETED` | The transaction has completed successfully. |\n| `PENDING` | The transaction is pending. |\n| `REVERTED` | The transaction has been reverted. Only applicable to `Irreducible balance hold` type transactions - the hold from a previous payout is released. |\n| `DECLINED` | The transaction was declined. Rare - only appears if a declined transaction affected the payout balance. |\n| `FAILED` | The transaction failed. Rare - only appears if a failed transaction affected the payout balance. |\n\n:::note\n`Irreducible balance hold` transactions can only have `PENDING` or `REVERTED` states. They never reach `COMPLETED` state because they represent a temporary hold on funds during the payout process, not an actual transfer.\n:::",
+///      "type": "string",
+///      "enum": [
+///        "COMPLETED",
+///        "PENDING",
+///        "REVERTED",
+///        "DECLINED",
+///        "FAILED"
+///      ]
+///    },
+///    "submerchant_id": {
+///      "description": "Unique identifier of the submerchant associated with the transaction.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "transaction_amount": {
+///      "description": "Amount of the transaction in the transaction currency.",
+///      "type": "number"
+///    },
+///    "transaction_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction.",
+///      "type": "string"
+///    },
+///    "transaction_id": {
+///      "description": "Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the settlement report for the same event. Use `order_id` to cross-reference with the payments report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "type": {
+///      "description": "Type of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `Settlement` | Settlement of a payment into the merchant balance. |\n| `Refund` | Refund entry reducing the merchant balance. |\n| `External transfer money return` | Return of an external transfer entry. |\n| `Topup` | Balance top-up entry. |\n| `Topup Return` | Reversal of a top-up entry. |\n| `Customer dispute - withdrawal` | Chargeback or dispute withdrawal from the merchant balance. |\n| `Customer dispute - won` | Reversal of a previous dispute withdrawal. |\n| `Transfer from linked pocket` | Transfer from a linked balance pocket. |\n| `Automatic negative balance recovery` | Automatic recovery entry for a negative balance. |\n| `Payout` | Payout-related ledger entry. |\n| `Payout to an external account` | Transfer of payout funds to an external account. |\n| `Transfer from linked pocket with FX` | Transfer from a linked pocket involving FX conversion. |\n| `Payout with FX` | Payout-related entry involving FX conversion. |\n| `Money reserve block` | Reserve block entry withholding funds. |\n| `Money reserve unblock` | Release of previously blocked reserve funds. |\n| `IC++ post-billing fee` | IC++ fee charged after billing. |\n| `Fee refund` | Reversal of a previously charged fee. |\n| `Unrecognised transaction` | Transaction that does not map to a more specific category. |\n| `Irreducible balance hold` | Temporary hold on the irreducible balance amount during payout processing. Only `PENDING` and `REVERTED` states are possible - this transaction never reaches `COMPLETED` state because it represents a temporary hold, not an actual transfer. |\n\n:::note [Irreducible balance hold lifecycle]\nThese transactions appear in pairs across consecutive payouts:\n\n- A `PENDING` row at payout time represents the current hold. Its `transaction_amount` is negative (funds held).\n- A `REVERTED` row at payout time represents the release of a hold placed at the previous payout. Its `transaction_amount` is positive (funds released).\n\nBoth rows have `affected_payout_amount` set to `true` - the hold directly reduces the payout amount by the irreducible balance amount.\n\nIf the merchant has not configured an irreducible balance, no rows of this type will appear in the report.\n:::",
+///      "type": "string",
+///      "enum": [
+///        "Settlement",
+///        "Refund",
+///        "External transfer money return",
+///        "Topup",
+///        "Topup Return",
+///        "Customer dispute - withdrawal",
+///        "Customer dispute - won",
+///        "Transfer from linked pocket",
+///        "Automatic negative balance recovery",
+///        "Payout",
+///        "Payout to an external account",
+///        "Transfer from linked pocket with FX",
+///        "Payout with FX",
+///        "Money reserve block",
+///        "Money reserve unblock",
+///        "IC++ post-billing fee",
+///        "Fee refund",
+///        "Unrecognised transaction",
+///        "Irreducible balance hold"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCsvPayout {
+    /// Indicates whether this transaction contributed to the payout amount (`true`) or not (`false`).
+    ///
+    /// :::note
+    /// Despite the name implying a monetary amount, this field is a boolean flag. The payout statement report only includes transactions where `affected_payout_amount` is `true` - transactions that did not affect the payout amount are excluded from the report.
+    /// :::
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub affected_payout_amount: ::std::option::Option<bool>,
+    ///Amount of the transaction in the billing currency.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub billing_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the billing amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub billing_currency: ::std::option::Option<::std::string::String>,
+    ///Date and time the transaction was completed.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub completed_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Date and time the transaction was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Unique identifier of the dispute associated with a chargeback or chargeback reversal transaction. Empty for rows not related to a dispute.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub dispute_id: ::std::option::Option<::uuid::Uuid>,
+    ///Total fee amount charged for the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the location associated with the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_id: ::std::option::Option<::uuid::Uuid>,
+    ///Name of the location associated with the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_name: ::std::option::Option<::std::string::String>,
+    ///Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_order_reference: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the order associated with this transaction. Use `order_id` to cross-reference with the payments report or settlement report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_id: ::std::option::Option<::uuid::Uuid>,
+    ///Merchant's order reference for the original order. The value of the `merchant_order_data.reference` field set when the original order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_merchant_order_reference: ::std::option::Option<::std::string::String>,
+    /// Channel through which the original order was created.
+    ///
+    /// The value depends on the original order source and integration. It may reflect platform-specific or externally provided values, so the set of returned values should not be treated as a fixed enum.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_order_channel: ::std::option::Option<::std::string::String>,
+    ///For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_order_id: ::std::option::Option<::uuid::Uuid>,
+    ///Amount of the original transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_transaction_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the original transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_transaction_currency: ::std::option::Option<::std::string::String>,
+    /// For refunds and chargebacks, the ledger transaction ID of the original payment that this transaction reverses. Corresponds to `transaction_id` on the original settlement row.
+    ///
+    /// :::note
+    /// Populated only for reversal-type rows - for example, when `type` is `Refund` or `Customer dispute - withdrawal`.
+    /// :::
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_transaction_id: ::std::option::Option<::uuid::Uuid>,
+    ///Date and time the payout was affected by this transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_affected_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Date and time the payout covered by this report was created, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. This value is the same across all rows in the report, as each report covers a single payout.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Total amount of this payout. This value is the same across all rows in the report, as each report covers a single payout.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_total_amount: ::std::option::Option<f64>,
+    ///Reference of the bank transfer for this payout. This value is the same across all rows in the report, as each report covers a single payout.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payout_transfer_reference: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the IC++ charge related to the transaction, if applicable.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub related_icpp_charge_id: ::std::option::Option<::uuid::Uuid>,
+    ///Total amount settled on the merchant's account.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_currency: ::std::option::Option<::std::string::String>,
+    /// State of the transaction.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `COMPLETED` | The transaction has completed successfully. |
+    /// | `PENDING` | The transaction is pending. |
+    /// | `REVERTED` | The transaction has been reverted. Only applicable to `Irreducible balance hold` type transactions - the hold from a previous payout is released. |
+    /// | `DECLINED` | The transaction was declined. Rare - only appears if a declined transaction affected the payout balance. |
+    /// | `FAILED` | The transaction failed. Rare - only appears if a failed transaction affected the payout balance. |
+    ///
+    /// :::note
+    /// `Irreducible balance hold` transactions can only have `PENDING` or `REVERTED` states. They never reach `COMPLETED` state because they represent a temporary hold on funds during the payout process, not an actual transfer.
+    /// :::
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub state: ::std::option::Option<ReportRunCsvPayoutState>,
+    ///Unique identifier of the submerchant associated with the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub submerchant_id: ::std::option::Option<::uuid::Uuid>,
+    ///Amount of the transaction in the transaction currency.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the settlement report for the same event. Use `order_id` to cross-reference with the payments report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_id: ::std::option::Option<::uuid::Uuid>,
+    /// Type of the transaction.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `Settlement` | Settlement of a payment into the merchant balance. |
+    /// | `Refund` | Refund entry reducing the merchant balance. |
+    /// | `External transfer money return` | Return of an external transfer entry. |
+    /// | `Topup` | Balance top-up entry. |
+    /// | `Topup Return` | Reversal of a top-up entry. |
+    /// | `Customer dispute - withdrawal` | Chargeback or dispute withdrawal from the merchant balance. |
+    /// | `Customer dispute - won` | Reversal of a previous dispute withdrawal. |
+    /// | `Transfer from linked pocket` | Transfer from a linked balance pocket. |
+    /// | `Automatic negative balance recovery` | Automatic recovery entry for a negative balance. |
+    /// | `Payout` | Payout-related ledger entry. |
+    /// | `Payout to an external account` | Transfer of payout funds to an external account. |
+    /// | `Transfer from linked pocket with FX` | Transfer from a linked pocket involving FX conversion. |
+    /// | `Payout with FX` | Payout-related entry involving FX conversion. |
+    /// | `Money reserve block` | Reserve block entry withholding funds. |
+    /// | `Money reserve unblock` | Release of previously blocked reserve funds. |
+    /// | `IC++ post-billing fee` | IC++ fee charged after billing. |
+    /// | `Fee refund` | Reversal of a previously charged fee. |
+    /// | `Unrecognised transaction` | Transaction that does not map to a more specific category. |
+    /// | `Irreducible balance hold` | Temporary hold on the irreducible balance amount during payout processing. Only `PENDING` and `REVERTED` states are possible - this transaction never reaches `COMPLETED` state because it represents a temporary hold, not an actual transfer. |
+    ///
+    /// :::note [Irreducible balance hold lifecycle]
+    /// These transactions appear in pairs across consecutive payouts:
+    ///
+    /// - A `PENDING` row at payout time represents the current hold. Its `transaction_amount` is negative (funds held).
+    /// - A `REVERTED` row at payout time represents the release of a hold placed at the previous payout. Its `transaction_amount` is positive (funds released).
+    ///
+    /// Both rows have `affected_payout_amount` set to `true` - the hold directly reduces the payout amount by the irreducible balance amount.
+    ///
+    /// If the merchant has not configured an irreducible balance, no rows of this type will appear in the report.
+    /// :::
+    #[serde(
+        rename = "type",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub type_: ::std::option::Option<ReportRunCsvPayoutType>,
+}
+impl ::std::default::Default for ReportRunCsvPayout {
+    fn default() -> Self {
+        Self {
+            affected_payout_amount: Default::default(),
+            billing_amount: Default::default(),
+            billing_currency: Default::default(),
+            completed_date: Default::default(),
+            created_date: Default::default(),
+            dispute_id: Default::default(),
+            fee_amount: Default::default(),
+            fee_currency: Default::default(),
+            location_id: Default::default(),
+            location_name: Default::default(),
+            merchant_order_reference: Default::default(),
+            order_id: Default::default(),
+            original_merchant_order_reference: Default::default(),
+            original_order_channel: Default::default(),
+            original_order_id: Default::default(),
+            original_transaction_amount: Default::default(),
+            original_transaction_currency: Default::default(),
+            original_transaction_id: Default::default(),
+            payout_affected_date: Default::default(),
+            payout_date: Default::default(),
+            payout_total_amount: Default::default(),
+            payout_transfer_reference: Default::default(),
+            related_icpp_charge_id: Default::default(),
+            settlement_amount: Default::default(),
+            settlement_currency: Default::default(),
+            state: Default::default(),
+            submerchant_id: Default::default(),
+            transaction_amount: Default::default(),
+            transaction_currency: Default::default(),
+            transaction_id: Default::default(),
+            type_: Default::default(),
+        }
+    }
+}
+/// State of the transaction.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `COMPLETED` | The transaction has completed successfully. |
+/// | `PENDING` | The transaction is pending. |
+/// | `REVERTED` | The transaction has been reverted. Only applicable to `Irreducible balance hold` type transactions - the hold from a previous payout is released. |
+/// | `DECLINED` | The transaction was declined. Rare - only appears if a declined transaction affected the payout balance. |
+/// | `FAILED` | The transaction failed. Rare - only appears if a failed transaction affected the payout balance. |
+///
+/// :::note
+/// `Irreducible balance hold` transactions can only have `PENDING` or `REVERTED` states. They never reach `COMPLETED` state because they represent a temporary hold on funds during the payout process, not an actual transfer.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "State of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `COMPLETED` | The transaction has completed successfully. |\n| `PENDING` | The transaction is pending. |\n| `REVERTED` | The transaction has been reverted. Only applicable to `Irreducible balance hold` type transactions - the hold from a previous payout is released. |\n| `DECLINED` | The transaction was declined. Rare - only appears if a declined transaction affected the payout balance. |\n| `FAILED` | The transaction failed. Rare - only appears if a failed transaction affected the payout balance. |\n\n:::note\n`Irreducible balance hold` transactions can only have `PENDING` or `REVERTED` states. They never reach `COMPLETED` state because they represent a temporary hold on funds during the payout process, not an actual transfer.\n:::",
+///  "type": "string",
+///  "enum": [
+///    "COMPLETED",
+///    "PENDING",
+///    "REVERTED",
+///    "DECLINED",
+///    "FAILED"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPayoutState {
+    #[serde(rename = "COMPLETED")]
+    Completed,
+    #[serde(rename = "PENDING")]
+    Pending,
+    #[serde(rename = "REVERTED")]
+    Reverted,
+    #[serde(rename = "DECLINED")]
+    Declined,
+    #[serde(rename = "FAILED")]
+    Failed,
+}
+impl ::std::fmt::Display for ReportRunCsvPayoutState {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Completed => f.write_str("COMPLETED"),
+            Self::Pending => f.write_str("PENDING"),
+            Self::Reverted => f.write_str("REVERTED"),
+            Self::Declined => f.write_str("DECLINED"),
+            Self::Failed => f.write_str("FAILED"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPayoutState {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "COMPLETED" => Ok(Self::Completed),
+            "PENDING" => Ok(Self::Pending),
+            "REVERTED" => Ok(Self::Reverted),
+            "DECLINED" => Ok(Self::Declined),
+            "FAILED" => Ok(Self::Failed),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPayoutState {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPayoutState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPayoutState {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Type of the transaction.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `Settlement` | Settlement of a payment into the merchant balance. |
+/// | `Refund` | Refund entry reducing the merchant balance. |
+/// | `External transfer money return` | Return of an external transfer entry. |
+/// | `Topup` | Balance top-up entry. |
+/// | `Topup Return` | Reversal of a top-up entry. |
+/// | `Customer dispute - withdrawal` | Chargeback or dispute withdrawal from the merchant balance. |
+/// | `Customer dispute - won` | Reversal of a previous dispute withdrawal. |
+/// | `Transfer from linked pocket` | Transfer from a linked balance pocket. |
+/// | `Automatic negative balance recovery` | Automatic recovery entry for a negative balance. |
+/// | `Payout` | Payout-related ledger entry. |
+/// | `Payout to an external account` | Transfer of payout funds to an external account. |
+/// | `Transfer from linked pocket with FX` | Transfer from a linked pocket involving FX conversion. |
+/// | `Payout with FX` | Payout-related entry involving FX conversion. |
+/// | `Money reserve block` | Reserve block entry withholding funds. |
+/// | `Money reserve unblock` | Release of previously blocked reserve funds. |
+/// | `IC++ post-billing fee` | IC++ fee charged after billing. |
+/// | `Fee refund` | Reversal of a previously charged fee. |
+/// | `Unrecognised transaction` | Transaction that does not map to a more specific category. |
+/// | `Irreducible balance hold` | Temporary hold on the irreducible balance amount during payout processing. Only `PENDING` and `REVERTED` states are possible - this transaction never reaches `COMPLETED` state because it represents a temporary hold, not an actual transfer. |
+///
+/// :::note [Irreducible balance hold lifecycle]
+/// These transactions appear in pairs across consecutive payouts:
+///
+/// - A `PENDING` row at payout time represents the current hold. Its `transaction_amount` is negative (funds held).
+/// - A `REVERTED` row at payout time represents the release of a hold placed at the previous payout. Its `transaction_amount` is positive (funds released).
+///
+/// Both rows have `affected_payout_amount` set to `true` - the hold directly reduces the payout amount by the irreducible balance amount.
+///
+/// If the merchant has not configured an irreducible balance, no rows of this type will appear in the report.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the transaction.\n\n| Value | Description |\n| ----- | ----------- |\n| `Settlement` | Settlement of a payment into the merchant balance. |\n| `Refund` | Refund entry reducing the merchant balance. |\n| `External transfer money return` | Return of an external transfer entry. |\n| `Topup` | Balance top-up entry. |\n| `Topup Return` | Reversal of a top-up entry. |\n| `Customer dispute - withdrawal` | Chargeback or dispute withdrawal from the merchant balance. |\n| `Customer dispute - won` | Reversal of a previous dispute withdrawal. |\n| `Transfer from linked pocket` | Transfer from a linked balance pocket. |\n| `Automatic negative balance recovery` | Automatic recovery entry for a negative balance. |\n| `Payout` | Payout-related ledger entry. |\n| `Payout to an external account` | Transfer of payout funds to an external account. |\n| `Transfer from linked pocket with FX` | Transfer from a linked pocket involving FX conversion. |\n| `Payout with FX` | Payout-related entry involving FX conversion. |\n| `Money reserve block` | Reserve block entry withholding funds. |\n| `Money reserve unblock` | Release of previously blocked reserve funds. |\n| `IC++ post-billing fee` | IC++ fee charged after billing. |\n| `Fee refund` | Reversal of a previously charged fee. |\n| `Unrecognised transaction` | Transaction that does not map to a more specific category. |\n| `Irreducible balance hold` | Temporary hold on the irreducible balance amount during payout processing. Only `PENDING` and `REVERTED` states are possible - this transaction never reaches `COMPLETED` state because it represents a temporary hold, not an actual transfer. |\n\n:::note [Irreducible balance hold lifecycle]\nThese transactions appear in pairs across consecutive payouts:\n\n- A `PENDING` row at payout time represents the current hold. Its `transaction_amount` is negative (funds held).\n- A `REVERTED` row at payout time represents the release of a hold placed at the previous payout. Its `transaction_amount` is positive (funds released).\n\nBoth rows have `affected_payout_amount` set to `true` - the hold directly reduces the payout amount by the irreducible balance amount.\n\nIf the merchant has not configured an irreducible balance, no rows of this type will appear in the report.\n:::",
+///  "type": "string",
+///  "enum": [
+///    "Settlement",
+///    "Refund",
+///    "External transfer money return",
+///    "Topup",
+///    "Topup Return",
+///    "Customer dispute - withdrawal",
+///    "Customer dispute - won",
+///    "Transfer from linked pocket",
+///    "Automatic negative balance recovery",
+///    "Payout",
+///    "Payout to an external account",
+///    "Transfer from linked pocket with FX",
+///    "Payout with FX",
+///    "Money reserve block",
+///    "Money reserve unblock",
+///    "IC++ post-billing fee",
+///    "Fee refund",
+///    "Unrecognised transaction",
+///    "Irreducible balance hold"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvPayoutType {
+    Settlement,
+    Refund,
+    #[serde(rename = "External transfer money return")]
+    ExternalTransferMoneyReturn,
+    Topup,
+    #[serde(rename = "Topup Return")]
+    TopupReturn,
+    #[serde(rename = "Customer dispute - withdrawal")]
+    CustomerDisputeWithdrawal,
+    #[serde(rename = "Customer dispute - won")]
+    CustomerDisputeWon,
+    #[serde(rename = "Transfer from linked pocket")]
+    TransferFromLinkedPocket,
+    #[serde(rename = "Automatic negative balance recovery")]
+    AutomaticNegativeBalanceRecovery,
+    Payout,
+    #[serde(rename = "Payout to an external account")]
+    PayoutToAnExternalAccount,
+    #[serde(rename = "Transfer from linked pocket with FX")]
+    TransferFromLinkedPocketWithFx,
+    #[serde(rename = "Payout with FX")]
+    PayoutWithFx,
+    #[serde(rename = "Money reserve block")]
+    MoneyReserveBlock,
+    #[serde(rename = "Money reserve unblock")]
+    MoneyReserveUnblock,
+    #[serde(rename = "IC++ post-billing fee")]
+    IcPostBillingFee,
+    #[serde(rename = "Fee refund")]
+    FeeRefund,
+    #[serde(rename = "Unrecognised transaction")]
+    UnrecognisedTransaction,
+    #[serde(rename = "Irreducible balance hold")]
+    IrreducibleBalanceHold,
+}
+impl ::std::fmt::Display for ReportRunCsvPayoutType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Settlement => f.write_str("Settlement"),
+            Self::Refund => f.write_str("Refund"),
+            Self::ExternalTransferMoneyReturn => f.write_str("External transfer money return"),
+            Self::Topup => f.write_str("Topup"),
+            Self::TopupReturn => f.write_str("Topup Return"),
+            Self::CustomerDisputeWithdrawal => f.write_str("Customer dispute - withdrawal"),
+            Self::CustomerDisputeWon => f.write_str("Customer dispute - won"),
+            Self::TransferFromLinkedPocket => f.write_str("Transfer from linked pocket"),
+            Self::AutomaticNegativeBalanceRecovery => {
+                f.write_str("Automatic negative balance recovery")
+            }
+            Self::Payout => f.write_str("Payout"),
+            Self::PayoutToAnExternalAccount => f.write_str("Payout to an external account"),
+            Self::TransferFromLinkedPocketWithFx => {
+                f.write_str("Transfer from linked pocket with FX")
+            }
+            Self::PayoutWithFx => f.write_str("Payout with FX"),
+            Self::MoneyReserveBlock => f.write_str("Money reserve block"),
+            Self::MoneyReserveUnblock => f.write_str("Money reserve unblock"),
+            Self::IcPostBillingFee => f.write_str("IC++ post-billing fee"),
+            Self::FeeRefund => f.write_str("Fee refund"),
+            Self::UnrecognisedTransaction => f.write_str("Unrecognised transaction"),
+            Self::IrreducibleBalanceHold => f.write_str("Irreducible balance hold"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvPayoutType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "Settlement" => Ok(Self::Settlement),
+            "Refund" => Ok(Self::Refund),
+            "External transfer money return" => Ok(Self::ExternalTransferMoneyReturn),
+            "Topup" => Ok(Self::Topup),
+            "Topup Return" => Ok(Self::TopupReturn),
+            "Customer dispute - withdrawal" => Ok(Self::CustomerDisputeWithdrawal),
+            "Customer dispute - won" => Ok(Self::CustomerDisputeWon),
+            "Transfer from linked pocket" => Ok(Self::TransferFromLinkedPocket),
+            "Automatic negative balance recovery" => Ok(Self::AutomaticNegativeBalanceRecovery),
+            "Payout" => Ok(Self::Payout),
+            "Payout to an external account" => Ok(Self::PayoutToAnExternalAccount),
+            "Transfer from linked pocket with FX" => Ok(Self::TransferFromLinkedPocketWithFx),
+            "Payout with FX" => Ok(Self::PayoutWithFx),
+            "Money reserve block" => Ok(Self::MoneyReserveBlock),
+            "Money reserve unblock" => Ok(Self::MoneyReserveUnblock),
+            "IC++ post-billing fee" => Ok(Self::IcPostBillingFee),
+            "Fee refund" => Ok(Self::FeeRefund),
+            "Unrecognised transaction" => Ok(Self::UnrecognisedTransaction),
+            "Irreducible balance hold" => Ok(Self::IrreducibleBalanceHold),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvPayoutType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvPayoutType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvPayoutType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// CSV output for `settlement_report`. Contains settled transactions associated with a Merchant account.
+///
+/// The first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.
+///
+/// A partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.
+///
+/// :::note
+/// The actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Csv-Settlement",
+///  "description": "CSV output for `settlement_report`. Contains settled transactions associated with a Merchant account.\n\nThe first row is a header row with column names. Subsequent rows contain transaction data, one row per transaction.\n\nA partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.\n\n:::note\nThe actual response is a raw `text/csv` string. The object schema below is a documentation convention only: OpenAPI's schema language (JSON Schema) describes JSON data shapes and has no native construct for typed CSV columns, so each property here corresponds to a CSV column header rather than a JSON field.\n:::",
+///  "type": "object",
+///  "properties": {
+///    "amount": {
+///      "description": "Total amount of the order.",
+///      "type": "number"
+///    },
+///    "browser_url": {
+///      "description": "The URL where the customer initiated the payment.",
+///      "type": "string",
+///      "format": "uri"
+///    },
+///    "completed_date": {
+///      "description": "Date and time the row's source record was completed. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the order.",
+///      "type": "string"
+///    },
+///    "customer_id": {
+///      "description": "Unique identifier of the customer related to an order.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "description": {
+///      "description": "Description of the order.",
+///      "type": "string"
+///    },
+///    "fee_amount": {
+///      "description": "Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees).",
+///      "type": "number"
+///    },
+///    "fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the total fee.",
+///      "type": "string"
+///    },
+///    "location_id": {
+///      "description": "Unique identifier of the location related to the transaction.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "merchant_order_ext_ref": {
+///      "description": "Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.",
+///      "type": "string"
+///    },
+///    "order_id": {
+///      "description": "Unique identifier of the order. An order is the top-level entity that groups one or more payment attempts against it. `order_id` is consistent across all report types and can be used to cross-reference between the payments report and the settlement or payout reports.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_order_id": {
+///      "description": "For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "payment_captured_date": {
+///      "description": "Payment capture timestamp for rows linked to a captured payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds, non-payment-related rows, or payments not captured. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payment_created_date": {
+///      "description": "Payment authorisation or creation timestamp for rows linked to a payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds and non-payment-related rows where no payment timestamp applies. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "payment_method": {
+///      "description": "Type of the payment method the customer used to pay for the order.",
+///      "type": "string"
+///    },
+///    "processing_fee_amount": {
+///      "description": "Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees.",
+///      "type": "number"
+///    },
+///    "processing_fee_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the acquiring markup fee.",
+///      "type": "string"
+///    },
+///    "settlement_amount": {
+///      "description": "Total amount settled on the merchant's account.",
+///      "type": "number"
+///    },
+///    "settlement_currency": {
+///      "description": "The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the settled amount.",
+///      "type": "string"
+///    },
+///    "started_date": {
+///      "description": "Date and time the row's source record was started. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "state": {
+///      "description": "State of the transaction.",
+///      "type": "string"
+///    },
+///    "transaction_id": {
+///      "description": "Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the payout statement report for the same event. Not the same as `payment_id` in the payments report — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the payments report.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "type": {
+///      "description": "Type of the settlement report row.\n\nA partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.\n\n| Value | Description |\n| ----- | ----------- |\n| `SETTLEMENT` | Settlement of a payment into the merchant balance. |\n| `REFUND` | Refund entry reducing the merchant balance. |\n| `CHARGEBACK` | Dispute withdrawal entry reducing the merchant balance. |\n| `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback, restoring funds to the merchant balance. |",
+///      "type": "string",
+///      "enum": [
+///        "SETTLEMENT",
+///        "REFUND",
+///        "CHARGEBACK",
+///        "CHARGEBACK_REVERSAL"
+///      ]
+///    },
+///    "updated_date": {
+///      "description": "Date and time the row's source record was last updated. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. This displayed value is separate from the report filter timeframe.",
+///      "type": "string",
+///      "format": "date-time"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCsvSettlement {
+    ///Total amount of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub amount: ::std::option::Option<f64>,
+    ///The URL where the customer initiated the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub browser_url: ::std::option::Option<::std::string::String>,
+    ///Date and time the row's source record was completed. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub completed_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the customer related to an order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub customer_id: ::std::option::Option<::uuid::Uuid>,
+    ///Description of the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub description: ::std::option::Option<::std::string::String>,
+    ///Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees).
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the total fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fee_currency: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the location related to the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub location_id: ::std::option::Option<::uuid::Uuid>,
+    ///Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_order_ext_ref: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the order. An order is the top-level entity that groups one or more payment attempts against it. `order_id` is consistent across all report types and can be used to cross-reference between the payments report and the settlement or payout reports.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub order_id: ::std::option::Option<::uuid::Uuid>,
+    ///For refunds and chargebacks, the order ID of the original payment that this transaction reverses. Refunds and chargebacks create their own order in the system, so `order_id` refers to the refund or chargeback order while `original_order_id` points back to the original payment's order. For settlement transactions, matches `order_id`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_order_id: ::std::option::Option<::uuid::Uuid>,
+    ///Payment capture timestamp for rows linked to a captured payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds, non-payment-related rows, or payments not captured. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_captured_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Payment authorisation or creation timestamp for rows linked to a payment, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) UTC date-time format. Empty for refunds and non-payment-related rows where no payment timestamp applies. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_created_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///Type of the payment method the customer used to pay for the order.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub payment_method: ::std::option::Option<::std::string::String>,
+    ///Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub processing_fee_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the acquiring markup fee.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub processing_fee_currency: ::std::option::Option<::std::string::String>,
+    ///Total amount settled on the merchant's account.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_amount: ::std::option::Option<f64>,
+    ///The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the settled amount.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settlement_currency: ::std::option::Option<::std::string::String>,
+    ///Date and time the row's source record was started. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub started_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+    ///State of the transaction.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub state: ::std::option::Option<::std::string::String>,
+    ///Unique identifier of the ledger transaction in the core settlement system. Matches `transaction_id` in the payout statement report for the same event. Not the same as `payment_id` in the payments report — a payment and its resulting ledger transaction have different UUIDs. Use `order_id` to cross-reference with the payments report.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_id: ::std::option::Option<::uuid::Uuid>,
+    /// Type of the settlement report row.
+    ///
+    /// A partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.
+    ///
+    /// | Value | Description |
+    /// | ----- | ----------- |
+    /// | `SETTLEMENT` | Settlement of a payment into the merchant balance. |
+    /// | `REFUND` | Refund entry reducing the merchant balance. |
+    /// | `CHARGEBACK` | Dispute withdrawal entry reducing the merchant balance. |
+    /// | `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback, restoring funds to the merchant balance. |
+    #[serde(
+        rename = "type",
+        default,
+        skip_serializing_if = "::std::option::Option::is_none"
+    )]
+    pub type_: ::std::option::Option<ReportRunCsvSettlementType>,
+    ///Date and time the row's source record was last updated. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. This displayed value is separate from the report filter timeframe.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub updated_date: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+}
+impl ::std::default::Default for ReportRunCsvSettlement {
+    fn default() -> Self {
+        Self {
+            amount: Default::default(),
+            browser_url: Default::default(),
+            completed_date: Default::default(),
+            currency: Default::default(),
+            customer_id: Default::default(),
+            description: Default::default(),
+            fee_amount: Default::default(),
+            fee_currency: Default::default(),
+            location_id: Default::default(),
+            merchant_order_ext_ref: Default::default(),
+            order_id: Default::default(),
+            original_order_id: Default::default(),
+            payment_captured_date: Default::default(),
+            payment_created_date: Default::default(),
+            payment_method: Default::default(),
+            processing_fee_amount: Default::default(),
+            processing_fee_currency: Default::default(),
+            settlement_amount: Default::default(),
+            settlement_currency: Default::default(),
+            started_date: Default::default(),
+            state: Default::default(),
+            transaction_id: Default::default(),
+            type_: Default::default(),
+            updated_date: Default::default(),
+        }
+    }
+}
+/// Type of the settlement report row.
+///
+/// A partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `SETTLEMENT` | Settlement of a payment into the merchant balance. |
+/// | `REFUND` | Refund entry reducing the merchant balance. |
+/// | `CHARGEBACK` | Dispute withdrawal entry reducing the merchant balance. |
+/// | `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback, restoring funds to the merchant balance. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Type of the settlement report row.\n\nA partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows instead of a dedicated type.\n\n| Value | Description |\n| ----- | ----------- |\n| `SETTLEMENT` | Settlement of a payment into the merchant balance. |\n| `REFUND` | Refund entry reducing the merchant balance. |\n| `CHARGEBACK` | Dispute withdrawal entry reducing the merchant balance. |\n| `CHARGEBACK_REVERSAL` | Reversal of a previous chargeback, restoring funds to the merchant balance. |",
+///  "type": "string",
+///  "enum": [
+///    "SETTLEMENT",
+///    "REFUND",
+///    "CHARGEBACK",
+///    "CHARGEBACK_REVERSAL"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunCsvSettlementType {
+    #[serde(rename = "SETTLEMENT")]
+    Settlement,
+    #[serde(rename = "REFUND")]
+    Refund,
+    #[serde(rename = "CHARGEBACK")]
+    Chargeback,
+    #[serde(rename = "CHARGEBACK_REVERSAL")]
+    ChargebackReversal,
+}
+impl ::std::fmt::Display for ReportRunCsvSettlementType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Settlement => f.write_str("SETTLEMENT"),
+            Self::Refund => f.write_str("REFUND"),
+            Self::Chargeback => f.write_str("CHARGEBACK"),
+            Self::ChargebackReversal => f.write_str("CHARGEBACK_REVERSAL"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunCsvSettlementType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "SETTLEMENT" => Ok(Self::Settlement),
+            "REFUND" => Ok(Self::Refund),
+            "CHARGEBACK" => Ok(Self::Chargeback),
+            "CHARGEBACK_REVERSAL" => Ok(Self::ChargebackReversal),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunCsvSettlementType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCsvSettlementType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCsvSettlementType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 /// Select transactions with specific currencies to include in the report. Provide [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.
 ///
 /// :::info
@@ -19261,6 +22924,7 @@ impl ::std::fmt::Display for RelatedOrderId {
 ///
 /// ```json
 ///{
+///  "title": "Report-Run-Currency",
 ///  "description": "Select transactions with specific currencies to include in the report. Provide [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case.\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
 ///  "type": "string",
 ///  "maxLength": 3,
@@ -19328,106 +22992,260 @@ impl<'de> ::serde::Deserialize<'de> for ReportRunCurrency {
             })
     }
 }
-///A custom report contains all the query information for generating reports of selected transactions associated with a Merchant account.
+///Further options to customise the report.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Custom report",
-///  "description": "A custom report contains all the query information for generating reports of selected transactions associated with a Merchant account.",
+///  "title": "Report-Run-Custom-Options",
+///  "description": "Further options to customise the report.",
 ///  "type": "object",
-///  "required": [
-///    "filter",
-///    "format",
-///    "type"
-///  ],
 ///  "properties": {
-///    "filter": {
-///      "$ref": "#/components/schemas/Report-Run-Filter"
+///    "columns": {
+///      "description": "Names of the columns to include in the report.\n\nIf not specified, all available columns are included. An empty array returns an error.\n\nTo include custom order metadata, use `metadata.*` with the attribute name, for example `metadata.my_attribute`.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `transaction_id` | Unique identifier of the ledger transaction. Matches `transaction_id` in the settlement and payout reports. Use `order_id` to cross-reference with the payments report. |\n  | `related_transaction_id` | For refund and chargeback transactions, the ledger transaction ID of the original payment. Corresponds to `original_transaction_id` in the payout report. |\n  | `transaction_description` | Description of the transaction. |\n  | `payout_id` | Unique identifier of the payout that this transaction contributed to. |\n  | `dispute_id` | Unique identifier of the dispute associated with this transaction, if applicable. |\n  | `account_id` | Unique identifier of the merchant account. |\n  | `account_balance` | Account balance at the time of the transaction. |\n  | `order_id` | Unique identifier of the order. Use to cross-reference with the payments or payout reports. |\n  | `original_order_id` | For refunds and chargebacks, the order ID of the original payment. For settlement transactions, matches `order_id`. |\n  | `original_order_ext_ref` | Merchant's order identifier of the original order for external reference. |\n  | `order_description` | Description of the order. |\n  | `order_channel` | Channel through which the order was created. |\n  | `order_customer_note` | Note added by the customer at the time of the order. |\n  | `order_tip_amount` | Tip amount set at the order level. |\n  | `order_created_by` | Identifier of the user who created the order. |\n  | `payment_initiated_by` | Identifier of who initiated the payment. |\n  | `order_line_items` | Line items included in the order, if any. |\n  | `payout_reference` | Reference of the payout transfer associated with the transaction. |\n  | `invoice_reference` | Invoice reference associated with the order, if any. |\n  | `started_date` | Start timestamp shown on the row. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. Separate from the report filter timeframe. |\n  | `created_date` | Date and time the order was created. |\n  | `updated_date` | Last update timestamp shown on the row. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. Separate from the report filter timeframe. |\n  | `completed_date` | Completion timestamp shown on the row. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. Separate from the report filter timeframe. |\n  | `payment_created_date` | Payment authorisation or creation timestamp for rows linked to a payment. Empty for refunds and non-payment-related rows where no payment timestamp applies. This is returned data, not the report filter key. |\n  | `payment_captured_date` | Payment capture timestamp for rows linked to a captured payment. Empty for refunds, non-payment-related rows, or payments not captured. This is returned data, not the report filter key. |\n  | `type` | Category of the reported transaction row, indicating what kind of balance-affecting event the row represents. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `legacy_type` | Legacy type value for backwards compatibility. |\n  | `state` | State of the transaction. |\n  | `description` | Description of the transaction. |\n  | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |\n  | `customer_id` | Unique identifier of the customer. |\n  | `amount` | Total amount of the order. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order. |\n  | `settlement_amount` | Total amount settled on the merchant's account. |\n  | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |\n  | `exchange_rate` | Exchange rate applied if currency conversion occurred. |\n  | `refunded_amount` | Amount refunded for the order. |\n  | `statement_descriptor` | Statement descriptor shown on the customer's bank statement. |\n  | `tip_amount` | Tip amount included in the transaction. |\n  | `terminal_hardware_id` | Identifier of the card reader hardware used, for in-person payments. |\n  | `customer_name` | Name of the customer. |\n  | `customer_email` | Email address of the customer. |\n  | `customer_card_number` | Masked card number used for the payment. |\n  | `customer_card_brand` | Card brand used for the payment. Derived from BIN data. Example values: `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`. |\n  | `customer_card_type` | Card funding type of the card used for the payment, for example debit, credit, prepaid, deferred debit, or charge. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `customer_card_category` | Card commercial category. Values: `consumer` (personal card) and `commercial` (business or corporate card). |\n  | `payment_method` | Payment method the customer used to pay for the order. |\n  | `fee_amount` | Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees). |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee. |\n  | `processing_fee_amount` | Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees. |\n  | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee. |\n  | `fx_fee_amount` | Foreign exchange fee amount, if applicable. |\n  | `fx_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the FX fee. |\n  | `browser_url` | The URL where the customer initiated the payment. |\n  | `beneficiary_name` | Name of the beneficiary, for bank transfer payments. |\n  | `beneficiary_account_number` | Account number of the beneficiary, for bank transfer payments. |\n  | `location_id` | Unique identifier of the location related to the transaction. |\n  | `location_name` | Name of the location related to the transaction. |\n  | `surcharge_amount` | Surcharge amount applied to the transaction. Omitted when no surcharge applies. |\n  | `order_surcharge_amount` | Surcharge amount set at the order level. |\n  | `order_custom_field_name` | Name of a custom field set on the order. |\n  | `order_custom_field_value` | Value of a custom field set on the order. |\n  | `offline_payment_state` | State of an offline payment, if applicable. |\n  | `order_authorisation_type` | Authorisation type of the order, for example `FULL` or `PRE_AUTH`. |\n  | `metadata.*` | Custom order metadata. Replace `*` with the attribute name, for example `metadata.my_attribute`. |",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "transaction_id",
+///          "related_transaction_id",
+///          "transaction_description",
+///          "payout_id",
+///          "dispute_id",
+///          "account_id",
+///          "account_balance",
+///          "order_id",
+///          "original_order_id",
+///          "original_order_ext_ref",
+///          "order_description",
+///          "order_channel",
+///          "order_customer_note",
+///          "order_tip_amount",
+///          "order_created_by",
+///          "payment_initiated_by",
+///          "order_line_items",
+///          "payout_reference",
+///          "invoice_reference",
+///          "started_date",
+///          "created_date",
+///          "updated_date",
+///          "completed_date",
+///          "payment_created_date",
+///          "payment_captured_date",
+///          "type",
+///          "legacy_type",
+///          "state",
+///          "description",
+///          "merchant_order_ext_ref",
+///          "customer_id",
+///          "amount",
+///          "currency",
+///          "settlement_amount",
+///          "settlement_currency",
+///          "exchange_rate",
+///          "refunded_amount",
+///          "statement_descriptor",
+///          "tip_amount",
+///          "terminal_hardware_id",
+///          "customer_name",
+///          "customer_email",
+///          "customer_card_number",
+///          "customer_card_brand",
+///          "customer_card_type",
+///          "customer_card_category",
+///          "payment_method",
+///          "fee_amount",
+///          "fee_currency",
+///          "processing_fee_amount",
+///          "processing_fee_currency",
+///          "fx_fee_amount",
+///          "fx_fee_currency",
+///          "browser_url",
+///          "beneficiary_name",
+///          "beneficiary_account_number",
+///          "location_id",
+///          "location_name",
+///          "surcharge_amount",
+///          "order_surcharge_amount",
+///          "order_custom_field_name",
+///          "order_custom_field_value",
+///          "offline_payment_state",
+///          "order_authorisation_type",
+///          "metadata.*"
+///        ]
+///      }
 ///    },
-///    "format": {
-///      "$ref": "#/components/schemas/Report-Run-Format"
-///    },
-///    "options": {
-///      "$ref": "#/components/schemas/Report-Run-Options"
-///    },
-///    "type": {
-///      "$ref": "#/components/schemas/Report-Run-Type"
+///    "timezone": {
+///      "$ref": "#/components/schemas/Report-Run-Timezone"
 ///    }
 ///  }
 ///}
 /// ```text
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct ReportRunCustomReport {
-    pub filter: ReportRunFilter,
-    pub format: ReportRunFormat,
+pub struct ReportRunCustomOptions {
+    /// Names of the columns to include in the report.
+    ///
+    /// If not specified, all available columns are included. An empty array returns an error.
+    ///
+    /// To include custom order metadata, use `metadata.*` with the attribute name, for example `metadata.my_attribute`.
+    ///
+    /// Available columns:
+    ///
+    ///   | Column name | Description |
+    ///   | ----------- | ----------- |
+    ///   | `transaction_id` | Unique identifier of the ledger transaction. Matches `transaction_id` in the settlement and payout reports. Use `order_id` to cross-reference with the payments report. |
+    ///   | `related_transaction_id` | For refund and chargeback transactions, the ledger transaction ID of the original payment. Corresponds to `original_transaction_id` in the payout report. |
+    ///   | `transaction_description` | Description of the transaction. |
+    ///   | `payout_id` | Unique identifier of the payout that this transaction contributed to. |
+    ///   | `dispute_id` | Unique identifier of the dispute associated with this transaction, if applicable. |
+    ///   | `account_id` | Unique identifier of the merchant account. |
+    ///   | `account_balance` | Account balance at the time of the transaction. |
+    ///   | `order_id` | Unique identifier of the order. Use to cross-reference with the payments or payout reports. |
+    ///   | `original_order_id` | For refunds and chargebacks, the order ID of the original payment. For settlement transactions, matches `order_id`. |
+    ///   | `original_order_ext_ref` | Merchant's order identifier of the original order for external reference. |
+    ///   | `order_description` | Description of the order. |
+    ///   | `order_channel` | Channel through which the order was created. |
+    ///   | `order_customer_note` | Note added by the customer at the time of the order. |
+    ///   | `order_tip_amount` | Tip amount set at the order level. |
+    ///   | `order_created_by` | Identifier of the user who created the order. |
+    ///   | `payment_initiated_by` | Identifier of who initiated the payment. |
+    ///   | `order_line_items` | Line items included in the order, if any. |
+    ///   | `payout_reference` | Reference of the payout transfer associated with the transaction. |
+    ///   | `invoice_reference` | Invoice reference associated with the order, if any. |
+    ///   | `started_date` | Start timestamp shown on the row. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. Separate from the report filter timeframe. |
+    ///   | `created_date` | Date and time the order was created. |
+    ///   | `updated_date` | Last update timestamp shown on the row. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. Separate from the report filter timeframe. |
+    ///   | `completed_date` | Completion timestamp shown on the row. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. Separate from the report filter timeframe. |
+    ///   | `payment_created_date` | Payment authorisation or creation timestamp for rows linked to a payment. Empty for refunds and non-payment-related rows where no payment timestamp applies. This is returned data, not the report filter key. |
+    ///   | `payment_captured_date` | Payment capture timestamp for rows linked to a captured payment. Empty for refunds, non-payment-related rows, or payments not captured. This is returned data, not the report filter key. |
+    ///   | `type` | Category of the reported transaction row, indicating what kind of balance-affecting event the row represents. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
+    ///   | `legacy_type` | Legacy type value for backwards compatibility. |
+    ///   | `state` | State of the transaction. |
+    ///   | `description` | Description of the transaction. |
+    ///   | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |
+    ///   | `customer_id` | Unique identifier of the customer. |
+    ///   | `amount` | Total amount of the order. |
+    ///   | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order. |
+    ///   | `settlement_amount` | Total amount settled on the merchant's account. |
+    ///   | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |
+    ///   | `exchange_rate` | Exchange rate applied if currency conversion occurred. |
+    ///   | `refunded_amount` | Amount refunded for the order. |
+    ///   | `statement_descriptor` | Statement descriptor shown on the customer's bank statement. |
+    ///   | `tip_amount` | Tip amount included in the transaction. |
+    ///   | `terminal_hardware_id` | Identifier of the card reader hardware used, for in-person payments. |
+    ///   | `customer_name` | Name of the customer. |
+    ///   | `customer_email` | Email address of the customer. |
+    ///   | `customer_card_number` | Masked card number used for the payment. |
+    ///   | `customer_card_brand` | Card brand used for the payment. Derived from BIN data. Example values: `VISA`, `MASTERCARD`, `MASTERCARD_DEBIT`, `MAESTRO`, `AMEX`, `DINERS`, `DISCOVER`, `JCB`. |
+    ///   | `customer_card_type` | Card funding type of the card used for the payment, for example debit, credit, prepaid, deferred debit, or charge. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
+    ///   | `customer_card_category` | Card commercial category. Values: `consumer` (personal card) and `commercial` (business or corporate card). |
+    ///   | `payment_method` | Payment method the customer used to pay for the order. |
+    ///   | `fee_amount` | Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees). |
+    ///   | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee. |
+    ///   | `processing_fee_amount` | Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees. |
+    ///   | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee. |
+    ///   | `fx_fee_amount` | Foreign exchange fee amount, if applicable. |
+    ///   | `fx_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the FX fee. |
+    ///   | `browser_url` | The URL where the customer initiated the payment. |
+    ///   | `beneficiary_name` | Name of the beneficiary, for bank transfer payments. |
+    ///   | `beneficiary_account_number` | Account number of the beneficiary, for bank transfer payments. |
+    ///   | `location_id` | Unique identifier of the location related to the transaction. |
+    ///   | `location_name` | Name of the location related to the transaction. |
+    ///   | `surcharge_amount` | Surcharge amount applied to the transaction. Omitted when no surcharge applies. |
+    ///   | `order_surcharge_amount` | Surcharge amount set at the order level. |
+    ///   | `order_custom_field_name` | Name of a custom field set on the order. |
+    ///   | `order_custom_field_value` | Value of a custom field set on the order. |
+    ///   | `offline_payment_state` | State of an offline payment, if applicable. |
+    ///   | `order_authorisation_type` | Authorisation type of the order, for example `FULL` or `PRE_AUTH`. |
+    ///   | `metadata.*` | Custom order metadata. Replace `*` with the attribute name, for example `metadata.my_attribute`. |
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub columns: ::std::vec::Vec<ReportRunCustomOptionsColumnsItem>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub options: ::std::option::Option<ReportRunOptions>,
-    #[serde(rename = "type")]
-    pub type_: ReportRunType,
+    pub timezone: ::std::option::Option<ReportRunTimezone>,
 }
-///The `ReportRunDetails` object contains all information associated with a specific report run, identified by the `report_run_id`.
+impl ::std::default::Default for ReportRunCustomOptions {
+    fn default() -> Self {
+        Self {
+            columns: Default::default(),
+            timezone: Default::default(),
+        }
+    }
+}
+///`ReportRunCustomOptionsColumnsItem`
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "ReportRunDetails",
-///  "description": "The `ReportRunDetails` object contains all information associated with a specific report run, identified by the `report_run_id`.",
-///  "type": "object",
-///  "required": [
-///    "report_run_id",
-///    "status"
-///  ],
-///  "properties": {
-///    "file_url": {
-///      "description": "Use this link to download report file. Not available, until `status` is `completed`.",
-///      "type": "string"
-///    },
-///    "report_run_id": {
-///      "description": "Unique ID used for accessing report details. Use this to check report generation status.",
-///      "type": "string",
-///      "format": "uuid"
-///    },
-///    "status": {
-///      "description": "Current status of the report run.",
-///      "type": "string",
-///      "enum": [
-///        "processing",
-///        "completed",
-///        "failed",
-///        "expired"
-///      ]
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct ReportRunDetails {
-    ///Use this link to download report file. Not available, until `status` is `completed`.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub file_url: ::std::option::Option<::std::string::String>,
-    ///Unique ID used for accessing report details. Use this to check report generation status.
-    pub report_run_id: ::uuid::Uuid,
-    ///Current status of the report run.
-    pub status: ReportRunDetailsStatus,
-}
-///Current status of the report run.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Current status of the report run.",
 ///  "type": "string",
 ///  "enum": [
-///    "processing",
-///    "completed",
-///    "failed",
-///    "expired"
+///    "transaction_id",
+///    "related_transaction_id",
+///    "transaction_description",
+///    "payout_id",
+///    "dispute_id",
+///    "account_id",
+///    "account_balance",
+///    "order_id",
+///    "original_order_id",
+///    "original_order_ext_ref",
+///    "order_description",
+///    "order_channel",
+///    "order_customer_note",
+///    "order_tip_amount",
+///    "order_created_by",
+///    "payment_initiated_by",
+///    "order_line_items",
+///    "payout_reference",
+///    "invoice_reference",
+///    "started_date",
+///    "created_date",
+///    "updated_date",
+///    "completed_date",
+///    "payment_created_date",
+///    "payment_captured_date",
+///    "type",
+///    "legacy_type",
+///    "state",
+///    "description",
+///    "merchant_order_ext_ref",
+///    "customer_id",
+///    "amount",
+///    "currency",
+///    "settlement_amount",
+///    "settlement_currency",
+///    "exchange_rate",
+///    "refunded_amount",
+///    "statement_descriptor",
+///    "tip_amount",
+///    "terminal_hardware_id",
+///    "customer_name",
+///    "customer_email",
+///    "customer_card_number",
+///    "customer_card_brand",
+///    "customer_card_type",
+///    "customer_card_category",
+///    "payment_method",
+///    "fee_amount",
+///    "fee_currency",
+///    "processing_fee_amount",
+///    "processing_fee_currency",
+///    "fx_fee_amount",
+///    "fx_fee_currency",
+///    "browser_url",
+///    "beneficiary_name",
+///    "beneficiary_account_number",
+///    "location_id",
+///    "location_name",
+///    "surcharge_amount",
+///    "order_surcharge_amount",
+///    "order_custom_field_name",
+///    "order_custom_field_value",
+///    "offline_payment_state",
+///    "order_authorisation_type",
+///    "metadata.*"
 ///  ]
 ///}
 /// ```text
@@ -19444,45 +23262,289 @@ pub struct ReportRunDetails {
     PartialEq,
     PartialOrd,
 )]
-pub enum ReportRunDetailsStatus {
-    #[serde(rename = "processing")]
-    Processing,
-    #[serde(rename = "completed")]
-    Completed,
-    #[serde(rename = "failed")]
-    Failed,
-    #[serde(rename = "expired")]
-    Expired,
+pub enum ReportRunCustomOptionsColumnsItem {
+    #[serde(rename = "transaction_id")]
+    TransactionId,
+    #[serde(rename = "related_transaction_id")]
+    RelatedTransactionId,
+    #[serde(rename = "transaction_description")]
+    TransactionDescription,
+    #[serde(rename = "payout_id")]
+    PayoutId,
+    #[serde(rename = "dispute_id")]
+    DisputeId,
+    #[serde(rename = "account_id")]
+    AccountId,
+    #[serde(rename = "account_balance")]
+    AccountBalance,
+    #[serde(rename = "order_id")]
+    OrderId,
+    #[serde(rename = "original_order_id")]
+    OriginalOrderId,
+    #[serde(rename = "original_order_ext_ref")]
+    OriginalOrderExtRef,
+    #[serde(rename = "order_description")]
+    OrderDescription,
+    #[serde(rename = "order_channel")]
+    OrderChannel,
+    #[serde(rename = "order_customer_note")]
+    OrderCustomerNote,
+    #[serde(rename = "order_tip_amount")]
+    OrderTipAmount,
+    #[serde(rename = "order_created_by")]
+    OrderCreatedBy,
+    #[serde(rename = "payment_initiated_by")]
+    PaymentInitiatedBy,
+    #[serde(rename = "order_line_items")]
+    OrderLineItems,
+    #[serde(rename = "payout_reference")]
+    PayoutReference,
+    #[serde(rename = "invoice_reference")]
+    InvoiceReference,
+    #[serde(rename = "started_date")]
+    StartedDate,
+    #[serde(rename = "created_date")]
+    CreatedDate,
+    #[serde(rename = "updated_date")]
+    UpdatedDate,
+    #[serde(rename = "completed_date")]
+    CompletedDate,
+    #[serde(rename = "payment_created_date")]
+    PaymentCreatedDate,
+    #[serde(rename = "payment_captured_date")]
+    PaymentCapturedDate,
+    #[serde(rename = "type")]
+    Type,
+    #[serde(rename = "legacy_type")]
+    LegacyType,
+    #[serde(rename = "state")]
+    State,
+    #[serde(rename = "description")]
+    Description,
+    #[serde(rename = "merchant_order_ext_ref")]
+    MerchantOrderExtRef,
+    #[serde(rename = "customer_id")]
+    CustomerId,
+    #[serde(rename = "amount")]
+    Amount,
+    #[serde(rename = "currency")]
+    Currency,
+    #[serde(rename = "settlement_amount")]
+    SettlementAmount,
+    #[serde(rename = "settlement_currency")]
+    SettlementCurrency,
+    #[serde(rename = "exchange_rate")]
+    ExchangeRate,
+    #[serde(rename = "refunded_amount")]
+    RefundedAmount,
+    #[serde(rename = "statement_descriptor")]
+    StatementDescriptor,
+    #[serde(rename = "tip_amount")]
+    TipAmount,
+    #[serde(rename = "terminal_hardware_id")]
+    TerminalHardwareId,
+    #[serde(rename = "customer_name")]
+    CustomerName,
+    #[serde(rename = "customer_email")]
+    CustomerEmail,
+    #[serde(rename = "customer_card_number")]
+    CustomerCardNumber,
+    #[serde(rename = "customer_card_brand")]
+    CustomerCardBrand,
+    #[serde(rename = "customer_card_type")]
+    CustomerCardType,
+    #[serde(rename = "customer_card_category")]
+    CustomerCardCategory,
+    #[serde(rename = "payment_method")]
+    PaymentMethod,
+    #[serde(rename = "fee_amount")]
+    FeeAmount,
+    #[serde(rename = "fee_currency")]
+    FeeCurrency,
+    #[serde(rename = "processing_fee_amount")]
+    ProcessingFeeAmount,
+    #[serde(rename = "processing_fee_currency")]
+    ProcessingFeeCurrency,
+    #[serde(rename = "fx_fee_amount")]
+    FxFeeAmount,
+    #[serde(rename = "fx_fee_currency")]
+    FxFeeCurrency,
+    #[serde(rename = "browser_url")]
+    BrowserUrl,
+    #[serde(rename = "beneficiary_name")]
+    BeneficiaryName,
+    #[serde(rename = "beneficiary_account_number")]
+    BeneficiaryAccountNumber,
+    #[serde(rename = "location_id")]
+    LocationId,
+    #[serde(rename = "location_name")]
+    LocationName,
+    #[serde(rename = "surcharge_amount")]
+    SurchargeAmount,
+    #[serde(rename = "order_surcharge_amount")]
+    OrderSurchargeAmount,
+    #[serde(rename = "order_custom_field_name")]
+    OrderCustomFieldName,
+    #[serde(rename = "order_custom_field_value")]
+    OrderCustomFieldValue,
+    #[serde(rename = "offline_payment_state")]
+    OfflinePaymentState,
+    #[serde(rename = "order_authorisation_type")]
+    OrderAuthorisationType,
+    #[serde(rename = "metadata.*")]
+    Metadata,
 }
-impl ::std::fmt::Display for ReportRunDetailsStatus {
+impl ::std::fmt::Display for ReportRunCustomOptionsColumnsItem {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
-            Self::Processing => f.write_str("processing"),
-            Self::Completed => f.write_str("completed"),
-            Self::Failed => f.write_str("failed"),
-            Self::Expired => f.write_str("expired"),
+            Self::TransactionId => f.write_str("transaction_id"),
+            Self::RelatedTransactionId => f.write_str("related_transaction_id"),
+            Self::TransactionDescription => f.write_str("transaction_description"),
+            Self::PayoutId => f.write_str("payout_id"),
+            Self::DisputeId => f.write_str("dispute_id"),
+            Self::AccountId => f.write_str("account_id"),
+            Self::AccountBalance => f.write_str("account_balance"),
+            Self::OrderId => f.write_str("order_id"),
+            Self::OriginalOrderId => f.write_str("original_order_id"),
+            Self::OriginalOrderExtRef => f.write_str("original_order_ext_ref"),
+            Self::OrderDescription => f.write_str("order_description"),
+            Self::OrderChannel => f.write_str("order_channel"),
+            Self::OrderCustomerNote => f.write_str("order_customer_note"),
+            Self::OrderTipAmount => f.write_str("order_tip_amount"),
+            Self::OrderCreatedBy => f.write_str("order_created_by"),
+            Self::PaymentInitiatedBy => f.write_str("payment_initiated_by"),
+            Self::OrderLineItems => f.write_str("order_line_items"),
+            Self::PayoutReference => f.write_str("payout_reference"),
+            Self::InvoiceReference => f.write_str("invoice_reference"),
+            Self::StartedDate => f.write_str("started_date"),
+            Self::CreatedDate => f.write_str("created_date"),
+            Self::UpdatedDate => f.write_str("updated_date"),
+            Self::CompletedDate => f.write_str("completed_date"),
+            Self::PaymentCreatedDate => f.write_str("payment_created_date"),
+            Self::PaymentCapturedDate => f.write_str("payment_captured_date"),
+            Self::Type => f.write_str("type"),
+            Self::LegacyType => f.write_str("legacy_type"),
+            Self::State => f.write_str("state"),
+            Self::Description => f.write_str("description"),
+            Self::MerchantOrderExtRef => f.write_str("merchant_order_ext_ref"),
+            Self::CustomerId => f.write_str("customer_id"),
+            Self::Amount => f.write_str("amount"),
+            Self::Currency => f.write_str("currency"),
+            Self::SettlementAmount => f.write_str("settlement_amount"),
+            Self::SettlementCurrency => f.write_str("settlement_currency"),
+            Self::ExchangeRate => f.write_str("exchange_rate"),
+            Self::RefundedAmount => f.write_str("refunded_amount"),
+            Self::StatementDescriptor => f.write_str("statement_descriptor"),
+            Self::TipAmount => f.write_str("tip_amount"),
+            Self::TerminalHardwareId => f.write_str("terminal_hardware_id"),
+            Self::CustomerName => f.write_str("customer_name"),
+            Self::CustomerEmail => f.write_str("customer_email"),
+            Self::CustomerCardNumber => f.write_str("customer_card_number"),
+            Self::CustomerCardBrand => f.write_str("customer_card_brand"),
+            Self::CustomerCardType => f.write_str("customer_card_type"),
+            Self::CustomerCardCategory => f.write_str("customer_card_category"),
+            Self::PaymentMethod => f.write_str("payment_method"),
+            Self::FeeAmount => f.write_str("fee_amount"),
+            Self::FeeCurrency => f.write_str("fee_currency"),
+            Self::ProcessingFeeAmount => f.write_str("processing_fee_amount"),
+            Self::ProcessingFeeCurrency => f.write_str("processing_fee_currency"),
+            Self::FxFeeAmount => f.write_str("fx_fee_amount"),
+            Self::FxFeeCurrency => f.write_str("fx_fee_currency"),
+            Self::BrowserUrl => f.write_str("browser_url"),
+            Self::BeneficiaryName => f.write_str("beneficiary_name"),
+            Self::BeneficiaryAccountNumber => f.write_str("beneficiary_account_number"),
+            Self::LocationId => f.write_str("location_id"),
+            Self::LocationName => f.write_str("location_name"),
+            Self::SurchargeAmount => f.write_str("surcharge_amount"),
+            Self::OrderSurchargeAmount => f.write_str("order_surcharge_amount"),
+            Self::OrderCustomFieldName => f.write_str("order_custom_field_name"),
+            Self::OrderCustomFieldValue => f.write_str("order_custom_field_value"),
+            Self::OfflinePaymentState => f.write_str("offline_payment_state"),
+            Self::OrderAuthorisationType => f.write_str("order_authorisation_type"),
+            Self::Metadata => f.write_str("metadata.*"),
         }
     }
 }
-impl ::std::str::FromStr for ReportRunDetailsStatus {
+impl ::std::str::FromStr for ReportRunCustomOptionsColumnsItem {
     type Err = self::error::ConversionError;
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         match value {
-            "processing" => Ok(Self::Processing),
-            "completed" => Ok(Self::Completed),
-            "failed" => Ok(Self::Failed),
-            "expired" => Ok(Self::Expired),
+            "transaction_id" => Ok(Self::TransactionId),
+            "related_transaction_id" => Ok(Self::RelatedTransactionId),
+            "transaction_description" => Ok(Self::TransactionDescription),
+            "payout_id" => Ok(Self::PayoutId),
+            "dispute_id" => Ok(Self::DisputeId),
+            "account_id" => Ok(Self::AccountId),
+            "account_balance" => Ok(Self::AccountBalance),
+            "order_id" => Ok(Self::OrderId),
+            "original_order_id" => Ok(Self::OriginalOrderId),
+            "original_order_ext_ref" => Ok(Self::OriginalOrderExtRef),
+            "order_description" => Ok(Self::OrderDescription),
+            "order_channel" => Ok(Self::OrderChannel),
+            "order_customer_note" => Ok(Self::OrderCustomerNote),
+            "order_tip_amount" => Ok(Self::OrderTipAmount),
+            "order_created_by" => Ok(Self::OrderCreatedBy),
+            "payment_initiated_by" => Ok(Self::PaymentInitiatedBy),
+            "order_line_items" => Ok(Self::OrderLineItems),
+            "payout_reference" => Ok(Self::PayoutReference),
+            "invoice_reference" => Ok(Self::InvoiceReference),
+            "started_date" => Ok(Self::StartedDate),
+            "created_date" => Ok(Self::CreatedDate),
+            "updated_date" => Ok(Self::UpdatedDate),
+            "completed_date" => Ok(Self::CompletedDate),
+            "payment_created_date" => Ok(Self::PaymentCreatedDate),
+            "payment_captured_date" => Ok(Self::PaymentCapturedDate),
+            "type" => Ok(Self::Type),
+            "legacy_type" => Ok(Self::LegacyType),
+            "state" => Ok(Self::State),
+            "description" => Ok(Self::Description),
+            "merchant_order_ext_ref" => Ok(Self::MerchantOrderExtRef),
+            "customer_id" => Ok(Self::CustomerId),
+            "amount" => Ok(Self::Amount),
+            "currency" => Ok(Self::Currency),
+            "settlement_amount" => Ok(Self::SettlementAmount),
+            "settlement_currency" => Ok(Self::SettlementCurrency),
+            "exchange_rate" => Ok(Self::ExchangeRate),
+            "refunded_amount" => Ok(Self::RefundedAmount),
+            "statement_descriptor" => Ok(Self::StatementDescriptor),
+            "tip_amount" => Ok(Self::TipAmount),
+            "terminal_hardware_id" => Ok(Self::TerminalHardwareId),
+            "customer_name" => Ok(Self::CustomerName),
+            "customer_email" => Ok(Self::CustomerEmail),
+            "customer_card_number" => Ok(Self::CustomerCardNumber),
+            "customer_card_brand" => Ok(Self::CustomerCardBrand),
+            "customer_card_type" => Ok(Self::CustomerCardType),
+            "customer_card_category" => Ok(Self::CustomerCardCategory),
+            "payment_method" => Ok(Self::PaymentMethod),
+            "fee_amount" => Ok(Self::FeeAmount),
+            "fee_currency" => Ok(Self::FeeCurrency),
+            "processing_fee_amount" => Ok(Self::ProcessingFeeAmount),
+            "processing_fee_currency" => Ok(Self::ProcessingFeeCurrency),
+            "fx_fee_amount" => Ok(Self::FxFeeAmount),
+            "fx_fee_currency" => Ok(Self::FxFeeCurrency),
+            "browser_url" => Ok(Self::BrowserUrl),
+            "beneficiary_name" => Ok(Self::BeneficiaryName),
+            "beneficiary_account_number" => Ok(Self::BeneficiaryAccountNumber),
+            "location_id" => Ok(Self::LocationId),
+            "location_name" => Ok(Self::LocationName),
+            "surcharge_amount" => Ok(Self::SurchargeAmount),
+            "order_surcharge_amount" => Ok(Self::OrderSurchargeAmount),
+            "order_custom_field_name" => Ok(Self::OrderCustomFieldName),
+            "order_custom_field_value" => Ok(Self::OrderCustomFieldValue),
+            "offline_payment_state" => Ok(Self::OfflinePaymentState),
+            "order_authorisation_type" => Ok(Self::OrderAuthorisationType),
+            "metadata.*" => Ok(Self::Metadata),
             _ => Err("invalid value".into()),
         }
     }
 }
-impl ::std::convert::TryFrom<&str> for ReportRunDetailsStatus {
+impl ::std::convert::TryFrom<&str> for ReportRunCustomOptionsColumnsItem {
     type Error = self::error::ConversionError;
     fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<&::std::string::String> for ReportRunDetailsStatus {
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunCustomOptionsColumnsItem {
     type Error = self::error::ConversionError;
     fn try_from(
         value: &::std::string::String,
@@ -19490,7 +23552,7 @@ impl ::std::convert::TryFrom<&::std::string::String> for ReportRunDetailsStatus 
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<::std::string::String> for ReportRunDetailsStatus {
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunCustomOptionsColumnsItem {
     type Error = self::error::ConversionError;
     fn try_from(
         value: ::std::string::String,
@@ -19498,7 +23560,54 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunDetailsStatus {
         value.parse()
     }
 }
+///A custom report contains all the query information for generating reports of selected transactions associated with a Merchant account.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Custom-Report",
+///  "description": "A custom report contains all the query information for generating reports of selected transactions associated with a Merchant account.",
+///  "type": "object",
+///  "required": [
+///    "filter",
+///    "format",
+///    "type"
+///  ],
+///  "properties": {
+///    "filter": {
+///      "$ref": "#/components/schemas/Report-Run-Filter"
+///    },
+///    "format": {
+///      "$ref": "#/components/schemas/Report-Run-Format"
+///    },
+///    "options": {
+///      "$ref": "#/components/schemas/Report-Run-Custom-Options"
+///    },
+///    "type": {
+///      "$ref": "#/components/schemas/Report-Run-Type"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunCustomReport {
+    pub filter: ReportRunFilter,
+    pub format: ReportRunFormat,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub options: ::std::option::Option<ReportRunCustomOptions>,
+    #[serde(rename = "type")]
+    pub type_: ReportRunType,
+}
 /// Select transactions by state to be included in the report.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `completed` | Include transactions that reached their final successful state. |
+/// | `processing` | Include transactions that are still being processed. |
+/// | `cancelled` | Include transactions that were cancelled before final completion. |
+/// | `reverted` | Include transactions that were reversed after initial creation. |
 ///
 /// If not provided, only `completed` transactions will be included in the report.
 ///
@@ -19506,7 +23615,8 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunDetailsStatus {
 ///
 /// ```json
 ///{
-///  "description": "Select transactions by state to be included in the report.\n\nIf not provided, only `completed` transactions will be included in the report.",
+///  "title": "Report-Run-Entity-States",
+///  "description": "Select transactions by state to be included in the report.\n\n| Value | Description |\n| ----- | ----------- |\n| `completed` | Include transactions that reached their final successful state. |\n| `processing` | Include transactions that are still being processed. |\n| `cancelled` | Include transactions that were cancelled before final completion. |\n| `reverted` | Include transactions that were reversed after initial creation. |\n\nIf not provided, only `completed` transactions will be included in the report.",
 ///  "type": "array",
 ///  "items": {
 ///    "type": "string",
@@ -19621,13 +23731,24 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunEntityStatesIte
         value.parse()
     }
 }
-///Select transactions by type to be included in the report.
+/// Select source entity families to be included in the report.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `payment` | Include rows originating from payment settlement activity. |
+/// | `refund` | Include rows originating from refund activity. |
+/// | `dispute` | Include rows originating from dispute and chargeback activity. |
+///
+/// :::note
+/// These values are filter input categories. They do not map 1:1 to the CSV `type` output column. For example, a settlement report filtered with `payment`, `refund`, and `dispute` can still return CSV `type` values such as `SETTLEMENT`, `REFUND`, `CHARGEBACK`, and `CHARGEBACK_REVERSAL`.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Select transactions by type to be included in the report.",
+///  "title": "Report-Run-Entity-Types",
+///  "description": "Select source entity families to be included in the report.\n\n| Value | Description |\n| ----- | ----------- |\n| `payment` | Include rows originating from payment settlement activity. |\n| `refund` | Include rows originating from refund activity. |\n| `dispute` | Include rows originating from dispute and chargeback activity. |\n\n:::note\nThese values are filter input categories. They do not map 1:1 to the CSV `type` output column. For example, a settlement report filtered with `payment`, `refund`, and `dispute` can still return CSV `type` values such as `SETTLEMENT`, `REFUND`, `CHARGEBACK`, and `CHARGEBACK_REVERSAL`.\n:::",
 ///  "type": "array",
 ///  "items": {
 ///    "type": "string",
@@ -19736,55 +23857,18 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunEntityTypesItem
         value.parse()
     }
 }
-///`ReportRunError`
+/// Filtering parameters to be applied to the report.
+///
+/// :::note
+/// For `settlement_report` and `custom_report`, `from` and `to` are evaluated against the transaction `created_date`, not the original payment-start timeframe or the `payment_created_date` and `payment_captured_date` columns.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Report run error",
-///  "type": "object",
-///  "required": [
-///    "code",
-///    "message",
-///    "timestamp"
-///  ],
-///  "properties": {
-///    "code": {
-///      "description": "An identifier that can be used to determine what went wrong.\n\nError codes are not globally unique, but uniqueness is guaranteed within\nendpoints.",
-///      "type": "string"
-///    },
-///    "message": {
-///      "description": "Some human readable text describing what went wrong.",
-///      "type": "string"
-///    },
-///    "timestamp": {
-///      "description": "The date and time the error happened.",
-///      "type": "integer"
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct ReportRunError {
-    /// An identifier that can be used to determine what went wrong.
-    ///
-    /// Error codes are not globally unique, but uniqueness is guaranteed within
-    /// endpoints.
-    pub code: ::std::string::String,
-    ///Some human readable text describing what went wrong.
-    pub message: ::std::string::String,
-    ///The date and time the error happened.
-    pub timestamp: i64,
-}
-///Filtering parameters to be applied to the report.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Filtering parameters to be applied to the report.",
+///  "title": "Report-Run-Filter",
+///  "description": "Filtering parameters to be applied to the report.\n\n:::note\nFor `settlement_report` and `custom_report`, `from` and `to` are evaluated against the transaction `created_date`, not the original payment-start timeframe or the `payment_created_date` and `payment_captured_date` columns.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "from",
@@ -19832,6 +23916,7 @@ pub struct ReportRunFilter {
 ///
 /// ```json
 ///{
+///  "title": "Report-Run-Format",
 ///  "description": "Format of the generated report file.",
 ///  "type": "string",
 ///  "enum": [
@@ -19894,17 +23979,18 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunFormat {
         value.parse()
     }
 }
-/// This parameter specifies the start boundary for filtering transaction data in the report based on an order's `payments.created_at` parameter. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all transactions created on or after this timestamp.
+/// This parameter specifies the start boundary for filtering report data. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all matching records on or after this timestamp.
 ///
-/// Combined with the `to` parameter, this determines the report's timeframe, including all transactions between the two values.
+/// Combined with the `to` parameter, this determines the report's timeframe, including all matching records between the two values.
 ///
-/// For example, by setting the `from` parameter to `2021-01-01T00:00:00Z`, the report will include transactions created from the first second of January 1, 2021, UTC, and onwards.
+/// For example, by setting the `from` parameter to `2021-01-01T00:00:00Z`, the report will include matching records from the first second of January 1, 2021, UTC, and onwards.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "This parameter specifies the start boundary for filtering transaction data in the report based on an order's `payments.created_at` parameter. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all transactions created on or after this timestamp.\n\nCombined with the `to` parameter, this determines the report's timeframe, including all transactions between the two values. \n\nFor example, by setting the `from` parameter to `2021-01-01T00:00:00Z`, the report will include transactions created from the first second of January 1, 2021, UTC, and onwards.",
+///  "title": "Report-Run-From",
+///  "description": "This parameter specifies the start boundary for filtering report data. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all matching records on or after this timestamp.\n\nCombined with the `to` parameter, this determines the report's timeframe, including all matching records between the two values.\n\nFor example, by setting the `from` parameter to `2021-01-01T00:00:00Z`, the report will include matching records from the first second of January 1, 2021, UTC, and onwards.",
 ///  "type": "string",
 ///  "format": "date-time"
 ///}
@@ -19958,6 +24044,7 @@ impl ::std::fmt::Display for ReportRunFrom {
 ///
 /// ```json
 ///{
+///  "title": "Report-Run-Icpp-Filter",
 ///  "description": "Filtering parameters to be applied to the report.",
 ///  "type": "object",
 ///  "required": [
@@ -19975,13 +24062,257 @@ impl ::std::fmt::Display for ReportRunFrom {
 pub struct ReportRunIcppFilter {
     pub icpp_charge_id: IcppChargeId,
 }
+///Further options to customise the report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Icpp-Options",
+///  "description": "Further options to customise the report.",
+///  "type": "object",
+///  "properties": {
+///    "columns": {
+///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `id` | Unique identifier of the payment. |\n  | `created_at` | Date and time the payment was created. |\n  | `operation` | IC++ transaction type. Values: `SALE` (payment sale), `REFUND` (refund), and `DISPUTE` (dispute-related transaction). |\n  | `amount` | Transaction amount. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction. |\n  | `settlement_amount` | Amount settled on the merchant's account. |\n  | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |\n  | `payment_method` | Payment method used for the transaction. Returns `REVOLUT_PAY` for Revolut Pay payments, or the card scheme name for card payments. |\n  | `card_scheme` | Card BIN scheme. |\n  | `card_funding` | Card funding type, for example: `DEBIT` or `PREPAID`. |\n  | `order_description` | Description of the order. |\n  | `order_merchant_external_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |\n  | `original_operation_id` | Unique identifier of the related original transaction. |\n  | `acquiring_fee_amount` | IC++ acquiring markup fee component. |\n  | `card_interchange_fee_amount` | Interchange fee component. Omitted for Revolut Pay transactions. |\n  | `card_scheme_fee_amount` | Card scheme fee component. Omitted for Revolut Pay transactions. |\n  | `card_type` | Card commercial category. Values: `COMMERCIAL` (business or corporate card) and `CONSUMER` (personal card). |\n  | `order_channel` | Channel through which the order was created. |\n  | `card_country` | Country of the card, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. |",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "id",
+///          "created_at",
+///          "operation",
+///          "amount",
+///          "currency",
+///          "settlement_amount",
+///          "settlement_currency",
+///          "payment_method",
+///          "card_scheme",
+///          "card_funding",
+///          "order_description",
+///          "order_merchant_external_ref",
+///          "original_operation_id",
+///          "acquiring_fee_amount",
+///          "card_interchange_fee_amount",
+///          "card_scheme_fee_amount",
+///          "card_type",
+///          "order_channel",
+///          "card_country"
+///        ]
+///      }
+///    },
+///    "timezone": {
+///      "$ref": "#/components/schemas/Report-Run-Timezone"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunIcppOptions {
+    /// Names of the columns to be included in the report.
+    ///
+    /// If the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.
+    ///
+    /// Available columns:
+    ///
+    ///   | Column name | Description |
+    ///   | ----------- | ----------- |
+    ///   | `id` | Unique identifier of the payment. |
+    ///   | `created_at` | Date and time the payment was created. |
+    ///   | `operation` | IC++ transaction type. Values: `SALE` (payment sale), `REFUND` (refund), and `DISPUTE` (dispute-related transaction). |
+    ///   | `amount` | Transaction amount. |
+    ///   | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction. |
+    ///   | `settlement_amount` | Amount settled on the merchant's account. |
+    ///   | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |
+    ///   | `payment_method` | Payment method used for the transaction. Returns `REVOLUT_PAY` for Revolut Pay payments, or the card scheme name for card payments. |
+    ///   | `card_scheme` | Card BIN scheme. |
+    ///   | `card_funding` | Card funding type, for example: `DEBIT` or `PREPAID`. |
+    ///   | `order_description` | Description of the order. |
+    ///   | `order_merchant_external_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |
+    ///   | `original_operation_id` | Unique identifier of the related original transaction. |
+    ///   | `acquiring_fee_amount` | IC++ acquiring markup fee component. |
+    ///   | `card_interchange_fee_amount` | Interchange fee component. Omitted for Revolut Pay transactions. |
+    ///   | `card_scheme_fee_amount` | Card scheme fee component. Omitted for Revolut Pay transactions. |
+    ///   | `card_type` | Card commercial category. Values: `COMMERCIAL` (business or corporate card) and `CONSUMER` (personal card). |
+    ///   | `order_channel` | Channel through which the order was created. |
+    ///   | `card_country` | Country of the card, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. |
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub columns: ::std::vec::Vec<ReportRunIcppOptionsColumnsItem>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub timezone: ::std::option::Option<ReportRunTimezone>,
+}
+impl ::std::default::Default for ReportRunIcppOptions {
+    fn default() -> Self {
+        Self {
+            columns: Default::default(),
+            timezone: Default::default(),
+        }
+    }
+}
+///`ReportRunIcppOptionsColumnsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "id",
+///    "created_at",
+///    "operation",
+///    "amount",
+///    "currency",
+///    "settlement_amount",
+///    "settlement_currency",
+///    "payment_method",
+///    "card_scheme",
+///    "card_funding",
+///    "order_description",
+///    "order_merchant_external_ref",
+///    "original_operation_id",
+///    "acquiring_fee_amount",
+///    "card_interchange_fee_amount",
+///    "card_scheme_fee_amount",
+///    "card_type",
+///    "order_channel",
+///    "card_country"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunIcppOptionsColumnsItem {
+    #[serde(rename = "id")]
+    Id,
+    #[serde(rename = "created_at")]
+    CreatedAt,
+    #[serde(rename = "operation")]
+    Operation,
+    #[serde(rename = "amount")]
+    Amount,
+    #[serde(rename = "currency")]
+    Currency,
+    #[serde(rename = "settlement_amount")]
+    SettlementAmount,
+    #[serde(rename = "settlement_currency")]
+    SettlementCurrency,
+    #[serde(rename = "payment_method")]
+    PaymentMethod,
+    #[serde(rename = "card_scheme")]
+    CardScheme,
+    #[serde(rename = "card_funding")]
+    CardFunding,
+    #[serde(rename = "order_description")]
+    OrderDescription,
+    #[serde(rename = "order_merchant_external_ref")]
+    OrderMerchantExternalRef,
+    #[serde(rename = "original_operation_id")]
+    OriginalOperationId,
+    #[serde(rename = "acquiring_fee_amount")]
+    AcquiringFeeAmount,
+    #[serde(rename = "card_interchange_fee_amount")]
+    CardInterchangeFeeAmount,
+    #[serde(rename = "card_scheme_fee_amount")]
+    CardSchemeFeeAmount,
+    #[serde(rename = "card_type")]
+    CardType,
+    #[serde(rename = "order_channel")]
+    OrderChannel,
+    #[serde(rename = "card_country")]
+    CardCountry,
+}
+impl ::std::fmt::Display for ReportRunIcppOptionsColumnsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Id => f.write_str("id"),
+            Self::CreatedAt => f.write_str("created_at"),
+            Self::Operation => f.write_str("operation"),
+            Self::Amount => f.write_str("amount"),
+            Self::Currency => f.write_str("currency"),
+            Self::SettlementAmount => f.write_str("settlement_amount"),
+            Self::SettlementCurrency => f.write_str("settlement_currency"),
+            Self::PaymentMethod => f.write_str("payment_method"),
+            Self::CardScheme => f.write_str("card_scheme"),
+            Self::CardFunding => f.write_str("card_funding"),
+            Self::OrderDescription => f.write_str("order_description"),
+            Self::OrderMerchantExternalRef => f.write_str("order_merchant_external_ref"),
+            Self::OriginalOperationId => f.write_str("original_operation_id"),
+            Self::AcquiringFeeAmount => f.write_str("acquiring_fee_amount"),
+            Self::CardInterchangeFeeAmount => f.write_str("card_interchange_fee_amount"),
+            Self::CardSchemeFeeAmount => f.write_str("card_scheme_fee_amount"),
+            Self::CardType => f.write_str("card_type"),
+            Self::OrderChannel => f.write_str("order_channel"),
+            Self::CardCountry => f.write_str("card_country"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunIcppOptionsColumnsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "id" => Ok(Self::Id),
+            "created_at" => Ok(Self::CreatedAt),
+            "operation" => Ok(Self::Operation),
+            "amount" => Ok(Self::Amount),
+            "currency" => Ok(Self::Currency),
+            "settlement_amount" => Ok(Self::SettlementAmount),
+            "settlement_currency" => Ok(Self::SettlementCurrency),
+            "payment_method" => Ok(Self::PaymentMethod),
+            "card_scheme" => Ok(Self::CardScheme),
+            "card_funding" => Ok(Self::CardFunding),
+            "order_description" => Ok(Self::OrderDescription),
+            "order_merchant_external_ref" => Ok(Self::OrderMerchantExternalRef),
+            "original_operation_id" => Ok(Self::OriginalOperationId),
+            "acquiring_fee_amount" => Ok(Self::AcquiringFeeAmount),
+            "card_interchange_fee_amount" => Ok(Self::CardInterchangeFeeAmount),
+            "card_scheme_fee_amount" => Ok(Self::CardSchemeFeeAmount),
+            "card_type" => Ok(Self::CardType),
+            "order_channel" => Ok(Self::OrderChannel),
+            "card_country" => Ok(Self::CardCountry),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunIcppOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunIcppOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunIcppOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 ///A IC++ fee breakdown report contains all the query information for generating reports of fees for each IC++ transaction related to a payout.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "IC++ fee breakdown report",
+///  "title": "Report-Run-Icpp-Report",
 ///  "description": "A IC++ fee breakdown report contains all the query information for generating reports of fees for each IC++ transaction related to a payout.",
 ///  "type": "object",
 ///  "required": [
@@ -19997,7 +24328,7 @@ pub struct ReportRunIcppFilter {
 ///      "$ref": "#/components/schemas/Report-Run-Format"
 ///    },
 ///    "options": {
-///      "$ref": "#/components/schemas/Report-Run-Options"
+///      "$ref": "#/components/schemas/Report-Run-Icpp-Options"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Report-Run-Type"
@@ -20011,21 +24342,22 @@ pub struct ReportRunIcppReport {
     pub filter: ReportRunIcppFilter,
     pub format: ReportRunFormat,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub options: ::std::option::Option<ReportRunOptions>,
+    pub options: ::std::option::Option<ReportRunIcppOptions>,
     #[serde(rename = "type")]
     pub type_: ReportRunType,
 }
 /// Select transactions by location ID to be included in the report.
 ///
 /// :::info
-/// For more information, see: [Locations](https://developer.revolut.com/docs/merchant/locations).
+/// For more information, see: [Locations](https://developer.revolut.com/docs/api/merchant#tag-locations).
 /// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Select transactions by location ID to be included in the report.\n\n:::info\nFor more information, see: [Locations](https://developer.revolut.com/docs/merchant/locations).\n:::        ",
+///  "title": "Report-Run-Location-Id",
+///  "description": "Select transactions by location ID to be included in the report.\n\n:::info\nFor more information, see: [Locations](https://developer.revolut.com/docs/api/merchant#tag-locations).\n:::        ",
 ///  "type": "string",
 ///  "format": "uuid"
 ///}
@@ -20073,81 +24405,14 @@ impl ::std::fmt::Display for ReportRunLocationId {
         self.0.fmt(f)
     }
 }
-///Further options to customize the report.
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "description": "Further options to customize the report.",
-///  "type": "object",
-///  "properties": {
-///    "columns": {
-///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nIf you created orders using the `metadata` object, you can include them in the report by adding them with `metadata.` prefix. For example: `metadata.custom_attribute`.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `transaction_id` | Unique identifier of the transaction related to an order. |\n  | `order_id` | Unique identifier of the order. |\n  | `started_date` | Date and time the transaction was created. |\n  | `updated_date` | Date and time the transaction was last updated. |\n  | `completed_date` | Date and time the transaction was completed. |\n  | `type` | Type of the order. |\n  | `state` | State of the order. |\n  | `description` | Description of the order. |\n  | `merchant_order_ext_ref` | Merchant's order identifier for external reference. |\n  | `customer_id` | Unique identifier of the customer related to an order. |\n  | `amount` | Total amount of the order. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the order. |\n  | `settlement_amount` | Total amount settled on the merchant's account. |\n  | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the settled amount. |\n  | `fee_amount` | Total amount of extra fees applied to the order. |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of extra fees. |\n  | `processing_fee_amount` | Total amount of processing fees applied to the order. |\n  | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of processing fees. |\n  | `payment_method` | Type of the payment method the customer used to pay for the order. |\n  | `browser_url` | The URL where the customer initiated the payment. |\n  | `related_icpp_charge_id` | Unique identifier of the IC++ charge related to the transaction. **This column is only available in the `payout_statement_report`.** |\n  | `location_id` | Unique identifier of the location related to the transaction. **This column is only available in `settlement_report` and `custom_report`.** |",
-///      "type": "array",
-///      "items": {
-///        "type": "string"
-///      }
-///    },
-///    "timezone": {
-///      "description": "Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report. \n\nHas no effect on `from` or `to` parameters.",
-///      "type": "string"
-///    }
-///  }
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-pub struct ReportRunOptions {
-    /// Names of the columns to be included in the report.
-    ///
-    /// If the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.
-    ///
-    /// If you created orders using the `metadata` object, you can include them in the report by adding them with `metadata.` prefix. For example: `metadata.custom_attribute`.
-    ///
-    /// Available columns:
-    ///
-    ///   | Column name | Description |
-    ///   | ----------- | ----------- |
-    ///   | `transaction_id` | Unique identifier of the transaction related to an order. |
-    ///   | `order_id` | Unique identifier of the order. |
-    ///   | `started_date` | Date and time the transaction was created. |
-    ///   | `updated_date` | Date and time the transaction was last updated. |
-    ///   | `completed_date` | Date and time the transaction was completed. |
-    ///   | `type` | Type of the order. |
-    ///   | `state` | State of the order. |
-    ///   | `description` | Description of the order. |
-    ///   | `merchant_order_ext_ref` | Merchant's order identifier for external reference. |
-    ///   | `customer_id` | Unique identifier of the customer related to an order. |
-    ///   | `amount` | Total amount of the order. |
-    ///   | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the order. |
-    ///   | `settlement_amount` | Total amount settled on the merchant's account. |
-    ///   | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of the settled amount. |
-    ///   | `fee_amount` | Total amount of extra fees applied to the order. |
-    ///   | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of extra fees. |
-    ///   | `processing_fee_amount` | Total amount of processing fees applied to the order. |
-    ///   | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code that represents the currency of processing fees. |
-    ///   | `payment_method` | Type of the payment method the customer used to pay for the order. |
-    ///   | `browser_url` | The URL where the customer initiated the payment. |
-    ///   | `related_icpp_charge_id` | Unique identifier of the IC++ charge related to the transaction. **This column is only available in the `payout_statement_report`.** |
-    ///   | `location_id` | Unique identifier of the location related to the transaction. **This column is only available in `settlement_report` and `custom_report`.** |
-    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub columns: ::std::vec::Vec<::std::string::String>,
-    /// Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report.
-    ///
-    /// Has no effect on `from` or `to` parameters.
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub timezone: ::std::option::Option<::std::string::String>,
-}
-impl ::std::default::Default for ReportRunOptions {
-    fn default() -> Self {
-        Self {
-            columns: Default::default(),
-            timezone: Default::default(),
-        }
-    }
-}
 /// Select payments by state to be included in the report.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `completed` | Include payments that completed successfully. |
+/// | `failed` | Include payments that failed during processing. |
+/// | `declined` | Include payments rejected by the issuer or payment flow. |
+/// | `cancelled` | Include payments cancelled before completion. |
 ///
 /// If not provided, payments in all states will be included in the report.
 ///
@@ -20155,7 +24420,8 @@ impl ::std::default::Default for ReportRunOptions {
 ///
 /// ```json
 ///{
-///  "description": "Select payments by state to be included in the report.\n\nIf not provided, payments in all states will be included in the report.",
+///  "title": "Report-Run-Payments-Entity-States",
+///  "description": "Select payments by state to be included in the report.\n\n| Value | Description |\n| ----- | ----------- |\n| `completed` | Include payments that completed successfully. |\n| `failed` | Include payments that failed during processing. |\n| `declined` | Include payments rejected by the issuer or payment flow. |\n| `cancelled` | Include payments cancelled before completion. |\n\nIf not provided, payments in all states will be included in the report.",
 ///  "type": "array",
 ///  "items": {
 ///    "type": "string",
@@ -20274,13 +24540,18 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunPaymentsEntityS
         value.parse()
     }
 }
-///Filtering parameters to be applied to the report.
+/// Filtering parameters to be applied to the report.
+///
+/// :::note
+/// For `payments_report`, `from` and `to` are evaluated against the payment `created_date`. The `captured_date` column is returned data and does not change the filter key.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Filtering parameters to be applied to the report.",
+///  "title": "Report-Run-Payments-Filter",
+///  "description": "Filtering parameters to be applied to the report.\n\n:::note\nFor `payments_report`, `from` and `to` are evaluated against the payment `created_date`. The `captured_date` column is returned data and does not change the filter key.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "from",
@@ -20307,25 +24578,53 @@ pub struct ReportRunPaymentsFilter {
     pub from: ReportRunFrom,
     pub to: ReportRunTo,
 }
-///Further options to customize the report.
+///Further options to customise the report.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Further options to customize the report.",
+///  "title": "Report-Run-Payments-Options",
+///  "description": "Further options to customise the report.",
 ///  "type": "object",
 ///  "properties": {
 ///    "columns": {
-///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `payment_id` | Unique identifier of the payment. |\n  | `type` | Type of the payment, for example: `PAYMENT` or `REFUND`. |\n  | `description` | Description of the payment. |\n  | `original_payment_id` | For refunds, the unique identifier of the original payment. |\n  | `order_id` | Unique identifier of the order associated with the payment. |\n  | `state` | State of the payment, for example: `COMPLETED`, `FAILED`, or `DECLINED`. |\n  | `reason` | Reason for a failed or declined payment, for example: `Insufficient Funds`. |\n  | `amount` | Total amount of the payment. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the payment. |\n  | `surcharge_amount` | Surcharge amount applied to the payment, if any. |\n  | `tip_amount` | Tip amount included in the payment, if any. |\n  | `refunded_amount` | Amount refunded for the payment. |\n  | `created_date` | Date and time the payment was created. |\n  | `merchant_order_ext_ref` | Merchant's order identifier for external reference. |\n  | `payment_method` | Payment method used, for example: `CARD` or `PAY_WITH_REVOLUT`. |\n  | `location_id` | Unique identifier of the location where the payment was made. |\n  | `customer_id` | Unique identifier of the customer. |\n  | `customer_card_number` | Masked card number used for the payment. |\n  | `customer_card_country` | Country of the card used for the payment, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. |\n  | `customer_card_brand` | Card brand used for the payment, for example: `VISA` or `MASTERCARD_DEBIT`. |\n  | `customer_card_type` | Card funding type, for example: `DEBIT` or `PREPAID`. |\n  | `customer_card_category` | Card category, for example: `consumer` or `business`. |\n  | `customer_email` | Email address of the customer. |\n  | `fee_amount` | Total fee amount charged for the payment. |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. |",
+///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `payment_id` | Unique identifier of the payment. |\n  | `type` | Category of the payment row, indicating whether the row represents a payment attempt or a refund. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `description` | Description of the payment. |\n  | `original_payment_id` | For refunds, the unique identifier of the original payment. |\n  | `order_id` | Unique identifier of the order associated with the payment. |\n  | `state` | Lifecycle state of the payment. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `reason` | Reason for a failed or declined payment, for example: `Insufficient Funds`. |\n  | `amount` | Total amount of the payment. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the payment. |\n  | `surcharge_amount` | Surcharge amount applied to the payment, if any. |\n  | `tip_amount` | Tip amount included in the payment, if any. |\n  | `refunded_amount` | Amount refunded for the payment. |\n  | `created_date` | Date and time the payment was created. |\n  | `captured_date` | Date and time the payment was captured. Empty when the payment has not been captured. |\n  | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |\n  | `payment_method` | Payment method used, for example: `CARD` or `PAY_WITH_REVOLUT`. |\n  | `location_id` | Unique identifier of the location where the payment was made. |\n  | `customer_id` | Unique identifier of the customer. |\n  | `customer_card_number` | Masked card number used for the payment. |\n  | `customer_card_country` | Country of the card used for the payment, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. |\n  | `customer_card_brand` | Card brand used for the payment, for example: `VISA` or `MASTERCARD_DEBIT`. |\n  | `customer_card_type` | Card funding type of the card used for the payment. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `customer_card_category` | Card commercial category. Values: `consumer` (personal card) and `commercial` (business or corporate card). |\n  | `customer_email` | Email address of the customer. |\n  | `fee_amount` | Total fee amount charged for the payment. |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. |",
 ///      "type": "array",
 ///      "items": {
-///        "type": "string"
+///        "type": "string",
+///        "enum": [
+///          "payment_id",
+///          "type",
+///          "description",
+///          "original_payment_id",
+///          "order_id",
+///          "state",
+///          "reason",
+///          "amount",
+///          "currency",
+///          "surcharge_amount",
+///          "tip_amount",
+///          "refunded_amount",
+///          "created_date",
+///          "captured_date",
+///          "merchant_order_ext_ref",
+///          "payment_method",
+///          "location_id",
+///          "customer_id",
+///          "customer_card_number",
+///          "customer_card_country",
+///          "customer_card_brand",
+///          "customer_card_type",
+///          "customer_card_category",
+///          "customer_email",
+///          "fee_amount",
+///          "fee_currency"
+///        ]
 ///      }
 ///    },
 ///    "timezone": {
-///      "description": "Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report.\n\nHas no effect on `from` or `to` parameters.",
-///      "type": "string"
+///      "$ref": "#/components/schemas/Report-Run-Timezone"
 ///    }
 ///  }
 ///}
@@ -20342,11 +24641,11 @@ pub struct ReportRunPaymentsOptions {
     ///   | Column name | Description |
     ///   | ----------- | ----------- |
     ///   | `payment_id` | Unique identifier of the payment. |
-    ///   | `type` | Type of the payment, for example: `PAYMENT` or `REFUND`. |
+    ///   | `type` | Category of the payment row, indicating whether the row represents a payment attempt or a refund. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
     ///   | `description` | Description of the payment. |
     ///   | `original_payment_id` | For refunds, the unique identifier of the original payment. |
     ///   | `order_id` | Unique identifier of the order associated with the payment. |
-    ///   | `state` | State of the payment, for example: `COMPLETED`, `FAILED`, or `DECLINED`. |
+    ///   | `state` | Lifecycle state of the payment. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
     ///   | `reason` | Reason for a failed or declined payment, for example: `Insufficient Funds`. |
     ///   | `amount` | Total amount of the payment. |
     ///   | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the payment. |
@@ -20354,25 +24653,23 @@ pub struct ReportRunPaymentsOptions {
     ///   | `tip_amount` | Tip amount included in the payment, if any. |
     ///   | `refunded_amount` | Amount refunded for the payment. |
     ///   | `created_date` | Date and time the payment was created. |
-    ///   | `merchant_order_ext_ref` | Merchant's order identifier for external reference. |
+    ///   | `captured_date` | Date and time the payment was captured. Empty when the payment has not been captured. |
+    ///   | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |
     ///   | `payment_method` | Payment method used, for example: `CARD` or `PAY_WITH_REVOLUT`. |
     ///   | `location_id` | Unique identifier of the location where the payment was made. |
     ///   | `customer_id` | Unique identifier of the customer. |
     ///   | `customer_card_number` | Masked card number used for the payment. |
     ///   | `customer_card_country` | Country of the card used for the payment, as an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code. |
     ///   | `customer_card_brand` | Card brand used for the payment, for example: `VISA` or `MASTERCARD_DEBIT`. |
-    ///   | `customer_card_type` | Card funding type, for example: `DEBIT` or `PREPAID`. |
-    ///   | `customer_card_category` | Card category, for example: `consumer` or `business`. |
+    ///   | `customer_card_type` | Card funding type of the card used for the payment. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
+    ///   | `customer_card_category` | Card commercial category. Values: `consumer` (personal card) and `commercial` (business or corporate card). |
     ///   | `customer_email` | Email address of the customer. |
     ///   | `fee_amount` | Total fee amount charged for the payment. |
     ///   | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. |
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub columns: ::std::vec::Vec<::std::string::String>,
-    /// Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report.
-    ///
-    /// Has no effect on `from` or `to` parameters.
+    pub columns: ::std::vec::Vec<ReportRunPaymentsOptionsColumnsItem>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub timezone: ::std::option::Option<::std::string::String>,
+    pub timezone: ::std::option::Option<ReportRunTimezone>,
 }
 impl ::std::default::Default for ReportRunPaymentsOptions {
     fn default() -> Self {
@@ -20382,13 +24679,205 @@ impl ::std::default::Default for ReportRunPaymentsOptions {
         }
     }
 }
+///`ReportRunPaymentsOptionsColumnsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "payment_id",
+///    "type",
+///    "description",
+///    "original_payment_id",
+///    "order_id",
+///    "state",
+///    "reason",
+///    "amount",
+///    "currency",
+///    "surcharge_amount",
+///    "tip_amount",
+///    "refunded_amount",
+///    "created_date",
+///    "captured_date",
+///    "merchant_order_ext_ref",
+///    "payment_method",
+///    "location_id",
+///    "customer_id",
+///    "customer_card_number",
+///    "customer_card_country",
+///    "customer_card_brand",
+///    "customer_card_type",
+///    "customer_card_category",
+///    "customer_email",
+///    "fee_amount",
+///    "fee_currency"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunPaymentsOptionsColumnsItem {
+    #[serde(rename = "payment_id")]
+    PaymentId,
+    #[serde(rename = "type")]
+    Type,
+    #[serde(rename = "description")]
+    Description,
+    #[serde(rename = "original_payment_id")]
+    OriginalPaymentId,
+    #[serde(rename = "order_id")]
+    OrderId,
+    #[serde(rename = "state")]
+    State,
+    #[serde(rename = "reason")]
+    Reason,
+    #[serde(rename = "amount")]
+    Amount,
+    #[serde(rename = "currency")]
+    Currency,
+    #[serde(rename = "surcharge_amount")]
+    SurchargeAmount,
+    #[serde(rename = "tip_amount")]
+    TipAmount,
+    #[serde(rename = "refunded_amount")]
+    RefundedAmount,
+    #[serde(rename = "created_date")]
+    CreatedDate,
+    #[serde(rename = "captured_date")]
+    CapturedDate,
+    #[serde(rename = "merchant_order_ext_ref")]
+    MerchantOrderExtRef,
+    #[serde(rename = "payment_method")]
+    PaymentMethod,
+    #[serde(rename = "location_id")]
+    LocationId,
+    #[serde(rename = "customer_id")]
+    CustomerId,
+    #[serde(rename = "customer_card_number")]
+    CustomerCardNumber,
+    #[serde(rename = "customer_card_country")]
+    CustomerCardCountry,
+    #[serde(rename = "customer_card_brand")]
+    CustomerCardBrand,
+    #[serde(rename = "customer_card_type")]
+    CustomerCardType,
+    #[serde(rename = "customer_card_category")]
+    CustomerCardCategory,
+    #[serde(rename = "customer_email")]
+    CustomerEmail,
+    #[serde(rename = "fee_amount")]
+    FeeAmount,
+    #[serde(rename = "fee_currency")]
+    FeeCurrency,
+}
+impl ::std::fmt::Display for ReportRunPaymentsOptionsColumnsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::PaymentId => f.write_str("payment_id"),
+            Self::Type => f.write_str("type"),
+            Self::Description => f.write_str("description"),
+            Self::OriginalPaymentId => f.write_str("original_payment_id"),
+            Self::OrderId => f.write_str("order_id"),
+            Self::State => f.write_str("state"),
+            Self::Reason => f.write_str("reason"),
+            Self::Amount => f.write_str("amount"),
+            Self::Currency => f.write_str("currency"),
+            Self::SurchargeAmount => f.write_str("surcharge_amount"),
+            Self::TipAmount => f.write_str("tip_amount"),
+            Self::RefundedAmount => f.write_str("refunded_amount"),
+            Self::CreatedDate => f.write_str("created_date"),
+            Self::CapturedDate => f.write_str("captured_date"),
+            Self::MerchantOrderExtRef => f.write_str("merchant_order_ext_ref"),
+            Self::PaymentMethod => f.write_str("payment_method"),
+            Self::LocationId => f.write_str("location_id"),
+            Self::CustomerId => f.write_str("customer_id"),
+            Self::CustomerCardNumber => f.write_str("customer_card_number"),
+            Self::CustomerCardCountry => f.write_str("customer_card_country"),
+            Self::CustomerCardBrand => f.write_str("customer_card_brand"),
+            Self::CustomerCardType => f.write_str("customer_card_type"),
+            Self::CustomerCardCategory => f.write_str("customer_card_category"),
+            Self::CustomerEmail => f.write_str("customer_email"),
+            Self::FeeAmount => f.write_str("fee_amount"),
+            Self::FeeCurrency => f.write_str("fee_currency"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunPaymentsOptionsColumnsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "payment_id" => Ok(Self::PaymentId),
+            "type" => Ok(Self::Type),
+            "description" => Ok(Self::Description),
+            "original_payment_id" => Ok(Self::OriginalPaymentId),
+            "order_id" => Ok(Self::OrderId),
+            "state" => Ok(Self::State),
+            "reason" => Ok(Self::Reason),
+            "amount" => Ok(Self::Amount),
+            "currency" => Ok(Self::Currency),
+            "surcharge_amount" => Ok(Self::SurchargeAmount),
+            "tip_amount" => Ok(Self::TipAmount),
+            "refunded_amount" => Ok(Self::RefundedAmount),
+            "created_date" => Ok(Self::CreatedDate),
+            "captured_date" => Ok(Self::CapturedDate),
+            "merchant_order_ext_ref" => Ok(Self::MerchantOrderExtRef),
+            "payment_method" => Ok(Self::PaymentMethod),
+            "location_id" => Ok(Self::LocationId),
+            "customer_id" => Ok(Self::CustomerId),
+            "customer_card_number" => Ok(Self::CustomerCardNumber),
+            "customer_card_country" => Ok(Self::CustomerCardCountry),
+            "customer_card_brand" => Ok(Self::CustomerCardBrand),
+            "customer_card_type" => Ok(Self::CustomerCardType),
+            "customer_card_category" => Ok(Self::CustomerCardCategory),
+            "customer_email" => Ok(Self::CustomerEmail),
+            "fee_amount" => Ok(Self::FeeAmount),
+            "fee_currency" => Ok(Self::FeeCurrency),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunPaymentsOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunPaymentsOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunPaymentsOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 ///A payments report contains all the query information for generating reports of payments associated with a Merchant account, including failed and declined payments.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Payments report",
+///  "title": "Report-Run-Payments-Report",
 ///  "description": "A payments report contains all the query information for generating reports of payments associated with a Merchant account, including failed and declined payments.",
 ///  "type": "object",
 ///  "required": [
@@ -20428,6 +24917,7 @@ pub struct ReportRunPaymentsReport {
 ///
 /// ```json
 ///{
+///  "title": "Report-Run-Payout-Filter",
 ///  "description": "Filtering parameters to be applied to the report.",
 ///  "type": "object",
 ///  "required": [
@@ -20445,14 +24935,344 @@ pub struct ReportRunPaymentsReport {
 pub struct ReportRunPayoutFilter {
     pub payout_id: PayoutId,
 }
-///A payout settlement report contains all the query information for generating reports of a selected payout associated with a Merchant account.
+///Further options to customise the report.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Payout settlement report",
-///  "description": "A payout settlement report contains all the query information for generating reports of a selected payout associated with a Merchant account.",
+///  "title": "Report-Run-Payout-Options",
+///  "description": "Further options to customise the report.",
+///  "type": "object",
+///  "properties": {
+///    "columns": {
+///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `created_date` | Date and time the transaction was created. |\n  | `completed_date` | Date and time the transaction was completed. |\n  | `payout_affected_date` | Date and time the payout was affected by this transaction. |\n  | `affected_payout_amount` | Boolean flag indicating whether this transaction contributed to the payout amount (`true`) or not (`false`). Despite the name, this is not a monetary value. |\n  | `transaction_id` | Unique identifier of the transaction. |\n  | `order_id` | Unique identifier of the order associated with the transaction. |\n  | `dispute_id` | Unique identifier of the dispute associated with a chargeback or chargeback reversal transaction. Empty for rows not related to a dispute. |\n  | `merchant_order_reference` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |\n  | `type` | Type of the payout-related ledger event the row represents. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |\n  | `related_icpp_charge_id` | Unique identifier of the IC++ charge related to the transaction, if applicable. |\n  | `transaction_amount` | Amount of the transaction in the transaction currency. |\n  | `transaction_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction. |\n  | `billing_amount` | Amount of the transaction in the billing currency. |\n  | `billing_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the billing amount. |\n  | `state` | State of the transaction. Possible values: `COMPLETED`, `PENDING`, `REVERTED`, `DECLINED`, `FAILED`. For `Irreducible balance hold` type transactions, only `PENDING` and `REVERTED` are possible. |\n  | `original_transaction_id` | Unique identifier of the original transaction. For refunds, references the transaction being refunded. |\n  | `original_transaction_amount` | Amount of the original transaction. |\n  | `original_transaction_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the original transaction. |\n  | `original_order_id` | Unique identifier of the original order. For refunds, references the order being refunded. |\n  | `original_order_channel` | Channel through which the original order was created. |\n  | `original_merchant_order_reference` | Merchant's order reference for the original order. The value of the `merchant_order_data.reference` field set when the original order was created. |\n  | `fee_amount` | Total fee amount charged for the transaction. |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. |\n  | `settlement_amount` | Total amount settled on the merchant's account. |\n  | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |\n  | `location_id` | Unique identifier of the location associated with the transaction. |\n  | `location_name` | Name of the location associated with the transaction. |\n  | `submerchant_id` | Unique identifier of the submerchant associated with the transaction. |\n  | `payout_transfer_reference` | Reference of the bank transfer for this payout. This value is the same across all rows in the report, as each report covers a single payout. |\n  | `payout_total_amount` | Total amount of this payout. This value is the same across all rows in the report, as each report covers a single payout. |\n  | `payout_date` | Date and time the payout covered by this report was created. This value is the same across all rows in the report, as each report covers a single payout. |",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "created_date",
+///          "completed_date",
+///          "payout_affected_date",
+///          "affected_payout_amount",
+///          "transaction_id",
+///          "order_id",
+///          "dispute_id",
+///          "merchant_order_reference",
+///          "type",
+///          "related_icpp_charge_id",
+///          "transaction_amount",
+///          "transaction_currency",
+///          "billing_amount",
+///          "billing_currency",
+///          "state",
+///          "original_transaction_id",
+///          "original_transaction_amount",
+///          "original_transaction_currency",
+///          "original_order_id",
+///          "original_order_channel",
+///          "original_merchant_order_reference",
+///          "fee_amount",
+///          "fee_currency",
+///          "settlement_amount",
+///          "settlement_currency",
+///          "location_id",
+///          "location_name",
+///          "submerchant_id",
+///          "payout_transfer_reference",
+///          "payout_total_amount",
+///          "payout_date"
+///        ]
+///      }
+///    },
+///    "timezone": {
+///      "$ref": "#/components/schemas/Report-Run-Timezone"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunPayoutOptions {
+    /// Names of the columns to be included in the report.
+    ///
+    /// If the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.
+    ///
+    /// Available columns:
+    ///
+    ///   | Column name | Description |
+    ///   | ----------- | ----------- |
+    ///   | `created_date` | Date and time the transaction was created. |
+    ///   | `completed_date` | Date and time the transaction was completed. |
+    ///   | `payout_affected_date` | Date and time the payout was affected by this transaction. |
+    ///   | `affected_payout_amount` | Boolean flag indicating whether this transaction contributed to the payout amount (`true`) or not (`false`). Despite the name, this is not a monetary value. |
+    ///   | `transaction_id` | Unique identifier of the transaction. |
+    ///   | `order_id` | Unique identifier of the order associated with the transaction. |
+    ///   | `dispute_id` | Unique identifier of the dispute associated with a chargeback or chargeback reversal transaction. Empty for rows not related to a dispute. |
+    ///   | `merchant_order_reference` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |
+    ///   | `type` | Type of the payout-related ledger event the row represents. For the full list of returned values, see [Download report file](https://developer.revolut.com/docs/api/merchant#download-report-file). |
+    ///   | `related_icpp_charge_id` | Unique identifier of the IC++ charge related to the transaction, if applicable. |
+    ///   | `transaction_amount` | Amount of the transaction in the transaction currency. |
+    ///   | `transaction_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the transaction. |
+    ///   | `billing_amount` | Amount of the transaction in the billing currency. |
+    ///   | `billing_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the billing amount. |
+    ///   | `state` | State of the transaction. Possible values: `COMPLETED`, `PENDING`, `REVERTED`, `DECLINED`, `FAILED`. For `Irreducible balance hold` type transactions, only `PENDING` and `REVERTED` are possible. |
+    ///   | `original_transaction_id` | Unique identifier of the original transaction. For refunds, references the transaction being refunded. |
+    ///   | `original_transaction_amount` | Amount of the original transaction. |
+    ///   | `original_transaction_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the original transaction. |
+    ///   | `original_order_id` | Unique identifier of the original order. For refunds, references the order being refunded. |
+    ///   | `original_order_channel` | Channel through which the original order was created. |
+    ///   | `original_merchant_order_reference` | Merchant's order reference for the original order. The value of the `merchant_order_data.reference` field set when the original order was created. |
+    ///   | `fee_amount` | Total fee amount charged for the transaction. |
+    ///   | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the fee. |
+    ///   | `settlement_amount` | Total amount settled on the merchant's account. |
+    ///   | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |
+    ///   | `location_id` | Unique identifier of the location associated with the transaction. |
+    ///   | `location_name` | Name of the location associated with the transaction. |
+    ///   | `submerchant_id` | Unique identifier of the submerchant associated with the transaction. |
+    ///   | `payout_transfer_reference` | Reference of the bank transfer for this payout. This value is the same across all rows in the report, as each report covers a single payout. |
+    ///   | `payout_total_amount` | Total amount of this payout. This value is the same across all rows in the report, as each report covers a single payout. |
+    ///   | `payout_date` | Date and time the payout covered by this report was created. This value is the same across all rows in the report, as each report covers a single payout. |
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub columns: ::std::vec::Vec<ReportRunPayoutOptionsColumnsItem>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub timezone: ::std::option::Option<ReportRunTimezone>,
+}
+impl ::std::default::Default for ReportRunPayoutOptions {
+    fn default() -> Self {
+        Self {
+            columns: Default::default(),
+            timezone: Default::default(),
+        }
+    }
+}
+///`ReportRunPayoutOptionsColumnsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "created_date",
+///    "completed_date",
+///    "payout_affected_date",
+///    "affected_payout_amount",
+///    "transaction_id",
+///    "order_id",
+///    "dispute_id",
+///    "merchant_order_reference",
+///    "type",
+///    "related_icpp_charge_id",
+///    "transaction_amount",
+///    "transaction_currency",
+///    "billing_amount",
+///    "billing_currency",
+///    "state",
+///    "original_transaction_id",
+///    "original_transaction_amount",
+///    "original_transaction_currency",
+///    "original_order_id",
+///    "original_order_channel",
+///    "original_merchant_order_reference",
+///    "fee_amount",
+///    "fee_currency",
+///    "settlement_amount",
+///    "settlement_currency",
+///    "location_id",
+///    "location_name",
+///    "submerchant_id",
+///    "payout_transfer_reference",
+///    "payout_total_amount",
+///    "payout_date"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunPayoutOptionsColumnsItem {
+    #[serde(rename = "created_date")]
+    CreatedDate,
+    #[serde(rename = "completed_date")]
+    CompletedDate,
+    #[serde(rename = "payout_affected_date")]
+    PayoutAffectedDate,
+    #[serde(rename = "affected_payout_amount")]
+    AffectedPayoutAmount,
+    #[serde(rename = "transaction_id")]
+    TransactionId,
+    #[serde(rename = "order_id")]
+    OrderId,
+    #[serde(rename = "dispute_id")]
+    DisputeId,
+    #[serde(rename = "merchant_order_reference")]
+    MerchantOrderReference,
+    #[serde(rename = "type")]
+    Type,
+    #[serde(rename = "related_icpp_charge_id")]
+    RelatedIcppChargeId,
+    #[serde(rename = "transaction_amount")]
+    TransactionAmount,
+    #[serde(rename = "transaction_currency")]
+    TransactionCurrency,
+    #[serde(rename = "billing_amount")]
+    BillingAmount,
+    #[serde(rename = "billing_currency")]
+    BillingCurrency,
+    #[serde(rename = "state")]
+    State,
+    #[serde(rename = "original_transaction_id")]
+    OriginalTransactionId,
+    #[serde(rename = "original_transaction_amount")]
+    OriginalTransactionAmount,
+    #[serde(rename = "original_transaction_currency")]
+    OriginalTransactionCurrency,
+    #[serde(rename = "original_order_id")]
+    OriginalOrderId,
+    #[serde(rename = "original_order_channel")]
+    OriginalOrderChannel,
+    #[serde(rename = "original_merchant_order_reference")]
+    OriginalMerchantOrderReference,
+    #[serde(rename = "fee_amount")]
+    FeeAmount,
+    #[serde(rename = "fee_currency")]
+    FeeCurrency,
+    #[serde(rename = "settlement_amount")]
+    SettlementAmount,
+    #[serde(rename = "settlement_currency")]
+    SettlementCurrency,
+    #[serde(rename = "location_id")]
+    LocationId,
+    #[serde(rename = "location_name")]
+    LocationName,
+    #[serde(rename = "submerchant_id")]
+    SubmerchantId,
+    #[serde(rename = "payout_transfer_reference")]
+    PayoutTransferReference,
+    #[serde(rename = "payout_total_amount")]
+    PayoutTotalAmount,
+    #[serde(rename = "payout_date")]
+    PayoutDate,
+}
+impl ::std::fmt::Display for ReportRunPayoutOptionsColumnsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::CreatedDate => f.write_str("created_date"),
+            Self::CompletedDate => f.write_str("completed_date"),
+            Self::PayoutAffectedDate => f.write_str("payout_affected_date"),
+            Self::AffectedPayoutAmount => f.write_str("affected_payout_amount"),
+            Self::TransactionId => f.write_str("transaction_id"),
+            Self::OrderId => f.write_str("order_id"),
+            Self::DisputeId => f.write_str("dispute_id"),
+            Self::MerchantOrderReference => f.write_str("merchant_order_reference"),
+            Self::Type => f.write_str("type"),
+            Self::RelatedIcppChargeId => f.write_str("related_icpp_charge_id"),
+            Self::TransactionAmount => f.write_str("transaction_amount"),
+            Self::TransactionCurrency => f.write_str("transaction_currency"),
+            Self::BillingAmount => f.write_str("billing_amount"),
+            Self::BillingCurrency => f.write_str("billing_currency"),
+            Self::State => f.write_str("state"),
+            Self::OriginalTransactionId => f.write_str("original_transaction_id"),
+            Self::OriginalTransactionAmount => f.write_str("original_transaction_amount"),
+            Self::OriginalTransactionCurrency => f.write_str("original_transaction_currency"),
+            Self::OriginalOrderId => f.write_str("original_order_id"),
+            Self::OriginalOrderChannel => f.write_str("original_order_channel"),
+            Self::OriginalMerchantOrderReference => {
+                f.write_str("original_merchant_order_reference")
+            }
+            Self::FeeAmount => f.write_str("fee_amount"),
+            Self::FeeCurrency => f.write_str("fee_currency"),
+            Self::SettlementAmount => f.write_str("settlement_amount"),
+            Self::SettlementCurrency => f.write_str("settlement_currency"),
+            Self::LocationId => f.write_str("location_id"),
+            Self::LocationName => f.write_str("location_name"),
+            Self::SubmerchantId => f.write_str("submerchant_id"),
+            Self::PayoutTransferReference => f.write_str("payout_transfer_reference"),
+            Self::PayoutTotalAmount => f.write_str("payout_total_amount"),
+            Self::PayoutDate => f.write_str("payout_date"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunPayoutOptionsColumnsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "created_date" => Ok(Self::CreatedDate),
+            "completed_date" => Ok(Self::CompletedDate),
+            "payout_affected_date" => Ok(Self::PayoutAffectedDate),
+            "affected_payout_amount" => Ok(Self::AffectedPayoutAmount),
+            "transaction_id" => Ok(Self::TransactionId),
+            "order_id" => Ok(Self::OrderId),
+            "dispute_id" => Ok(Self::DisputeId),
+            "merchant_order_reference" => Ok(Self::MerchantOrderReference),
+            "type" => Ok(Self::Type),
+            "related_icpp_charge_id" => Ok(Self::RelatedIcppChargeId),
+            "transaction_amount" => Ok(Self::TransactionAmount),
+            "transaction_currency" => Ok(Self::TransactionCurrency),
+            "billing_amount" => Ok(Self::BillingAmount),
+            "billing_currency" => Ok(Self::BillingCurrency),
+            "state" => Ok(Self::State),
+            "original_transaction_id" => Ok(Self::OriginalTransactionId),
+            "original_transaction_amount" => Ok(Self::OriginalTransactionAmount),
+            "original_transaction_currency" => Ok(Self::OriginalTransactionCurrency),
+            "original_order_id" => Ok(Self::OriginalOrderId),
+            "original_order_channel" => Ok(Self::OriginalOrderChannel),
+            "original_merchant_order_reference" => Ok(Self::OriginalMerchantOrderReference),
+            "fee_amount" => Ok(Self::FeeAmount),
+            "fee_currency" => Ok(Self::FeeCurrency),
+            "settlement_amount" => Ok(Self::SettlementAmount),
+            "settlement_currency" => Ok(Self::SettlementCurrency),
+            "location_id" => Ok(Self::LocationId),
+            "location_name" => Ok(Self::LocationName),
+            "submerchant_id" => Ok(Self::SubmerchantId),
+            "payout_transfer_reference" => Ok(Self::PayoutTransferReference),
+            "payout_total_amount" => Ok(Self::PayoutTotalAmount),
+            "payout_date" => Ok(Self::PayoutDate),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunPayoutOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunPayoutOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunPayoutOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A payout statement report contains all the query information for generating reports of a selected payout associated with a Merchant account.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Payout-Report",
+///  "description": "A payout statement report contains all the query information for generating reports of a selected payout associated with a Merchant account.",
 ///  "type": "object",
 ///  "required": [
 ///    "filter",
@@ -20467,7 +25287,7 @@ pub struct ReportRunPayoutFilter {
 ///      "$ref": "#/components/schemas/Report-Run-Format"
 ///    },
 ///    "options": {
-///      "$ref": "#/components/schemas/Report-Run-Options"
+///      "$ref": "#/components/schemas/Report-Run-Payout-Options"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Report-Run-Type"
@@ -20481,9 +25301,288 @@ pub struct ReportRunPayoutReport {
     pub filter: ReportRunPayoutFilter,
     pub format: ReportRunFormat,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub options: ::std::option::Option<ReportRunOptions>,
+    pub options: ::std::option::Option<ReportRunPayoutOptions>,
     #[serde(rename = "type")]
     pub type_: ReportRunType,
+}
+///Further options to customise the report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Settlement-Options",
+///  "description": "Further options to customise the report.",
+///  "type": "object",
+///  "properties": {
+///    "columns": {
+///      "description": "Names of the columns to be included in the report.\n\nIf the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.\n\nAvailable columns:\n\n  | Column name | Description |\n  | ----------- | ----------- |\n  | `transaction_id` | Unique identifier of the ledger transaction related to an order. |\n  | `order_id` | Unique identifier of the order. |\n  | `original_order_id` | Unique identifier of the original order. For refunds and chargebacks, references the order being reversed. |\n  | `started_date` | Start timestamp shown on the row. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. Separate from the report filter timeframe. |\n  | `updated_date` | Last update timestamp shown on the row. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. Separate from the report filter timeframe. |\n  | `completed_date` | Completion timestamp shown on the row. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. Separate from the report filter timeframe. |\n  | `payment_created_date` | Payment authorisation or creation timestamp for rows linked to a payment. Empty for refunds and non-payment-related rows where no payment timestamp applies. This is returned data, not the report filter key. |\n  | `payment_captured_date` | Payment capture timestamp for rows linked to a captured payment. Empty for refunds, non-payment-related rows, or payments not captured. This is returned data, not the report filter key. |\n  | `type` | Settlement report row type. A partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows, not a dedicated type. |\n  | `state` | State of the transaction. |\n  | `description` | Description of the order. |\n  | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |\n  | `customer_id` | Unique identifier of the customer. |\n  | `amount` | Total amount of the order. |\n  | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order. |\n  | `settlement_amount` | Total amount settled on the merchant's account. |\n  | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |\n  | `payment_method` | Type of the payment method the customer used to pay for the order. |\n  | `fee_amount` | Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees). |\n  | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee. |\n  | `processing_fee_amount` | Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees. |\n  | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee. |\n  | `browser_url` | The URL where the customer initiated the payment. |\n  | `location_id` | Unique identifier of the location related to the transaction. |",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "transaction_id",
+///          "order_id",
+///          "original_order_id",
+///          "started_date",
+///          "updated_date",
+///          "completed_date",
+///          "payment_created_date",
+///          "payment_captured_date",
+///          "type",
+///          "state",
+///          "description",
+///          "merchant_order_ext_ref",
+///          "customer_id",
+///          "amount",
+///          "currency",
+///          "settlement_amount",
+///          "settlement_currency",
+///          "payment_method",
+///          "fee_amount",
+///          "fee_currency",
+///          "processing_fee_amount",
+///          "processing_fee_currency",
+///          "browser_url",
+///          "location_id"
+///        ]
+///      }
+///    },
+///    "timezone": {
+///      "$ref": "#/components/schemas/Report-Run-Timezone"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ReportRunSettlementOptions {
+    /// Names of the columns to be included in the report.
+    ///
+    /// If the `columns` parameter is not defined in the request, all available columns will be included in the report. An empty array will return an error.
+    ///
+    /// Available columns:
+    ///
+    ///   | Column name | Description |
+    ///   | ----------- | ----------- |
+    ///   | `transaction_id` | Unique identifier of the ledger transaction related to an order. |
+    ///   | `order_id` | Unique identifier of the order. |
+    ///   | `original_order_id` | Unique identifier of the original order. For refunds and chargebacks, references the order being reversed. |
+    ///   | `started_date` | Start timestamp shown on the row. For payment rows, this is the payment start timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction start timestamp. Separate from the report filter timeframe. |
+    ///   | `updated_date` | Last update timestamp shown on the row. For payment rows, this is the payment update timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction update timestamp. Separate from the report filter timeframe. |
+    ///   | `completed_date` | Completion timestamp shown on the row. For payment rows, this is the payment completion timestamp. For non-payment rows such as refunds and chargebacks, this is the transaction completion timestamp. Separate from the report filter timeframe. |
+    ///   | `payment_created_date` | Payment authorisation or creation timestamp for rows linked to a payment. Empty for refunds and non-payment-related rows where no payment timestamp applies. This is returned data, not the report filter key. |
+    ///   | `payment_captured_date` | Payment capture timestamp for rows linked to a captured payment. Empty for refunds, non-payment-related rows, or payments not captured. This is returned data, not the report filter key. |
+    ///   | `type` | Settlement report row type. A partial-settlement is represented by separate `SETTLEMENT` and `REFUND` rows, not a dedicated type. |
+    ///   | `state` | State of the transaction. |
+    ///   | `description` | Description of the order. |
+    ///   | `merchant_order_ext_ref` | Merchant's order reference. The value of the `merchant_order_data.reference` field set when the order was created. |
+    ///   | `customer_id` | Unique identifier of the customer. |
+    ///   | `amount` | Total amount of the order. |
+    ///   | `currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the order. |
+    ///   | `settlement_amount` | Total amount settled on the merchant's account. |
+    ///   | `settlement_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the settled amount. |
+    ///   | `payment_method` | Type of the payment method the customer used to pay for the order. |
+    ///   | `fee_amount` | Total fee amount applied to the order, aggregated across all fee components (acquiring markup + interchange + scheme fees). |
+    ///   | `fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the total fee. |
+    ///   | `processing_fee_amount` | Acquiring markup fee only — a subset of `fee_amount`. Represents Revolut's service fee, excluding interchange and scheme fees. |
+    ///   | `processing_fee_currency` | The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code of the acquiring markup fee. |
+    ///   | `browser_url` | The URL where the customer initiated the payment. |
+    ///   | `location_id` | Unique identifier of the location related to the transaction. |
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub columns: ::std::vec::Vec<ReportRunSettlementOptionsColumnsItem>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub timezone: ::std::option::Option<ReportRunTimezone>,
+}
+impl ::std::default::Default for ReportRunSettlementOptions {
+    fn default() -> Self {
+        Self {
+            columns: Default::default(),
+            timezone: Default::default(),
+        }
+    }
+}
+///`ReportRunSettlementOptionsColumnsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "transaction_id",
+///    "order_id",
+///    "original_order_id",
+///    "started_date",
+///    "updated_date",
+///    "completed_date",
+///    "payment_created_date",
+///    "payment_captured_date",
+///    "type",
+///    "state",
+///    "description",
+///    "merchant_order_ext_ref",
+///    "customer_id",
+///    "amount",
+///    "currency",
+///    "settlement_amount",
+///    "settlement_currency",
+///    "payment_method",
+///    "fee_amount",
+///    "fee_currency",
+///    "processing_fee_amount",
+///    "processing_fee_currency",
+///    "browser_url",
+///    "location_id"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunSettlementOptionsColumnsItem {
+    #[serde(rename = "transaction_id")]
+    TransactionId,
+    #[serde(rename = "order_id")]
+    OrderId,
+    #[serde(rename = "original_order_id")]
+    OriginalOrderId,
+    #[serde(rename = "started_date")]
+    StartedDate,
+    #[serde(rename = "updated_date")]
+    UpdatedDate,
+    #[serde(rename = "completed_date")]
+    CompletedDate,
+    #[serde(rename = "payment_created_date")]
+    PaymentCreatedDate,
+    #[serde(rename = "payment_captured_date")]
+    PaymentCapturedDate,
+    #[serde(rename = "type")]
+    Type,
+    #[serde(rename = "state")]
+    State,
+    #[serde(rename = "description")]
+    Description,
+    #[serde(rename = "merchant_order_ext_ref")]
+    MerchantOrderExtRef,
+    #[serde(rename = "customer_id")]
+    CustomerId,
+    #[serde(rename = "amount")]
+    Amount,
+    #[serde(rename = "currency")]
+    Currency,
+    #[serde(rename = "settlement_amount")]
+    SettlementAmount,
+    #[serde(rename = "settlement_currency")]
+    SettlementCurrency,
+    #[serde(rename = "payment_method")]
+    PaymentMethod,
+    #[serde(rename = "fee_amount")]
+    FeeAmount,
+    #[serde(rename = "fee_currency")]
+    FeeCurrency,
+    #[serde(rename = "processing_fee_amount")]
+    ProcessingFeeAmount,
+    #[serde(rename = "processing_fee_currency")]
+    ProcessingFeeCurrency,
+    #[serde(rename = "browser_url")]
+    BrowserUrl,
+    #[serde(rename = "location_id")]
+    LocationId,
+}
+impl ::std::fmt::Display for ReportRunSettlementOptionsColumnsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::TransactionId => f.write_str("transaction_id"),
+            Self::OrderId => f.write_str("order_id"),
+            Self::OriginalOrderId => f.write_str("original_order_id"),
+            Self::StartedDate => f.write_str("started_date"),
+            Self::UpdatedDate => f.write_str("updated_date"),
+            Self::CompletedDate => f.write_str("completed_date"),
+            Self::PaymentCreatedDate => f.write_str("payment_created_date"),
+            Self::PaymentCapturedDate => f.write_str("payment_captured_date"),
+            Self::Type => f.write_str("type"),
+            Self::State => f.write_str("state"),
+            Self::Description => f.write_str("description"),
+            Self::MerchantOrderExtRef => f.write_str("merchant_order_ext_ref"),
+            Self::CustomerId => f.write_str("customer_id"),
+            Self::Amount => f.write_str("amount"),
+            Self::Currency => f.write_str("currency"),
+            Self::SettlementAmount => f.write_str("settlement_amount"),
+            Self::SettlementCurrency => f.write_str("settlement_currency"),
+            Self::PaymentMethod => f.write_str("payment_method"),
+            Self::FeeAmount => f.write_str("fee_amount"),
+            Self::FeeCurrency => f.write_str("fee_currency"),
+            Self::ProcessingFeeAmount => f.write_str("processing_fee_amount"),
+            Self::ProcessingFeeCurrency => f.write_str("processing_fee_currency"),
+            Self::BrowserUrl => f.write_str("browser_url"),
+            Self::LocationId => f.write_str("location_id"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunSettlementOptionsColumnsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "transaction_id" => Ok(Self::TransactionId),
+            "order_id" => Ok(Self::OrderId),
+            "original_order_id" => Ok(Self::OriginalOrderId),
+            "started_date" => Ok(Self::StartedDate),
+            "updated_date" => Ok(Self::UpdatedDate),
+            "completed_date" => Ok(Self::CompletedDate),
+            "payment_created_date" => Ok(Self::PaymentCreatedDate),
+            "payment_captured_date" => Ok(Self::PaymentCapturedDate),
+            "type" => Ok(Self::Type),
+            "state" => Ok(Self::State),
+            "description" => Ok(Self::Description),
+            "merchant_order_ext_ref" => Ok(Self::MerchantOrderExtRef),
+            "customer_id" => Ok(Self::CustomerId),
+            "amount" => Ok(Self::Amount),
+            "currency" => Ok(Self::Currency),
+            "settlement_amount" => Ok(Self::SettlementAmount),
+            "settlement_currency" => Ok(Self::SettlementCurrency),
+            "payment_method" => Ok(Self::PaymentMethod),
+            "fee_amount" => Ok(Self::FeeAmount),
+            "fee_currency" => Ok(Self::FeeCurrency),
+            "processing_fee_amount" => Ok(Self::ProcessingFeeAmount),
+            "processing_fee_currency" => Ok(Self::ProcessingFeeCurrency),
+            "browser_url" => Ok(Self::BrowserUrl),
+            "location_id" => Ok(Self::LocationId),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunSettlementOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunSettlementOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunSettlementOptionsColumnsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 ///A settlement report contains all the query information for generating reports of settled transactions associated with a Merchant account.
 ///
@@ -20491,7 +25590,7 @@ pub struct ReportRunPayoutReport {
 ///
 /// ```json
 ///{
-///  "title": "Settlement report",
+///  "title": "Report-Run-Settlement-Report",
 ///  "description": "A settlement report contains all the query information for generating reports of settled transactions associated with a Merchant account.",
 ///  "type": "object",
 ///  "required": [
@@ -20507,7 +25606,7 @@ pub struct ReportRunPayoutReport {
 ///      "$ref": "#/components/schemas/Report-Run-Format"
 ///    },
 ///    "options": {
-///      "$ref": "#/components/schemas/Report-Run-Options"
+///      "$ref": "#/components/schemas/Report-Run-Settlement-Options"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Report-Run-Type"
@@ -20521,21 +25620,158 @@ pub struct ReportRunSettlementReport {
     pub filter: ReportRunFilter,
     pub format: ReportRunFormat,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub options: ::std::option::Option<ReportRunOptions>,
+    pub options: ::std::option::Option<ReportRunSettlementOptions>,
     #[serde(rename = "type")]
     pub type_: ReportRunType,
 }
-/// This parameter specifies the end boundary for filtering transaction data in the report based on an order's `payments.created_at` parameter. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all transactions created before this timestamp (exclusive).
+/// Current status of the report run.
 ///
-/// Combined with the `from` parameter, this determines the timeframe for the report, including all transactions between the two values.
-///
-/// For example, setting the `to` parameter to `2021-12-31T23:59:59Z` will include all transactions in the report created up to, but not including, the last second of December 31, 2021, UTC.
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `processing` | Report generation is still in progress. |
+/// | `completed` | Report generation finished successfully and the file is available to download for 24 hours via `file_url`. |
+/// | `failed` | Report generation failed and no report file is available. |
+/// | `expired` | Report generation previously completed, but the 24-hour file availability window has elapsed and the file can no longer be downloaded. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "This parameter specifies the end boundary for filtering transaction data in the report based on an order's `payments.created_at` parameter. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all transactions created before this timestamp (exclusive). \n\nCombined with the `from` parameter, this determines the timeframe for the report, including all transactions between the two values. \n\nFor example, setting the `to` parameter to `2021-12-31T23:59:59Z` will include all transactions in the report created up to, but not including, the last second of December 31, 2021, UTC.",
+///  "description": "Current status of the report run.\n\n| Value | Description |\n| ----- | ----------- |\n| `processing` | Report generation is still in progress. |\n| `completed` | Report generation finished successfully and the file is available to download for 24 hours via `file_url`. |\n| `failed` | Report generation failed and no report file is available. |\n| `expired` | Report generation previously completed, but the 24-hour file availability window has elapsed and the file can no longer be downloaded. |",
+///  "type": "string",
+///  "enum": [
+///    "processing",
+///    "completed",
+///    "failed",
+///    "expired"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum ReportRunStatus {
+    #[serde(rename = "processing")]
+    Processing,
+    #[serde(rename = "completed")]
+    Completed,
+    #[serde(rename = "failed")]
+    Failed,
+    #[serde(rename = "expired")]
+    Expired,
+}
+impl ::std::fmt::Display for ReportRunStatus {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Processing => f.write_str("processing"),
+            Self::Completed => f.write_str("completed"),
+            Self::Failed => f.write_str("failed"),
+            Self::Expired => f.write_str("expired"),
+        }
+    }
+}
+impl ::std::str::FromStr for ReportRunStatus {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "processing" => Ok(Self::Processing),
+            "completed" => Ok(Self::Completed),
+            "failed" => Ok(Self::Failed),
+            "expired" => Ok(Self::Expired),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for ReportRunStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for ReportRunStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ReportRunStatus {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report.
+///
+/// Has no effect on `from` or `to` parameters.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-Timezone",
+///  "description": "Defaults to `ETC/UTC`. Defines the output timezone for all timestamps displayed in the report.\n\nHas no effect on `from` or `to` parameters.",
+///  "type": "string"
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
+#[serde(transparent)]
+pub struct ReportRunTimezone(pub ::std::string::String);
+impl ::std::ops::Deref for ReportRunTimezone {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<ReportRunTimezone> for ::std::string::String {
+    fn from(value: ReportRunTimezone) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for ReportRunTimezone {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for ReportRunTimezone {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::fmt::Display for ReportRunTimezone {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+/// This parameter specifies the end boundary for filtering report data. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all matching records before this timestamp (exclusive).
+///
+/// Combined with the `from` parameter, this determines the timeframe for the report, including all matching records between the two values.
+///
+/// For example, setting the `to` parameter to `2021-12-31T23:59:59Z` will include all matching records in the report up to, but not including, the last second of December 31, 2021, UTC.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Report-Run-To",
+///  "description": "This parameter specifies the end boundary for filtering report data. It accepts ETC/UTC date and time in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) and includes all matching records before this timestamp (exclusive).\n\nCombined with the `from` parameter, this determines the timeframe for the report, including all matching records between the two values.\n\nFor example, setting the `to` parameter to `2021-12-31T23:59:59Z` will include all matching records in the report up to, but not including, the last second of December 31, 2021, UTC.",
 ///  "type": "string",
 ///  "format": "date-time"
 ///}
@@ -20585,28 +25821,27 @@ impl ::std::fmt::Display for ReportRunTo {
 }
 /// Type of the report.
 ///
-/// Possible values:
-///
-///   | Type of report | Description |
+///   | Report type | Description |
 ///   | -------------- | ----------- |
-///   | `settlement_report` | Settlement report is a report including transactions settled to the user account. This parameter sets the predefined `options` and list of represented columns. |
-///   | `custom_report` | Custom reports require users to define `options`. |
-///   | `payout_statement_report`    | Payout statement Reports provide a detailed breakdown of all transactions contributing to a specific payout amount. It requires the additional parameter `filter.payout_id`, which should be obtained from the payout ID retrieved via the [payout list endpoint](https://developer.revolut.com/docs/merchant/retrieve-payout-list) or from [webhook events](https://developer.revolut.com/docs/merchant/create-webhook#callbacks). |
-///   | `icpp_fee_breakdown_report`  | IC++ fee breakdown reports provide a detailed breakdown of fees for each IC++ transaction related to a payout. It requires the additional parameter `filter.icpp_charge_id`, which should be obtained from the `related_icpp_charge_id` column in the Payout statement report. A separate report should be generated for each IC++ transaction. |
+///   | `settlement_report` | All settled transactions associated with a Merchant account, with a configurable set of columns. |
+///   | `custom_report` | Settled and processing transactions associated with a Merchant account, with a configurable set of columns. |
 ///   | `payments_report` | Payments report provides details of all payments associated with a Merchant account, including failed and declined payments. Supports filtering by `from` and `to` creation timestamps, and optionally by `entity_states`. |
+///   | `payout_statement_report`    | Payout statement Reports provide a detailed breakdown of all transactions contributing to a specific payout amount. It requires the additional parameter `filter.payout_id`, which should be obtained from the payout ID retrieved via the [payout list endpoint](https://developer.revolut.com/docs/api/merchant#retrieve-payout-list) or from [webhook events](https://developer.revolut.com/docs/api/merchant#webhook-webhook-event). |
+///   | `icpp_fee_breakdown_report`  | IC++ fee breakdown reports provide a detailed breakdown of fees for each IC++ transaction related to a payout. It requires the additional parameter `filter.icpp_charge_id`, which should be obtained from the `related_icpp_charge_id` column in the Payout statement report. A separate report should be generated for each IC++ transaction. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Type of the report.\n\nPossible values:\n\n  | Type of report | Description |\n  | -------------- | ----------- |\n  | `settlement_report` | Settlement report is a report including transactions settled to the user account. This parameter sets the predefined `options` and list of represented columns. |\n  | `custom_report` | Custom reports require users to define `options`. |\n  | `payout_statement_report`    | Payout statement Reports provide a detailed breakdown of all transactions contributing to a specific payout amount. It requires the additional parameter `filter.payout_id`, which should be obtained from the payout ID retrieved via the [payout list endpoint](https://developer.revolut.com/docs/merchant/retrieve-payout-list) or from [webhook events](https://developer.revolut.com/docs/merchant/create-webhook#callbacks). |\n  | `icpp_fee_breakdown_report`  | IC++ fee breakdown reports provide a detailed breakdown of fees for each IC++ transaction related to a payout. It requires the additional parameter `filter.icpp_charge_id`, which should be obtained from the `related_icpp_charge_id` column in the Payout statement report. A separate report should be generated for each IC++ transaction. |\n  | `payments_report` | Payments report provides details of all payments associated with a Merchant account, including failed and declined payments. Supports filtering by `from` and `to` creation timestamps, and optionally by `entity_states`. |",
+///  "title": "Report-Run-Type",
+///  "description": "Type of the report.\n\n  | Report type | Description |\n  | -------------- | ----------- |\n  | `settlement_report` | All settled transactions associated with a Merchant account, with a configurable set of columns. |\n  | `custom_report` | Settled and processing transactions associated with a Merchant account, with a configurable set of columns. |\n  | `payments_report` | Payments report provides details of all payments associated with a Merchant account, including failed and declined payments. Supports filtering by `from` and `to` creation timestamps, and optionally by `entity_states`. |\n  | `payout_statement_report`    | Payout statement Reports provide a detailed breakdown of all transactions contributing to a specific payout amount. It requires the additional parameter `filter.payout_id`, which should be obtained from the payout ID retrieved via the [payout list endpoint](https://developer.revolut.com/docs/api/merchant#retrieve-payout-list) or from [webhook events](https://developer.revolut.com/docs/api/merchant#webhook-webhook-event). |\n  | `icpp_fee_breakdown_report`  | IC++ fee breakdown reports provide a detailed breakdown of fees for each IC++ transaction related to a payout. It requires the additional parameter `filter.icpp_charge_id`, which should be obtained from the `related_icpp_charge_id` column in the Payout statement report. A separate report should be generated for each IC++ transaction. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "settlement_report",
 ///    "custom_report",
+///    "payments_report",
 ///    "payout_statement_report",
-///    "icpp_fee_breakdown_report",
-///    "payments_report"
+///    "icpp_fee_breakdown_report"
 ///  ]
 ///}
 /// ```text
@@ -20628,21 +25863,21 @@ pub enum ReportRunType {
     SettlementReport,
     #[serde(rename = "custom_report")]
     CustomReport,
+    #[serde(rename = "payments_report")]
+    PaymentsReport,
     #[serde(rename = "payout_statement_report")]
     PayoutStatementReport,
     #[serde(rename = "icpp_fee_breakdown_report")]
     IcppFeeBreakdownReport,
-    #[serde(rename = "payments_report")]
-    PaymentsReport,
 }
 impl ::std::fmt::Display for ReportRunType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
             Self::SettlementReport => f.write_str("settlement_report"),
             Self::CustomReport => f.write_str("custom_report"),
+            Self::PaymentsReport => f.write_str("payments_report"),
             Self::PayoutStatementReport => f.write_str("payout_statement_report"),
             Self::IcppFeeBreakdownReport => f.write_str("icpp_fee_breakdown_report"),
-            Self::PaymentsReport => f.write_str("payments_report"),
         }
     }
 }
@@ -20652,9 +25887,9 @@ impl ::std::str::FromStr for ReportRunType {
         match value {
             "settlement_report" => Ok(Self::SettlementReport),
             "custom_report" => Ok(Self::CustomReport),
+            "payments_report" => Ok(Self::PaymentsReport),
             "payout_statement_report" => Ok(Self::PayoutStatementReport),
             "icpp_fee_breakdown_report" => Ok(Self::IcppFeeBreakdownReport),
-            "payments_report" => Ok(Self::PaymentsReport),
             _ => Err("invalid value".into()),
         }
     }
@@ -20681,18 +25916,20 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunType {
         value.parse()
     }
 }
-///`RevolutPay`
+///Revolut Pay payment method details, discriminated by subtype into account or card variants.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Revolut-Pay",
+///  "description": "Revolut Pay payment method details, discriminated by subtype into account or card variants.",
 ///  "oneOf": [
 ///    {
-///      "$ref": "#/components/schemas/RPay-Account"
+///      "$ref": "#/components/schemas/Revolut-Pay-Account-Legacy"
 ///    },
 ///    {
-///      "$ref": "#/components/schemas/RPay-Card"
+///      "$ref": "#/components/schemas/Revolut-Pay-Card-Legacy"
 ///    }
 ///  ]
 ///}
@@ -20701,37 +25938,40 @@ impl ::std::convert::TryFrom<::std::string::String> for ReportRunType {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(untagged)]
 pub enum RevolutPay {
-    Account(RPayAccount),
-    Card(RPayCard),
+    AccountLegacy(RevolutPayAccountLegacy),
+    CardLegacy(RevolutPayCardLegacy),
 }
-impl ::std::convert::From<RPayAccount> for RevolutPay {
-    fn from(value: RPayAccount) -> Self {
-        Self::Account(value)
+impl ::std::convert::From<RevolutPayAccountLegacy> for RevolutPay {
+    fn from(value: RevolutPayAccountLegacy) -> Self {
+        Self::AccountLegacy(value)
     }
 }
-impl ::std::convert::From<RPayCard> for RevolutPay {
-    fn from(value: RPayCard) -> Self {
-        Self::Card(value)
+impl ::std::convert::From<RevolutPayCardLegacy> for RevolutPay {
+    fn from(value: RevolutPayCardLegacy) -> Self {
+        Self::CardLegacy(value)
     }
 }
-///`RevolutPayAccount`
+///Revolut Pay account payment method details, including the saved payment method ID and fingerprint.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Revolut-Pay-Account",
+///  "description": "Revolut Pay account payment method details, including the saved payment method ID and fingerprint.",
 ///  "type": "object",
 ///  "required": [
 ///    "type"
 ///  ],
 ///  "properties": {
+///    "commercial": {
+///      "$ref": "#/components/schemas/Payment-Method-Commercial"
+///    },
 ///    "fingerprint": {
 ///      "$ref": "#/components/schemas/Fingerprint"
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type"
@@ -20743,16 +25983,206 @@ impl ::std::convert::From<RPayCard> for RevolutPay {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct RevolutPayAccount {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub fingerprint: ::std::option::Option<Fingerprint>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved.
-    /// :::
+    pub commercial: ::std::option::Option<PaymentMethodCommercial>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub fingerprint: ::std::option::Option<Fingerprint>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodType,
+}
+///Revolut Pay account payment method details, used when the customer paid via their Revolut account.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Revolut-Pay-Account-Legacy",
+///  "description": "Revolut Pay account payment method details, used when the customer paid via their Revolut account.",
+///  "type": "object",
+///  "required": [
+///    "subtype",
+///    "type"
+///  ],
+///  "properties": {
+///    "id": {
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
+///    },
+///    "subtype": {
+///      "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
+///      "type": "string",
+///      "enum": [
+///        "revolut_account",
+///        "card"
+///      ]
+///    },
+///    "type": {
+///      "description": "The type of payment method used to pay for the order.",
+///      "type": "string",
+///      "enum": [
+///        "card",
+///        "revolut_pay"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct RevolutPayAccountLegacy {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
+    ///Indicates whether the customer used their card or Revolut account via Revolut Pay.
+    pub subtype: RevolutPayAccountLegacySubtype,
+    ///The type of payment method used to pay for the order.
+    #[serde(rename = "type")]
+    pub type_: RevolutPayAccountLegacyType,
+}
+///Indicates whether the customer used their card or Revolut account via Revolut Pay.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
+///  "type": "string",
+///  "enum": [
+///    "revolut_account",
+///    "card"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum RevolutPayAccountLegacySubtype {
+    #[serde(rename = "revolut_account")]
+    RevolutAccount,
+    #[serde(rename = "card")]
+    Card,
+}
+impl ::std::fmt::Display for RevolutPayAccountLegacySubtype {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::RevolutAccount => f.write_str("revolut_account"),
+            Self::Card => f.write_str("card"),
+        }
+    }
+}
+impl ::std::str::FromStr for RevolutPayAccountLegacySubtype {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "revolut_account" => Ok(Self::RevolutAccount),
+            "card" => Ok(Self::Card),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for RevolutPayAccountLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for RevolutPayAccountLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for RevolutPayAccountLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///The type of payment method used to pay for the order.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of payment method used to pay for the order.",
+///  "type": "string",
+///  "enum": [
+///    "card",
+///    "revolut_pay"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum RevolutPayAccountLegacyType {
+    #[serde(rename = "card")]
+    Card,
+    #[serde(rename = "revolut_pay")]
+    RevolutPay,
+}
+impl ::std::fmt::Display for RevolutPayAccountLegacyType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Card => f.write_str("card"),
+            Self::RevolutPay => f.write_str("revolut_pay"),
+        }
+    }
+}
+impl ::std::str::FromStr for RevolutPayAccountLegacyType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "card" => Ok(Self::Card),
+            "revolut_pay" => Ok(Self::RevolutPay),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for RevolutPayAccountLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for RevolutPayAccountLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for RevolutPayAccountLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 ///Object containing details of a card used via Revolut Pay.
 ///
@@ -20760,6 +26190,7 @@ pub struct RevolutPayAccount {
 ///
 /// ```json
 ///{
+///  "title": "Revolut-Pay-Card",
 ///  "description": "Object containing details of a card used via Revolut Pay.",
 ///  "type": "object",
 ///  "required": [
@@ -20812,6 +26243,9 @@ pub struct RevolutPayAccount {
 ///    "checks": {
 ///      "$ref": "#/components/schemas/Card-Checks-v2"
 ///    },
+///    "commercial": {
+///      "$ref": "#/components/schemas/Payment-Method-Commercial"
+///    },
 ///    "fingerprint": {
 ///      "$ref": "#/components/schemas/Fingerprint"
 ///    },
@@ -20825,12 +26259,13 @@ pub struct RevolutPayAccount {
 ///      ]
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "network_transaction_id": {
 ///      "$ref": "#/components/schemas/Network-Transaction-Id"
+///    },
+///    "terminal_hardware_id": {
+///      "$ref": "#/components/schemas/Terminal-Hardware-Id"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Payment-Method-Type"
@@ -20868,19 +26303,18 @@ pub struct RevolutPayCard {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub checks: ::std::option::Option<CardChecksV2>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub commercial: ::std::option::Option<PaymentMethodCommercial>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub fingerprint: ::std::option::Option<Fingerprint>,
     ///The type of card funding.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub funding: ::std::option::Option<RevolutPayCardFunding>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub network_transaction_id: ::std::option::Option<NetworkTransactionId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminal_hardware_id: ::std::option::Option<TerminalHardwareId>,
     #[serde(rename = "type")]
     pub type_: PaymentMethodType,
 }
@@ -21186,6 +26620,213 @@ impl ::std::convert::TryFrom<::std::string::String> for RevolutPayCardFunding {
         value.parse()
     }
 }
+///Revolut Pay card payment method details, used when the customer paid via a card through Revolut Pay.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Revolut-Pay-Card-Legacy",
+///  "description": "Revolut Pay card payment method details, used when the customer paid via a card through Revolut Pay.",
+///  "type": "object",
+///  "required": [
+///    "subtype",
+///    "type"
+///  ],
+///  "properties": {
+///    "brand": {
+///      "description": "The type of the card.",
+///      "type": "string"
+///    },
+///    "id": {
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
+///    },
+///    "last_four": {
+///      "description": "The last four digits of the card number.",
+///      "type": "string"
+///    },
+///    "subtype": {
+///      "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
+///      "type": "string",
+///      "enum": [
+///        "revolut_account",
+///        "card"
+///      ]
+///    },
+///    "type": {
+///      "description": "The type of payment method used to pay for the order.",
+///      "type": "string",
+///      "enum": [
+///        "card",
+///        "revolut_pay"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct RevolutPayCardLegacy {
+    ///The type of the card.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub brand: ::std::option::Option<::std::string::String>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
+    ///The last four digits of the card number.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub last_four: ::std::option::Option<::std::string::String>,
+    ///Indicates whether the customer used their card or Revolut account via Revolut Pay.
+    pub subtype: RevolutPayCardLegacySubtype,
+    ///The type of payment method used to pay for the order.
+    #[serde(rename = "type")]
+    pub type_: RevolutPayCardLegacyType,
+}
+///Indicates whether the customer used their card or Revolut account via Revolut Pay.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Indicates whether the customer used their card or Revolut account via Revolut Pay.",
+///  "type": "string",
+///  "enum": [
+///    "revolut_account",
+///    "card"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum RevolutPayCardLegacySubtype {
+    #[serde(rename = "revolut_account")]
+    RevolutAccount,
+    #[serde(rename = "card")]
+    Card,
+}
+impl ::std::fmt::Display for RevolutPayCardLegacySubtype {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::RevolutAccount => f.write_str("revolut_account"),
+            Self::Card => f.write_str("card"),
+        }
+    }
+}
+impl ::std::str::FromStr for RevolutPayCardLegacySubtype {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "revolut_account" => Ok(Self::RevolutAccount),
+            "card" => Ok(Self::Card),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for RevolutPayCardLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for RevolutPayCardLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for RevolutPayCardLegacySubtype {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///The type of payment method used to pay for the order.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of payment method used to pay for the order.",
+///  "type": "string",
+///  "enum": [
+///    "card",
+///    "revolut_pay"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum RevolutPayCardLegacyType {
+    #[serde(rename = "card")]
+    Card,
+    #[serde(rename = "revolut_pay")]
+    RevolutPay,
+}
+impl ::std::fmt::Display for RevolutPayCardLegacyType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Card => f.write_str("card"),
+            Self::RevolutPay => f.write_str("revolut_pay"),
+        }
+    }
+}
+impl ::std::str::FromStr for RevolutPayCardLegacyType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "card" => Ok(Self::Card),
+            "revolut_pay" => Ok(Self::RevolutPay),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for RevolutPayCardLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for RevolutPayCardLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for RevolutPayCardLegacyType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 /// A saved Revolut Pay payment method on a customer profile.
 ///
 /// Both Revolut Pay card-backed and account-to-account (A2A) variants are
@@ -21198,7 +26839,7 @@ impl ::std::convert::TryFrom<::std::string::String> for RevolutPayCardFunding {
 ///
 /// ```json
 ///{
-///  "title": "Revolut Pay payment method",
+///  "title": "Revolut-Pay-v2",
 ///  "description": "A saved Revolut Pay payment method on a customer profile.\n\nBoth Revolut Pay card-backed and account-to-account (A2A) variants are\nrepresented by this single type at the saved payment method level.\nNo underlying card details are exposed here; use the order-level\n`payments[].payment_method` object (types `revolut_pay_card` /\n`revolut_pay_account`) for per-transaction details.",
 ///  "type": "object",
 ///  "required": [
@@ -21243,6 +26884,7 @@ pub struct RevolutPayV2 {
 ///
 /// ```json
 ///{
+///  "title": "Saved-For",
 ///  "description": "Indicates in which case this saved payment method can be used for payments.\n\n| Value | Description |\n| ----- | ----------- |\n| `customer` | This payment method can be used only when the customer is on the checkout page. |\n| `merchant` | This payment method can be used without the customer being on the checkout page, and the merchant can initiate transactions, for example, to take payments for recurring transactions. |",
 ///  "type": "string",
 ///  "enum": [
@@ -21310,12 +26952,14 @@ impl ::std::convert::TryFrom<::std::string::String> for SavedFor {
         value.parse()
     }
 }
-///`SavedPaymentMethod`
+///A saved payment method used to pay for an order, including type, ID, initiator, and environment.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Saved-Payment-Method",
+///  "description": "A saved payment method used to pay for an order, including type, ID, initiator, and environment.",
 ///  "type": "object",
 ///  "required": [
 ///    "saved_payment_method"
@@ -21339,7 +26983,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SavedFor {
 ///          "type": "string"
 ///        },
 ///        "initiator": {
-///          "description": "Indicates who is allowed to initiate the payment. \n\n:::note\nUsing this endpoint, only merchant initiated payments are supported with Revolut Pay.\n:::",
+///          "description": "Indicates who is allowed to initiate the payment. ",
 ///          "type": "string",
 ///          "enum": [
 ///            "customer",
@@ -21364,6 +27008,65 @@ impl ::std::convert::TryFrom<::std::string::String> for SavedFor {
 pub struct SavedPaymentMethod {
     pub saved_payment_method: SavedPaymentMethodSavedPaymentMethod,
 }
+/// ID of the saved payment method.
+///
+/// :::note
+/// The `id` parameter is only returned when the payment method is saved.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Saved-Payment-Method-Id",
+///  "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved.\n:::",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct SavedPaymentMethodId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for SavedPaymentMethodId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<SavedPaymentMethodId> for ::uuid::Uuid {
+    fn from(value: SavedPaymentMethodId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for SavedPaymentMethodId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for SavedPaymentMethodId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for SavedPaymentMethodId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for SavedPaymentMethodId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for SavedPaymentMethodId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///Object containing information about the saved payment method used to pay for the order.
 ///
 /// <details><summary>JSON schema</summary>
@@ -21387,7 +27090,7 @@ pub struct SavedPaymentMethod {
 ///      "type": "string"
 ///    },
 ///    "initiator": {
-///      "description": "Indicates who is allowed to initiate the payment. \n\n:::note\nUsing this endpoint, only merchant initiated payments are supported with Revolut Pay.\n:::",
+///      "description": "Indicates who is allowed to initiate the payment. ",
 ///      "type": "string",
 ///      "enum": [
 ///        "customer",
@@ -21411,27 +27114,19 @@ pub struct SavedPaymentMethodSavedPaymentMethod {
     pub environment: Environment,
     ///Saved payment method ID.
     pub id: ::std::string::String,
-    /// Indicates who is allowed to initiate the payment.
-    ///
-    /// :::note
-    /// Using this endpoint, only merchant initiated payments are supported with Revolut Pay.
-    /// :::
+    ///Indicates who is allowed to initiate the payment.
     pub initiator: SavedPaymentMethodSavedPaymentMethodInitiator,
     ///Type of saved payment method.
     #[serde(rename = "type")]
     pub type_: SavedPaymentMethodSavedPaymentMethodType,
 }
-/// Indicates who is allowed to initiate the payment.
-///
-/// :::note
-/// Using this endpoint, only merchant initiated payments are supported with Revolut Pay.
-/// :::
+///Indicates who is allowed to initiate the payment.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Indicates who is allowed to initiate the payment. \n\n:::note\nUsing this endpoint, only merchant initiated payments are supported with Revolut Pay.\n:::",
+///  "description": "Indicates who is allowed to initiate the payment. ",
 ///  "type": "string",
 ///  "enum": [
 ///    "customer",
@@ -21585,6 +27280,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SavedPaymentMethodSavedP
 ///
 /// ```json
 ///{
+///  "title": "Sepa-Direct-Debit",
 ///  "description": "Object containing details of a SEPA Direct Debit payment.\n\n:::info\nFor more information, see: [SEPA Direct Debit server-to-server integration](https://developer.revolut.com/docs/guides/merchant/accept-payments/payment-methods/sepa-direct-debit/server-to-server)\n:::",
 ///  "type": "object",
 ///  "required": [
@@ -21598,9 +27294,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SavedPaymentMethodSavedP
 ///      "$ref": "#/components/schemas/Sepa-Direct-Debit-Debtor-Name"
 ///    },
 ///    "id": {
-///      "description": "ID of the saved payment method.\n\n:::note\nThe `id` parameter is only returned when the payment method is saved for the merchant.\n:::",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/Saved-Payment-Method-Id"
 ///    },
 ///    "mandate_reference": {
 ///      "$ref": "#/components/schemas/Sepa-Direct-Debit-Mandate-Reference"
@@ -21618,13 +27312,8 @@ pub struct SepaDirectDebit {
     pub debtor_iban_last_four: ::std::option::Option<SepaDirectDebitDebtorIbanLastFour>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub debtor_name: ::std::option::Option<SepaDirectDebitDebtorName>,
-    /// ID of the saved payment method.
-    ///
-    /// :::note
-    /// The `id` parameter is only returned when the payment method is saved for the merchant.
-    /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub id: ::std::option::Option<::uuid::Uuid>,
+    pub id: ::std::option::Option<SavedPaymentMethodId>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub mandate_reference: ::std::option::Option<SepaDirectDebitMandateReference>,
     #[serde(rename = "type")]
@@ -21636,6 +27325,7 @@ pub struct SepaDirectDebit {
 ///
 /// ```json
 ///{
+///  "title": "Sepa-Direct-Debit-Debtor-Iban-Last-Four",
 ///  "description": "The last four digits of the debtor's IBAN.",
 ///  "type": "string",
 ///  "maxLength": 4,
@@ -21709,6 +27399,7 @@ impl<'de> ::serde::Deserialize<'de> for SepaDirectDebitDebtorIbanLastFour {
 ///
 /// ```json
 ///{
+///  "title": "Sepa-Direct-Debit-Debtor-Name",
 ///  "description": "The full name of the debtor as provided in the mandate.",
 ///  "type": "string"
 ///}
@@ -21752,6 +27443,7 @@ impl ::std::fmt::Display for SepaDirectDebitDebtorName {
 ///
 /// ```json
 ///{
+///  "title": "Sepa-Direct-Debit-Mandate-Reference",
 ///  "description": "The unique mandate reference generated by Revolut. Include this in pre-debit notifications sent to your customers.",
 ///  "type": "string"
 ///}
@@ -21799,7 +27491,7 @@ impl ::std::fmt::Display for SepaDirectDebitMandateReference {
 ///
 /// ```json
 ///{
-///  "title": "SEPA Direct Debit payment method",
+///  "title": "Sepa-Direct-Debit-v2",
 ///  "description": "A saved SEPA Direct Debit payment method on a customer profile.\n\n:::info\nFor more information, see: [SEPA Direct Debit server-to-server integration](https://developer.revolut.com/docs/guides/merchant/accept-payments/payment-methods/sepa-direct-debit/server-to-server)\n:::",
 ///  "type": "object",
 ///  "required": [
@@ -21867,6 +27559,7 @@ pub struct SepaDirectDebitV2 {
 ///
 /// ```json
 ///{
+///  "title": "Settlement-Currency",
 ///  "description": "[ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code in upper case. \n\nIf `settlement_currency` is different from the value of `currency`, the money will be exchanged when the amount is settled to your merchant account. In case of a refund or chargeback, the money will be exchanged to the order's initial `currency`.\n\nIf `settlement_currency` is not specified, this value is taken from `currency`.\n\n:::info\nFor more information about the supported currencies, see: [Help Center](https://help.revolut.com/business/help/merchant-accounts/payments/in-which-currencies-can-i-accept-payments/).\n:::",
 ///  "type": "string"
 ///}
@@ -21906,7 +27599,7 @@ impl ::std::fmt::Display for SettlementCurrency {
 }
 /// The ID of the order created for handling the setup payment for the subscription.
 ///
-/// Use the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint with this ID to get order details, including the `checkout_url` for redirecting customers to the Hosted Payment Page or the `token` for widget integration.
+/// Use the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint with this ID to get order details, including the `checkout_url` for redirecting customers to the Hosted Payment Page or the `token` for widget integration.
 ///
 /// :::note
 /// The order is created in parallel to the subscription and is used to collect the initial payment and save the customer's payment method for future billing cycles.
@@ -21916,7 +27609,8 @@ impl ::std::fmt::Display for SettlementCurrency {
 ///
 /// ```json
 ///{
-///  "description": "The ID of the order created for handling the setup payment for the subscription.\n\nUse the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint with this ID to get order details, including the `checkout_url` for redirecting customers to the Hosted Payment Page or the `token` for widget integration.\n\n:::note\nThe order is created in parallel to the subscription and is used to collect the initial payment and save the customer's payment method for future billing cycles.\n:::",
+///  "title": "Setup-Order-Id",
+///  "description": "The ID of the order created for handling the setup payment for the subscription.\n\nUse the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint with this ID to get order details, including the `checkout_url` for redirecting customers to the Hosted Payment Page or the `token` for widget integration.\n\n:::note\nThe order is created in parallel to the subscription and is used to collect the initial payment and save the customer's payment method for future billing cycles.\n:::",
 ///  "type": "string",
 ///  "format": "uuid"
 ///}
@@ -21966,9 +27660,9 @@ impl ::std::fmt::Display for SetupOrderId {
 }
 /// The URL to which the customer is redirected after completing the setup order on the Revolut Hosted Payment Page.
 ///
-/// When provided, the response will include a `setup_order_id`. Use the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint with this `setup_order_id` to get the `checkout_url` for redirecting the customer to the Hosted Payment Page.
+/// When provided, the response will include a `setup_order_id`. Use the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint with this `setup_order_id` to get the `checkout_url` for redirecting the customer to the Hosted Payment Page.
 ///
-/// :::caution
+/// :::warning
 /// Restrictions:
 /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
 /// - URI scheme is required and must be either `http` or `https`
@@ -21981,11 +27675,12 @@ impl ::std::fmt::Display for SetupOrderId {
 ///
 /// ```json
 ///{
-///  "description": "The URL to which the customer is redirected after completing the setup order on the Revolut Hosted Payment Page.\n\nWhen provided, the response will include a `setup_order_id`. Use the [Retrieve an order](https://developer.revolut.com/docs/merchant/retrieve-order) endpoint with this `setup_order_id` to get the `checkout_url` for redirecting the customer to the Hosted Payment Page.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///  "title": "Setup-Order-Redirect-URL",
+///  "description": "The URL to which the customer is redirected after completing the setup order on the Revolut Hosted Payment Page.\n\nWhen provided, the response will include a `setup_order_id`. Use the [Retrieve an order](https://developer.revolut.com/docs/api/merchant#retrieve-order) endpoint with this `setup_order_id` to get the `checkout_url` for redirecting the customer to the Hosted Payment Page.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///  "type": "string",
 ///  "format": "uri",
 ///  "maxLength": 2000,
-///  "pattern": "^https?:\\/{2}.+/gi"
+///  "pattern": "^https?:\\/{2}.+"
 ///}
 /// ```text
 /// </details>
@@ -22027,6 +27722,7 @@ impl ::std::fmt::Display for SetupOrderRedirectUrl {
 ///
 /// ```json
 ///{
+///  "title": "Shipment",
 ///  "description": "Details of an individual shipment.",
 ///  "type": "object",
 ///  "required": [
@@ -22050,11 +27746,11 @@ impl ::std::fmt::Display for SetupOrderRedirectUrl {
 ///      "maxLength": 500
 ///    },
 ///    "tracking_url": {
-///      "description": "An HTTP/HTTPS URL where the shipment can be tracked.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "An HTTP/HTTPS URL where the shipment can be tracked.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 2000,
-///      "pattern": "^https?:\\/{2}.+/gi"
+///      "pattern": "^https?:\\/{2}.+"
 ///    }
 ///  }
 ///}
@@ -22072,7 +27768,7 @@ pub struct Shipment {
     pub tracking_number: ShipmentTrackingNumber,
     /// An HTTP/HTTPS URL where the shipment can be tracked.
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be either `http` or `https`
@@ -22227,6 +27923,7 @@ impl<'de> ::serde::Deserialize<'de> for ShipmentTrackingNumber {
 ///
 /// ```json
 ///{
+///  "title": "Shipments",
 ///  "description": "List of individual shipment details.",
 ///  "type": "array",
 ///  "items": {
@@ -22257,7 +27954,7 @@ impl ::std::convert::From<::std::vec::Vec<Shipment>> for Shipments {
 }
 /// Details about the shipping related to the order, including address, contact information, and individual shipments.
 ///
-/// :::info
+/// :::note
 /// Required for merchants shipping physical goods. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.
 /// :::
 ///
@@ -22265,7 +27962,8 @@ impl ::std::convert::From<::std::vec::Vec<Shipment>> for Shipments {
 ///
 /// ```json
 ///{
-///  "description": "Details about the shipping related to the order, including address, contact information, and individual shipments.\n\n:::info\nRequired for merchants shipping physical goods. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.\n:::",
+///  "title": "Shipping",
+///  "description": "Details about the shipping related to the order, including address, contact information, and individual shipments.\n\n:::note\nRequired for merchants shipping physical goods. Omitting this information may trigger additional scrutiny and risk mitigation actions by Revolut.\n:::",
 ///  "type": "object",
 ///  "properties": {
 ///    "address": {
@@ -22317,6 +28015,7 @@ impl ::std::default::Default for Shipping {
 ///
 /// ```json
 ///{
+///  "title": "Statement-Descriptor-Suffix",
 ///  "description": "You can set a dynamic statement descriptor for your orders by providing a custom suffix. \n\nA statement descriptor is the text shown on cardholders' bank or card statements, helping them recognise a transaction or merchant. This field can be used to send extra information with the statement descriptor for card transactions.\n\nThe complete descriptor is built using the following format: `{base}*{suffix}`, where:\n  \n  - **`{base}`** is the existing descriptor configured in the Revolut Business dashboard (**Settings > Business account > Merchant profile > Statement descriptor**).  \n  - **`{suffix}`** is defined by the `statement_descriptor_suffix` field.\n\n:::note\n- If the combined descriptor's length (base + suffix) exceeds the character limits of card scheme providers, the final value will be truncated. For example if the limit is 22 characters, the base descriptor is `\"base\"` and the suffix is `\"testdescriptorsuffix\"`, the final descriptor becomes `\"base*testdescriptorsuf\"`.\n- The final statement descriptor shown on a cardholder's statement may vary by issuing bank, as some banks apply their own custom formatting or truncation rules.\n:::",
 ///  "type": "string",
 ///  "maxLength": 19,
@@ -22390,12 +28089,14 @@ impl<'de> ::serde::Deserialize<'de> for StatementDescriptorSuffix {
             })
     }
 }
-///`Subscription`
+///A subscription, including its state, plan, customer, payment method, and current billing cycle.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription",
+///  "description": "A subscription, including its state, plan, customer, payment method, and current billing cycle.",
 ///  "type": "object",
 ///  "required": [
 ///    "created_at",
@@ -22487,6 +28188,63 @@ pub struct Subscription {
     pub trial_end_date: ::std::option::Option<SubscriptionTrialEndDate>,
     pub updated_at: SubscriptionUpdated,
 }
+/// The unique identifier of the active (pre-paid) subscription cycle that this order collects payment for.
+///
+/// This is the current billing cycle whose recurring charges are being collected in advance by this order. For example, if a subscription cycle covers 1-31 July and the order is generated on 1 July, this field identifies that July cycle.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Subscription-Active-Cycle-Id",
+///  "description": "The unique identifier of the active (pre-paid) subscription cycle that this order collects payment for.\n\nThis is the current billing cycle whose recurring charges are being collected in advance by this order. For example, if a subscription cycle covers 1-31 July and the order is generated on 1 July, this field identifies that July cycle.",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct SubscriptionActiveCycleId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for SubscriptionActiveCycleId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<SubscriptionActiveCycleId> for ::uuid::Uuid {
+    fn from(value: SubscriptionActiveCycleId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for SubscriptionActiveCycleId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for SubscriptionActiveCycleId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for SubscriptionActiveCycleId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for SubscriptionActiveCycleId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for SubscriptionActiveCycleId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 /// Subscription amount in minor currency units (e.g., cents for USD, pence for GBP).
 ///
 /// For example, `9900` in `GBP` represents £99.00.
@@ -22499,45 +28257,47 @@ pub struct Subscription {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Amount",
 ///  "description": "Subscription amount in minor currency units (e.g., cents for USD, pence for GBP).\n\nFor example, `9900` in `GBP` represents £99.00.\n\n:::info\nConversion between major and minor units varies by currency. For instance, `100` minor units equal £1.00 in `GBP`, whereas in `ISK` they represent 100 units. For more details, see the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217).\n:::",
 ///  "type": "integer",
+///  "format": "int64",
 ///  "minimum": 0.0
 ///}
 /// ```text
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(transparent)]
-pub struct SubscriptionAmount(pub u64);
+pub struct SubscriptionAmount(pub i64);
 impl ::std::ops::Deref for SubscriptionAmount {
-    type Target = u64;
-    fn deref(&self) -> &u64 {
+    type Target = i64;
+    fn deref(&self) -> &i64 {
         &self.0
     }
 }
-impl ::std::convert::From<SubscriptionAmount> for u64 {
+impl ::std::convert::From<SubscriptionAmount> for i64 {
     fn from(value: SubscriptionAmount) -> Self {
         value.0
     }
 }
-impl ::std::convert::From<u64> for SubscriptionAmount {
-    fn from(value: u64) -> Self {
+impl ::std::convert::From<i64> for SubscriptionAmount {
+    fn from(value: i64) -> Self {
         Self(value)
     }
 }
 impl ::std::str::FromStr for SubscriptionAmount {
-    type Err = <u64 as ::std::str::FromStr>::Err;
+    type Err = <i64 as ::std::str::FromStr>::Err;
     fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
         Ok(Self(value.parse()?))
     }
 }
 impl ::std::convert::TryFrom<&str> for SubscriptionAmount {
-    type Error = <u64 as ::std::str::FromStr>::Err;
+    type Error = <i64 as ::std::str::FromStr>::Err;
     fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
         value.parse()
     }
 }
 impl ::std::convert::TryFrom<String> for SubscriptionAmount {
-    type Error = <u64 as ::std::str::FromStr>::Err;
+    type Error = <i64 as ::std::str::FromStr>::Err;
     fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
         value.parse()
     }
@@ -22547,12 +28307,14 @@ impl ::std::fmt::Display for SubscriptionAmount {
         self.0.fmt(f)
     }
 }
-///`SubscriptionChangePlan`
+///Request body for changing a subscription's plan variation, including the new variation ID and scheduling.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Change-Plan",
+///  "description": "Request body for changing a subscription's plan variation, including the new variation ID and scheduling.",
 ///  "type": "object",
 ///  "required": [
 ///    "plan_variation_id",
@@ -22604,6 +28366,7 @@ pub struct SubscriptionChangePlan {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Change-Plan-Reason",
 ///  "description": "The reason for the scheduled action. This field is informational and does not affect how the action is processed.\n\n| Value | Description |\n| ----- | ----------- |\n| `customer_request` | The action was requested by the customer. |\n| `merchant_request` | The action was initiated by the merchant. |",
 ///  "type": "string",
 ///  "enum": [
@@ -22749,6 +28512,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionChangePlanSc
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Created",
 ///  "description": "The date and time the subscription was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -22797,12 +28561,14 @@ impl ::std::fmt::Display for SubscriptionCreated {
         self.0.fmt(f)
     }
 }
-///`SubscriptionCreation`
+///Request body for creating a new subscription, including the plan variation, customer, and optional trial configuration.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Creation",
+///  "description": "Request body for creating a new subscription, including the plan variation, customer, and optional trial configuration.",
 ///  "type": "object",
 ///  "required": [
 ///    "customer_id",
@@ -22814,9 +28580,6 @@ impl ::std::fmt::Display for SubscriptionCreated {
 ///    },
 ///    "external_reference": {
 ///      "$ref": "#/components/schemas/Subscription-External-Reference"
-///    },
-///    "payment_method_id": {
-///      "$ref": "#/components/schemas/Payment-Method-Id"
 ///    },
 ///    "plan_variation_id": {
 ///      "$ref": "#/components/schemas/Subscription-Plan-Variation-Id"
@@ -22836,20 +28599,20 @@ pub struct SubscriptionCreation {
     pub customer_id: CustomerId,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub external_reference: ::std::option::Option<SubscriptionExternalReference>,
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub payment_method_id: ::std::option::Option<PaymentMethodId>,
     pub plan_variation_id: SubscriptionPlanVariationId,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub setup_order_redirect_url: ::std::option::Option<SetupOrderRedirectUrl>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub trial_duration: ::std::option::Option<SubscriptionTrialDuration>,
 }
-///`SubscriptionCycle`
+///A single billing cycle of a subscription, including its state, dates, and associated order.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle",
+///  "description": "A single billing cycle of a subscription, including its state, dates, and associated order.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -22932,6 +28695,7 @@ pub struct SubscriptionCycle {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-End-Date",
 ///  "description": "The date and time the subscription cycle ends in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -22986,6 +28750,7 @@ impl ::std::fmt::Display for SubscriptionCycleEndDate {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-Id",
 ///  "description": "Unique identifier for the subscription cycle.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -23050,6 +28815,7 @@ impl ::std::fmt::Display for SubscriptionCycleId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-Post-Billing-Order-Id",
 ///  "description": "The ID of the order created after the cycle's `usage_cutoff_date` to charge usage-based items accumulated during the cycle.\n\n| Scenario | Detail |\n| -------- | ------ |\n| Ongoing subscription | This order also acts as the next cycle's `order_id`, combining usage post-billing for the current cycle with pre-billing for the next. |\n| Last cycle | A standalone finishing order is created to charge all usage from this cycle. |\n| Subscription ended with unpaid cycles | The finishing order consolidates all outstanding usage charges, including any from previous cycles where payment failed. |\n\n:::note\nOnly present for cycles that include usage-based subscription items.\n:::",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -23104,6 +28870,7 @@ impl ::std::fmt::Display for SubscriptionCyclePostBillingOrderId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-Start-Date",
 ///  "description": "The date and time the subscription cycle starts in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -23168,6 +28935,7 @@ impl ::std::fmt::Display for SubscriptionCycleStartDate {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-State",
 ///  "description": "The state of the subscription cycle.\n\n| State | Description |\n| ----- | ----------- |\n| `pending` | The cycle has been created but has not yet started. A cycle can enter this state automatically when usage is reported for a future cycle via `POST /api/subscription-usages`. |\n| `active` | The cycle is currently active and in progress. |\n| `finished` | The cycle has completed. |",
 ///  "type": "string",
 ///  "enum": [
@@ -23250,6 +29018,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionCycleState {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-Trial",
 ///  "description": "Indicates whether this billing cycle occurs during the subscription's trial period.\n\nThis value is automatically calculated by the system based on the cycle's timing relative to the subscription's trial period. Returns `true` if the cycle is within the trial period (before `trial_end_date`), otherwise `false`. \n\nTrial cycles typically have different billing behavior, such as reduced or zero charges.",
 ///  "type": "boolean"
 ///}
@@ -23309,6 +29078,7 @@ impl ::std::fmt::Display for SubscriptionCycleTrial {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycle-Usage-Cutoff-Date",
 ///  "description": "The deadline for submitting or correcting usage records for this cycle, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nSet to 12 hours after the cycle's `end_date` by default. After this time, Revolut aggregates all reported usage records and creates the `post_billing_order_id` to initiate the charge.\n\n:::note\nOnly present for cycles that include usage-based subscription items.\n:::",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -23361,12 +29131,14 @@ impl ::std::fmt::Display for SubscriptionCycleUsageCutoffDate {
         self.0.fmt(f)
     }
 }
-///`SubscriptionCycles`
+///A paginated list of subscription billing cycles.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Cycles",
+///  "description": "A paginated list of subscription billing cycles.",
 ///  "type": "object",
 ///  "required": [
 ///    "cycles"
@@ -23400,6 +29172,47 @@ pub struct SubscriptionCycles {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub next_page_token: ::std::option::Option<::std::string::String>,
 }
+/// Subscription details linked to the order. Use this object to match an order with its underlying subscription and understand the billing context in which the order was created.
+///
+/// Only present on orders created by a subscription.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Subscription-Data",
+///  "description": "Subscription details linked to the order. Use this object to match an order with its underlying subscription and understand the billing context in which the order was created.\n\nOnly present on orders created by a subscription.",
+///  "type": "object",
+///  "required": [
+///    "billing_reason",
+///    "subscription_id"
+///  ],
+///  "properties": {
+///    "active_cycle_id": {
+///      "$ref": "#/components/schemas/Subscription-Active-Cycle-Id"
+///    },
+///    "billing_reason": {
+///      "$ref": "#/components/schemas/Subscription-Order-Billing-Reason"
+///    },
+///    "settled_cycle_id": {
+///      "$ref": "#/components/schemas/Subscription-Settled-Cycle-Id"
+///    },
+///    "subscription_id": {
+///      "$ref": "#/components/schemas/Subscription-Id"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SubscriptionData {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub active_cycle_id: ::std::option::Option<SubscriptionActiveCycleId>,
+    pub billing_reason: SubscriptionOrderBillingReason,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub settled_cycle_id: ::std::option::Option<SubscriptionSettledCycleId>,
+    pub subscription_id: SubscriptionId,
+}
 /// Optional external reference for the subscription.
 ///
 /// Use this field to store your own system's identifier for easy tracking and correlation.
@@ -23408,6 +29221,7 @@ pub struct SubscriptionCycles {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-External-Reference",
 ///  "description": "Optional external reference for the subscription.\n\nUse this field to store your own system's identifier for easy tracking and correlation.",
 ///  "type": "string",
 ///  "maxLength": 1024
@@ -23477,6 +29291,7 @@ impl<'de> ::serde::Deserialize<'de> for SubscriptionExternalReference {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Id",
 ///  "description": "Unique identifier for the subscription.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -23531,7 +29346,7 @@ impl ::std::fmt::Display for SubscriptionId {
 ///
 /// ```json
 ///{
-///  "title": "Subscription item",
+///  "title": "Subscription-Item",
 ///  "description": "A subscription item that defines a billing line within a plan phase. Can be either a fixed-fee (flat) item or a metered (usage) item.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -23561,7 +29376,7 @@ impl ::std::convert::From<SubscriptionItemUsage> for SubscriptionItem {
         Self::Usage(value)
     }
 }
-/// A merchant-defined identifier for a usage-based subscription item. You set this code on each usage item when creating a subscription plan, and supply it when reporting consumption on [Create a subscription usage endpoint](https://developer.revolut.com/docs/merchant/create-subscription-usage) to target the correct metered item.
+/// A merchant-defined identifier for a usage-based subscription item. You set this code on each usage item when creating a subscription plan, and supply it when reporting consumption on [Create a subscription usage endpoint](https://developer.revolut.com/docs/api/merchant#create-subscription-usage) to target the correct metered item.
 ///
 /// This allows a subscription with multiple usage items (e.g., `api_calls` and `storage_gb`) to receive consumption reports against the right item without relying on internal IDs.
 ///
@@ -23571,7 +29386,8 @@ impl ::std::convert::From<SubscriptionItemUsage> for SubscriptionItem {
 ///
 /// ```json
 ///{
-///  "description": "A merchant-defined identifier for a usage-based subscription item. You set this code on each usage item when creating a subscription plan, and supply it when reporting consumption on [Create a subscription usage endpoint](https://developer.revolut.com/docs/merchant/create-subscription-usage) to target the correct metered item.\n\nThis allows a subscription with multiple usage items (e.g., `api_calls` and `storage_gb`) to receive consumption reports against the right item without relying on internal IDs.\n\nThe code must be unique within a plan phase.",
+///  "title": "Subscription-Item-Code",
+///  "description": "A merchant-defined identifier for a usage-based subscription item. You set this code on each usage item when creating a subscription plan, and supply it when reporting consumption on [Create a subscription usage endpoint](https://developer.revolut.com/docs/api/merchant#create-subscription-usage) to target the correct metered item.\n\nThis allows a subscription with multiple usage items (e.g., `api_calls` and `storage_gb`) to receive consumption reports against the right item without relying on internal IDs.\n\nThe code must be unique within a plan phase.",
 ///  "type": "string",
 ///  "maxLength": 250
 ///}
@@ -23640,7 +29456,7 @@ impl<'de> ::serde::Deserialize<'de> for SubscriptionItemCode {
 ///
 /// ```json
 ///{
-///  "title": "Subscription item",
+///  "title": "Subscription-Item-Creation",
 ///  "description": "A subscription item for a plan phase. Can be either a fixed-fee (flat) item or a metered (usage) item.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -23676,6 +29492,7 @@ impl ::std::convert::From<SubscriptionItemUsageCreation> for SubscriptionItemCre
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Flat",
 ///  "description": "Object structure of flat subscription item.",
 ///  "type": "object",
 ///  "required": [
@@ -23690,7 +29507,8 @@ impl ::std::convert::From<SubscriptionItemUsageCreation> for SubscriptionItemCre
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Amount in minor currency units (e.g., cents for USD).",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "currency": {
 ///      "$ref": "#/components/schemas/Currency"
@@ -23737,6 +29555,7 @@ pub struct SubscriptionItemFlat {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Flat-Creation",
 ///  "description": "Object structure of flat subscription item.",
 ///  "type": "object",
 ///  "required": [
@@ -23750,7 +29569,8 @@ pub struct SubscriptionItemFlat {
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Amount in minor currency units (e.g., cents for USD).",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "currency": {
 ///      "$ref": "#/components/schemas/Currency"
@@ -23793,6 +29613,7 @@ pub struct SubscriptionItemFlatCreation {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Id",
 ///  "description": "The unique identifier of the subscription item.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -23847,6 +29668,7 @@ impl ::std::fmt::Display for SubscriptionItemId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Name",
 ///  "description": "The name of the subscription item.",
 ///  "type": "string",
 ///  "maxLength": 250
@@ -23920,6 +29742,7 @@ impl<'de> ::serde::Deserialize<'de> for SubscriptionItemName {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Package-Size",
 ///  "description": "The number of units grouped together as a single billable package. Used to enable pricing of items that are too inexpensive to charge individually.\n\nFor example, a `package_size` of `1000` with a unit price of 10 minor units (£0.10 in GBP) lets you sell 1000 tokens for £0.10 — effectively pricing each token at £0.0001, below the minimum chargeable amount.\n\nSet to `1` to price each unit individually.",
 ///  "type": "number"
 ///}
@@ -23973,6 +29796,7 @@ impl ::std::fmt::Display for SubscriptionItemPackageSize {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Quantity",
 ///  "description": "The quantity of the item.",
 ///  "type": "number"
 ///}
@@ -24020,12 +29844,14 @@ impl ::std::fmt::Display for SubscriptionItemQuantity {
         self.0.fmt(f)
     }
 }
-///`SubscriptionItemTier`
+///A pricing tier for a subscription item, defining a per-unit amount within a quantity range.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Tier",
+///  "description": "A pricing tier for a subscription item, defining a per-unit amount within a quantity range.",
 ///  "type": "object",
 ///  "required": [
 ///    "amount"
@@ -24033,7 +29859,8 @@ impl ::std::fmt::Display for SubscriptionItemQuantity {
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Per-unit amount in minor currency units (e.g., cents for USD) charged for usage within this tier's threshold range.",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "upper_quantity_threshold": {
 ///      "description": "The upper bound of the tier (exclusive). Null means unlimited.",
@@ -24060,6 +29887,7 @@ pub struct SubscriptionItemTier {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Type",
 ///  "description": "The type of subscription item.",
 ///  "type": "string",
 ///  "enum": [
@@ -24133,6 +29961,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionItemType {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Unit",
 ///  "description": "The unit of measurement for the item.",
 ///  "type": "string",
 ///  "maxLength": 100
@@ -24202,6 +30031,7 @@ impl<'de> ::serde::Deserialize<'de> for SubscriptionItemUnit {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Usage",
 ///  "description": "Object structure of usage subscription item.",
 ///  "type": "object",
 ///  "required": [
@@ -24216,7 +30046,8 @@ impl<'de> ::serde::Deserialize<'de> for SubscriptionItemUnit {
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Flat amount per unit in minor currency units. Mutually exclusive with `tiers`.",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "code": {
 ///      "$ref": "#/components/schemas/Subscription-Item-Code"
@@ -24278,6 +30109,7 @@ pub struct SubscriptionItemUsage {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Item-Usage-Creation",
 ///  "description": "Object structure for usage subscription item.",
 ///  "type": "object",
 ///  "required": [
@@ -24291,7 +30123,8 @@ pub struct SubscriptionItemUsage {
 ///  "properties": {
 ///    "amount": {
 ///      "description": "Flat amount per unit in minor currency units. Mutually exclusive with `tiers`.",
-///      "type": "integer"
+///      "type": "integer",
+///      "format": "int64"
 ///    },
 ///    "code": {
 ///      "$ref": "#/components/schemas/Subscription-Item-Code"
@@ -24349,6 +30182,7 @@ pub struct SubscriptionItemUsageCreation {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Items",
 ///  "description": "A list of subscription items for this phase.",
 ///  "type": "array",
 ///  "items": {
@@ -24382,6 +30216,7 @@ impl ::std::convert::From<::std::vec::Vec<SubscriptionItem>> for SubscriptionIte
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Items-Creation",
 ///  "description": "A list of subscription items for this phase.",
 ///  "type": "array",
 ///  "items": {
@@ -24409,6 +30244,91 @@ impl ::std::convert::From<::std::vec::Vec<SubscriptionItemCreation>> for Subscri
         Self(value)
     }
 }
+/// The reason this subscription order was created.
+///
+/// | Value | Description |
+/// | ----- | ----------- |
+/// | `cycle_billing` | The order was automatically generated to collect payment for an ongoing subscription cycle. `active_cycle_id` is present; `settled_cycle_id` is present if the previous cycle included usage-based products. |
+/// | `final_settlement` | The order was automatically generated after the subscription ended to collect outstanding usage-based charges. `active_cycle_id` is absent; `settled_cycle_id` is present. |
+/// | `setup_intent` | The order was manually created by the merchant or customer to update the payment method on file. `active_cycle_id` is absent; `settled_cycle_id` is absent. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Subscription-Order-Billing-Reason",
+///  "description": "The reason this subscription order was created.\n\n| Value | Description |\n| ----- | ----------- |\n| `cycle_billing` | The order was automatically generated to collect payment for an ongoing subscription cycle. `active_cycle_id` is present; `settled_cycle_id` is present if the previous cycle included usage-based products. |\n| `final_settlement` | The order was automatically generated after the subscription ended to collect outstanding usage-based charges. `active_cycle_id` is absent; `settled_cycle_id` is present. |\n| `setup_intent` | The order was manually created by the merchant or customer to update the payment method on file. `active_cycle_id` is absent; `settled_cycle_id` is absent. |",
+///  "type": "string",
+///  "enum": [
+///    "cycle_billing",
+///    "final_settlement",
+///    "setup_intent"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum SubscriptionOrderBillingReason {
+    #[serde(rename = "cycle_billing")]
+    CycleBilling,
+    #[serde(rename = "final_settlement")]
+    FinalSettlement,
+    #[serde(rename = "setup_intent")]
+    SetupIntent,
+}
+impl ::std::fmt::Display for SubscriptionOrderBillingReason {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::CycleBilling => f.write_str("cycle_billing"),
+            Self::FinalSettlement => f.write_str("final_settlement"),
+            Self::SetupIntent => f.write_str("setup_intent"),
+        }
+    }
+}
+impl ::std::str::FromStr for SubscriptionOrderBillingReason {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "cycle_billing" => Ok(Self::CycleBilling),
+            "final_settlement" => Ok(Self::FinalSettlement),
+            "setup_intent" => Ok(Self::SetupIntent),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for SubscriptionOrderBillingReason {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for SubscriptionOrderBillingReason {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for SubscriptionOrderBillingReason {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 /// The type of payment method used for the subscription.
 ///
 /// | Type | Description |
@@ -24420,6 +30340,7 @@ impl ::std::convert::From<::std::vec::Vec<SubscriptionItemCreation>> for Subscri
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Payment-Method-Type",
 ///  "description": "The type of payment method used for the subscription.\n\n| Type | Description |\n| ---- | ----------- |\n| `automatic` | Payments are automatically charged to the customer's saved payment method. |\n| `manual` | Payments require manual processing by the customer. |",
 ///  "type": "string",
 ///  "enum": [
@@ -24487,12 +30408,14 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionPaymentMetho
         value.parse()
     }
 }
-///`SubscriptionPlan`
+///A subscription plan, including its name, state, and pricing variations.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan",
+///  "description": "A subscription plan, including its name, state, and pricing variations.",
 ///  "type": "object",
 ///  "required": [
 ///    "created_at",
@@ -24550,6 +30473,7 @@ pub struct SubscriptionPlan {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Created",
 ///  "description": "The date and time the subscription plan was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -24598,12 +30522,14 @@ impl ::std::fmt::Display for SubscriptionPlanCreated {
         self.0.fmt(f)
     }
 }
-///`SubscriptionPlanCreation`
+///Request body for creating a subscription plan, including its name and pricing variations.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Creation",
+///  "description": "Request body for creating a subscription plan, including its name and pricing variations.",
 ///  "type": "object",
 ///  "required": [
 ///    "name",
@@ -24642,6 +30568,7 @@ pub struct SubscriptionPlanCreation {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Id",
 ///  "description": "Unique identifier for the subscription plan.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -24696,6 +30623,7 @@ impl ::std::fmt::Display for SubscriptionPlanId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Name",
 ///  "description": "The name of the subscription plan.",
 ///  "type": "string",
 ///  "maxLength": 1024,
@@ -24826,12 +30754,14 @@ impl ::std::fmt::Display for SubscriptionPlanOrdinal {
         self.0.fmt(f)
     }
 }
-///`SubscriptionPlanPhase`
+///A billing phase within a subscription plan variation, including its cycle duration, amount, and subscription items.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Phase",
+///  "description": "A billing phase within a subscription plan variation, including its cycle duration, amount, and subscription items.",
 ///  "type": "object",
 ///  "required": [
 ///    "cycle_duration",
@@ -24878,12 +30808,14 @@ pub struct SubscriptionPlanPhase {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub subscription_items: ::std::option::Option<SubscriptionItems>,
 }
-///`SubscriptionPlanPhaseCreation`
+///Request body for creating a billing phase within a subscription plan variation, including cycle duration, amount, and subscription items.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Phase-Creation",
+///  "description": "Request body for creating a billing phase within a subscription plan variation, including cycle duration, amount, and subscription items.",
 ///  "type": "object",
 ///  "required": [
 ///    "amount",
@@ -24931,6 +30863,7 @@ pub struct SubscriptionPlanPhaseCreation {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Phase-Id",
 ///  "description": "Unique identifier for the subscription plan phase.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -24990,6 +30923,7 @@ impl ::std::fmt::Display for SubscriptionPlanPhaseId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-State",
 ///  "description": "The state of the subscription plan.\n\n| State | Description |\n| ----- | ----------- |\n| `active` | The plan is active and can be used to create new subscriptions. |\n| `deactivated` | The plan has been deactivated and cannot be used for new subscriptions. |",
 ///  "type": "string",
 ///  "enum": [
@@ -25069,6 +31003,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionPlanState {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Trial-Duration",
 ///  "description": "The default trial period duration for this subscription plan in [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) (e.g., \"P14D\" for 14 days).\n\nThis value serves as the default trial duration for all subscriptions created from this plan. Individual subscriptions can override this value at creation time.\n\n:::note\nOnly days (`D`) are allowed. Time components such as hours, minutes, or seconds are not permitted.\n:::",
 ///  "type": "string",
 ///  "format": "duration",
@@ -25114,6 +31049,7 @@ impl ::std::fmt::Display for SubscriptionPlanTrialDuration {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Updated",
 ///  "description": "The date and time the subscription plan was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -25162,12 +31098,14 @@ impl ::std::fmt::Display for SubscriptionPlanUpdated {
         self.0.fmt(f)
     }
 }
-///`SubscriptionPlanVariation`
+///A subscription plan variation, including its ID and billing phases.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Variation",
+///  "description": "A subscription plan variation, including its ID and billing phases.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -25194,12 +31132,14 @@ pub struct SubscriptionPlanVariation {
     ///List of billing phases for this variation.
     pub phases: ::std::vec::Vec<SubscriptionPlanPhase>,
 }
-///`SubscriptionPlanVariationCreation`
+///Request body for creating a subscription plan variation, including its billing phases.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Variation-Creation",
+///  "description": "Request body for creating a subscription plan variation, including its billing phases.",
 ///  "type": "object",
 ///  "required": [
 ///    "phases"
@@ -25228,6 +31168,7 @@ pub struct SubscriptionPlanVariationCreation {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plan-Variation-Id",
 ///  "description": "Unique identifier for the subscription plan variation.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -25276,12 +31217,14 @@ impl ::std::fmt::Display for SubscriptionPlanVariationId {
         self.0.fmt(f)
     }
 }
-///`SubscriptionPlans`
+///A paginated list of subscription plans.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Plans",
+///  "description": "A paginated list of subscription plans.",
 ///  "type": "object",
 ///  "required": [
 ///    "subscription_plans"
@@ -25321,6 +31264,7 @@ pub struct SubscriptionPlans {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Scheduled-Action",
 ///  "description": "A pending scheduled action on the subscription, applied at the end of the current billing cycle.",
 ///  "type": "object",
 ///  "oneOf": [
@@ -25431,6 +31375,7 @@ pub struct SubscriptionScheduledActionChangePlan {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Scheduled-Action-Type",
 ///  "description": "The type of the scheduled action.\n\n| Value | Description |\n| ----- | ----------- |\n| `cancel` | A cancellation scheduled to take effect at the end of the current billing cycle. |\n| `change_plan_variation` | A plan variation change scheduled to take effect at the end of the current billing cycle. |",
 ///  "type": "string",
 ///  "enum": [
@@ -25498,6 +31443,63 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionScheduledAct
         value.parse()
     }
 }
+/// The unique identifier of the settled (post-paid) subscription cycle whose usage-based charges this order collects.
+///
+/// This is the previous billing cycle whose usage is being settled by this order. For example, if a subscription cycle covers usage from 1-30 June and the order is generated on 10 July, this field identifies that June cycle.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Subscription-Settled-Cycle-Id",
+///  "description": "The unique identifier of the settled (post-paid) subscription cycle whose usage-based charges this order collects.\n\nThis is the previous billing cycle whose usage is being settled by this order. For example, if a subscription cycle covers usage from 1-30 June and the order is generated on 10 July, this field identifies that June cycle.",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct SubscriptionSettledCycleId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for SubscriptionSettledCycleId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<SubscriptionSettledCycleId> for ::uuid::Uuid {
+    fn from(value: SubscriptionSettledCycleId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for SubscriptionSettledCycleId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for SubscriptionSettledCycleId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for SubscriptionSettledCycleId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for SubscriptionSettledCycleId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for SubscriptionSettledCycleId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 /// The date and time the subscription started in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
 ///
 /// This field is `null` until the subscription becomes active.
@@ -25506,6 +31508,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionScheduledAct
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Start-Date",
 ///  "description": "The date and time the subscription started in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nThis field is `null` until the subscription becomes active.",
 ///  "type": [
 ///    "string",
@@ -25555,6 +31558,7 @@ impl ::std::convert::From<::std::option::Option<::chrono::DateTime<::chrono::off
 ///
 /// ```json
 ///{
+///  "title": "Subscription-State",
 ///  "description": "The state of the subscription.\n\n| State | Description |\n| ----- | ----------- |\n| `pending` | The subscription has been created but is not yet active. This typically occurs when awaiting the first payment or setup completion. |\n| `active` | The subscription is currently active and billing cycles are processing normally. |\n| `overdue` | The subscription has a failed payment and is awaiting resolution. |\n| `paused` | The subscription has been temporarily paused and no billing will occur. |\n| `cancelled` | The subscription has been cancelled and will not renew. |\n| `finished` | The subscription has completed all billing cycles (for limited-duration subscriptions). |",
 ///  "type": "string",
 ///  "enum": [
@@ -25662,6 +31666,7 @@ impl ::std::convert::TryFrom<::std::string::String> for SubscriptionState {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Trial-Duration",
 ///  "description": "The trial period duration for this subscription in [ISO 8601 duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) (e.g., \"P14D\" for 14 days).\n\n### Override plan defaults\n\nSubscription plans can define a default trial duration. When creating a subscription, you can use this field to override the plan's default trial period:\n\n| Field value | Behaviour | Example |\n| ----------- | -------- | ------- |\n| **Not provided** | Uses the trial duration defined in the plan (if any) | Plan has `\"P7D\"` → subscription gets 7-day trial |\n| **Different value** | Overrides the plan's default trial duration | Plan has `\"P7D\"` → set to `\"P30D\"` for promotional offer, or `\"P3D\"` to reduce |\n| **`\"P0D\"`** | Explicitly skips the trial period | Plan has `\"P7D\"` → set to `\"P0D\"` to skip trial entirely |\n\n:::note\nOnly days (`D`) are allowed. Time components such as hours, minutes, or seconds are not permitted.\n:::",
 ///  "type": "string",
 ///  "format": "duration",
@@ -25715,6 +31720,7 @@ impl ::std::fmt::Display for SubscriptionTrialDuration {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Trial-End-Date",
 ///  "description": "The date and time when the subscription's trial period ends in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\nThis value is automatically calculated by the system as: `start_date` + `trial_duration`\n\nThe `trial_duration` used in the calculation comes from either:\n- The subscription's custom `trial_duration` (if provided at creation time), or\n- The plan's default `trial_duration` (if no override was specified)\n\nThis field is `null` when the subscription has no trial period (e.g., when `trial_duration` is not set or is `\"P0D\"`).",
 ///  "type": [
 ///    "string",
@@ -25749,12 +31755,14 @@ impl ::std::convert::From<::std::option::Option<::chrono::DateTime<::chrono::off
         Self(value)
     }
 }
-///`SubscriptionUpdate`
+///Request body for updating a subscription's external reference.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Update",
+///  "description": "Request body for updating a subscription's external reference.",
 ///  "type": "object",
 ///  "properties": {
 ///    "external_reference": {
@@ -25776,12 +31784,14 @@ impl ::std::default::Default for SubscriptionUpdate {
         }
     }
 }
-///`SubscriptionUpdateRenewalDate`
+///Request body for updating a subscription's renewal date.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Update-Renewal-Date",
+///  "description": "Request body for updating a subscription's renewal date.",
 ///  "type": "object",
 ///  "required": [
 ///    "renewal_date"
@@ -25809,6 +31819,7 @@ pub struct SubscriptionUpdateRenewalDate {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Updated",
 ///  "description": "The date and time the subscription was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -25857,12 +31868,14 @@ impl ::std::fmt::Display for SubscriptionUpdated {
         self.0.fmt(f)
     }
 }
-///`SubscriptionUsage`
+///A recorded usage entry for a subscription item, including quantity, date, and metadata.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage",
+///  "description": "A recorded usage entry for a subscription item, including quantity, date, and metadata.",
 ///  "type": "object",
 ///  "required": [
 ///    "created_at",
@@ -25925,6 +31938,7 @@ pub struct SubscriptionUsage {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Created-Date",
 ///  "description": "The date and time the usage record was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -25977,12 +31991,14 @@ impl ::std::fmt::Display for SubscriptionUsageCreatedDate {
         self.0.fmt(f)
     }
 }
-///`SubscriptionUsageCreation`
+///Request body for recording usage against a subscription item, including the subscription ID, item code, date, and quantity.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Creation",
+///  "description": "Request body for recording usage against a subscription item, including the subscription ID, item code, date, and quantity.",
 ///  "type": "object",
 ///  "required": [
 ///    "quantity",
@@ -26023,7 +32039,7 @@ pub struct SubscriptionUsageCreation {
 ///
 /// | Constraint | Detail |
 /// | ---------- | ------ |
-/// | Format | ISO 8601 date-time string (e.g., `YYYY-MM-DDTHH:mm:ssZ`). |
+/// | Format | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time string (e.g., `YYYY-MM-DDTHH:mm:ssZ`). |
 /// | Timezone | Must be UTC. |
 /// | Validation | Revolut uses this to identify the applicable billing cycle. Accepted for the active cycle (`start_date ≤ usage_date < end_date`), for a recently ended cycle before its `usage_cutoff_date`, and for the one next upcoming cycle. Other dates are rejected. |
 ///
@@ -26031,7 +32047,8 @@ pub struct SubscriptionUsageCreation {
 ///
 /// ```json
 ///{
-///  "description": "The timestamp indicating when the consumption actually occurred.\n\n| Constraint | Detail |\n| ---------- | ------ |\n| Format | ISO 8601 date-time string (e.g., `YYYY-MM-DDTHH:mm:ssZ`). |\n| Timezone | Must be UTC. |\n| Validation | Revolut uses this to identify the applicable billing cycle. Accepted for the active cycle (`start_date ≤ usage_date < end_date`), for a recently ended cycle before its `usage_cutoff_date`, and for the one next upcoming cycle. Other dates are rejected. |",
+///  "title": "Subscription-Usage-Date",
+///  "description": "The timestamp indicating when the consumption actually occurred.\n\n| Constraint | Detail |\n| ---------- | ------ |\n| Format | [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date-time string (e.g., `YYYY-MM-DDTHH:mm:ssZ`). |\n| Timezone | Must be UTC. |\n| Validation | Revolut uses this to identify the applicable billing cycle. Accepted for the active cycle (`start_date ≤ usage_date < end_date`), for a recently ended cycle before its `usage_cutoff_date`, and for the one next upcoming cycle. Other dates are rejected. |",
 ///  "type": "string",
 ///  "format": "date-time"
 ///}
@@ -26085,6 +32102,7 @@ impl ::std::fmt::Display for SubscriptionUsageDate {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Id",
 ///  "description": "The unique identifier of the usage record.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -26145,6 +32163,7 @@ impl ::std::fmt::Display for SubscriptionUsageId {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Metadata",
 ///  "description": "Key-value pairs you can attach to a usage record for your own tracking and reporting purposes.\n\n| Constraint | Detail |\n| ---------- | ------ |\n| Keys | Maximum 50 keys per record. |\n| Value types | String, number, or boolean only. |\n| Number precision | Up to 20 digits before and 20 digits after the decimal point. |",
 ///  "type": "object",
 ///  "maxProperties": 50,
@@ -26250,9 +32269,10 @@ impl ::std::convert::From<bool> for SubscriptionUsageMetadataValue {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Quantity",
 ///  "description": "The quantity of consumption to record for this usage report. \n\nSupports up to 20 digits before and 20 digits after the decimal point.",
 ///  "type": "number",
-///  "minimum": 0.0
+///  "exclusiveMinimum": 0.0
 ///}
 /// ```text
 /// </details>
@@ -26298,12 +32318,14 @@ impl ::std::fmt::Display for SubscriptionUsageQuantity {
         self.0.fmt(f)
     }
 }
-///`SubscriptionUsageUpdate`
+///Request body for updating a recorded subscription usage entry's quantity or metadata.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Update",
+///  "description": "Request body for updating a recorded subscription usage entry's quantity or metadata.",
 ///  "type": "object",
 ///  "properties": {
 ///    "metadata": {
@@ -26337,6 +32359,7 @@ impl ::std::default::Default for SubscriptionUsageUpdate {
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usage-Updated-Date",
 ///  "description": "The date and time the usage record was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -26389,12 +32412,14 @@ impl ::std::fmt::Display for SubscriptionUsageUpdatedDate {
         self.0.fmt(f)
     }
 }
-///`SubscriptionUsages`
+///A paginated list of subscription usage entries.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscription-Usages",
+///  "description": "A paginated list of subscription usage entries.",
 ///  "type": "object",
 ///  "properties": {
 ///    "next_page_token": {
@@ -26427,12 +32452,14 @@ impl ::std::default::Default for SubscriptionUsages {
         }
     }
 }
-///`Subscriptions`
+///A paginated list of subscriptions.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Subscriptions",
+///  "description": "A paginated list of subscriptions.",
 ///  "type": "object",
 ///  "required": [
 ///    "subscriptions"
@@ -26465,6 +32492,7 @@ pub struct Subscriptions {
 ///
 /// ```json
 ///{
+///  "title": "Supplier-Payment-Date",
 ///  "description": "[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time when the funds are released to merchants.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -26513,13 +32541,14 @@ impl ::std::fmt::Display for SupplierPaymentDate {
         self.0.fmt(f)
     }
 }
-///`SynchronousWebhook`
+///A synchronous webhook configuration for real-time address validation during fast checkout.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "SynchronousWebhook",
+///  "title": "Synchronous-Webhook",
+///  "description": "A synchronous webhook configuration for real-time address validation during fast checkout.",
 ///  "type": "object",
 ///  "required": [
 ///    "event_type",
@@ -26544,16 +32573,16 @@ impl ::std::fmt::Display for SupplierPaymentDate {
 ///      "$ref": "#/components/schemas/Location-Id"
 ///    },
 ///    "signing_key": {
-///      "description": "A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/merchant/merchant-api#authentication).",
+///      "description": "A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/api/merchant#authentication).",
 ///      "type": "string",
 ///      "pattern": "^swsk_[a-zA-Z0-9]{32}$"
 ///    },
 ///    "url": {
-///      "description": "The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 2000,
-///      "pattern": "^https:\\/{2}.+/gi"
+///      "pattern": "^https:\\/{2}.+"
 ///    }
 ///  }
 ///}
@@ -26571,11 +32600,11 @@ pub struct SynchronousWebhook {
     pub id: ::uuid::Uuid,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub location_id: ::std::option::Option<LocationId>,
-    ///A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/merchant/merchant-api#authentication).
+    ///A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/api/merchant#authentication).
     pub signing_key: SynchronousWebhookSigningKey,
     /// The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be `https`
@@ -26593,7 +32622,7 @@ pub struct SynchronousWebhook {
 ///
 /// ```json
 ///{
-///  "title": "SynchronousWebhookCreation",
+///  "title": "Synchronous-Webhook-Creation",
 ///  "description": "The `SynchronousWebhook` object allows merchants to register endpoints on their backend for receiving predefined event types. Currently, only address validation events are available.\n\nIn addition, merchants can specify locations representing their online stores, enabling them to set up different webhooks for different stores.",
 ///  "type": "object",
 ///  "required": [
@@ -26612,11 +32641,11 @@ pub struct SynchronousWebhook {
 ///      "$ref": "#/components/schemas/Location-Id"
 ///    },
 ///    "url": {
-///      "description": "The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///      "description": "The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///      "type": "string",
 ///      "format": "uri",
 ///      "maxLength": 2000,
-///      "pattern": "^https:\\/{2}.+/gi"
+///      "pattern": "^https:\\/{2}.+"
 ///    }
 ///  }
 ///}
@@ -26634,7 +32663,7 @@ pub struct SynchronousWebhookCreation {
     pub location_id: ::std::option::Option<LocationId>,
     /// The valid URL of the endpoint, that uses HTTPS URL schema. Revolut sends the shipping address of the customer to this URL for validation.
     ///
-    /// :::caution
+    /// :::warning
     /// Restrictions:
     /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
     /// - URI scheme is required and must be `https`
@@ -26788,13 +32817,13 @@ impl ::std::convert::TryFrom<::std::string::String> for SynchronousWebhookEventT
         value.parse()
     }
 }
-///A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/merchant/merchant-api#authentication).
+///A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/api/merchant#authentication).
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/merchant/merchant-api#authentication).",
+///  "description": "A randomly generated signing key, which can be used by merchants to authenticate requests from Revolut by verifying the signature. For more information, see: [Payload Signature](https://developer.revolut.com/docs/api/merchant#authentication).",
 ///  "type": "string",
 ///  "pattern": "^swsk_[a-zA-Z0-9]{32}$"
 ///}
@@ -26865,6 +32894,7 @@ impl<'de> ::serde::Deserialize<'de> for SynchronousWebhookSigningKey {
 ///
 /// ```json
 ///{
+///  "title": "Tax",
 ///  "description": "Details about a tax applied to the line item, including its name and the corresponding amount.",
 ///  "type": "object",
 ///  "required": [
@@ -26973,10 +33003,7 @@ impl<'de> ::serde::Deserialize<'de> for TaxName {
 ///  "description": "Represents a Revolut Terminal device.",
 ///  "type": "object",
 ///  "required": [
-///    "battery_level",
 ///    "id",
-///    "last_online_at",
-///    "name",
 ///    "online",
 ///    "serial_number",
 ///    "type"
@@ -26984,6 +33011,9 @@ impl<'de> ::serde::Deserialize<'de> for TaxName {
 ///  "properties": {
 ///    "battery_level": {
 ///      "$ref": "#/components/schemas/Terminal-Battery-Level"
+///    },
+///    "device_id": {
+///      "$ref": "#/components/schemas/Terminal-Device-Id"
 ///    },
 ///    "id": {
 ///      "$ref": "#/components/schemas/Terminal-Id"
@@ -27009,10 +33039,15 @@ impl<'de> ::serde::Deserialize<'de> for TaxName {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Terminal {
-    pub battery_level: TerminalBatteryLevel,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub battery_level: ::std::option::Option<TerminalBatteryLevel>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub device_id: ::std::option::Option<TerminalDeviceId>,
     pub id: TerminalId,
-    pub last_online_at: TerminalLastOnlineAt,
-    pub name: TerminalName,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub last_online_at: ::std::option::Option<TerminalLastOnlineAt>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name: ::std::option::Option<TerminalName>,
     pub online: TerminalOnline,
     pub serial_number: TerminalSerialNumber,
     #[serde(rename = "type")]
@@ -27024,7 +33059,7 @@ pub struct Terminal {
 ///
 /// ```json
 ///{
-///  "title": "Terminal battery level",
+///  "title": "Terminal-Battery-Level",
 ///  "description": "The current battery level of the terminal as a percentage (0-100).",
 ///  "type": "integer",
 ///  "maximum": 100.0,
@@ -27074,13 +33109,116 @@ impl ::std::fmt::Display for TerminalBatteryLevel {
         self.0.fmt(f)
     }
 }
+///The unique identifier of the Revolut app installed on the terminal, assigned during device pairing. Only returned for Newland terminal types.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Terminal-Device-Id",
+///  "description": "The unique identifier of the Revolut app installed on the terminal, assigned during device pairing. Only returned for Newland terminal types.",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct TerminalDeviceId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for TerminalDeviceId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<TerminalDeviceId> for ::uuid::Uuid {
+    fn from(value: TerminalDeviceId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for TerminalDeviceId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for TerminalDeviceId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for TerminalDeviceId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for TerminalDeviceId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for TerminalDeviceId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+/// The hardware identifier of the Revolut Terminal device used to process the payment.
+///
+/// :::note
+/// Only present for card-present transactions processed via Revolut Terminal.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Terminal-Hardware-Id",
+///  "description": "The hardware identifier of the Revolut Terminal device used to process the payment.\n\n:::note\nOnly present for card-present transactions processed via Revolut Terminal.\n:::",
+///  "type": "string"
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
+#[serde(transparent)]
+pub struct TerminalHardwareId(pub ::std::string::String);
+impl ::std::ops::Deref for TerminalHardwareId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<TerminalHardwareId> for ::std::string::String {
+    fn from(value: TerminalHardwareId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for TerminalHardwareId {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for TerminalHardwareId {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::fmt::Display for TerminalHardwareId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///The unique identifier of the terminal.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Terminal ID",
+///  "title": "Terminal-Id",
 ///  "description": "The unique identifier of the terminal.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -27135,7 +33273,7 @@ impl ::std::fmt::Display for TerminalId {
 ///
 /// ```json
 ///{
-///  "title": "Terminal last online timestamp",
+///  "title": "Terminal-Last-Online-At",
 ///  "description": "The date and time when the terminal was last seen online.",
 ///  "type": "string",
 ///  "format": "date-time"
@@ -27190,7 +33328,7 @@ impl ::std::fmt::Display for TerminalLastOnlineAt {
 ///
 /// ```json
 ///{
-///  "title": "Terminal name",
+///  "title": "Terminal-Name",
 ///  "description": "The name of the terminal device.",
 ///  "type": "string"
 ///}
@@ -27239,7 +33377,7 @@ impl ::std::fmt::Display for TerminalName {
 ///
 /// ```json
 ///{
-///  "title": "Terminal online status",
+///  "title": "Terminal-Online",
 ///  "description": "Indicates whether the terminal is currently online and connected.\n\n| Value | Description |\n|-------|-------------|\n| `true` | Terminal is online and available |\n| `false` | Terminal is offline |",
 ///  "type": "boolean"
 ///}
@@ -27298,7 +33436,7 @@ impl ::std::fmt::Display for TerminalOnline {
 ///
 /// ```json
 ///{
-///  "title": "Terminal operation mode",
+///  "title": "Terminal-Operation-Mode",
 ///  "description": "The operation mode of the terminal.\n\n  | Value | Description |\n|-------|-------------|\n| `pos` | Returns only terminals in Pay at Counter mode |\n| `payment_acceptance` | Returns only terminals in standard checkout mode |",
 ///  "type": "string",
 ///  "enum": [
@@ -27372,7 +33510,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TerminalOperationMode {
 ///
 /// ```json
 ///{
-///  "title": "Terminal serial number",
+///  "title": "Terminal-Serial-Number",
 ///  "description": "The serial number of the terminal device.",
 ///  "type": "string"
 ///}
@@ -27416,7 +33554,7 @@ impl ::std::fmt::Display for TerminalSerialNumber {
 ///
 /// ```json
 ///{
-///  "title": "Terminal type",
+///  "title": "Terminal-Type",
 ///  "description": "The hardware type/model of the terminal device.",
 ///  "type": "string",
 ///  "enum": [
@@ -27500,6 +33638,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TerminalType {
 ///
 /// ```json
 ///{
+///  "title": "Terminals",
 ///  "description": "List of terminal devices.",
 ///  "type": "array",
 ///  "items": {
@@ -27533,7 +33672,7 @@ impl ::std::convert::From<::std::vec::Vec<Terminal>> for Terminals {
 ///
 /// ```json
 ///{
-///  "title": "Terminals response",
+///  "title": "Terminals-Response",
 ///  "description": "Response containing a list of terminals.",
 ///  "type": "object",
 ///  "required": [
@@ -27557,7 +33696,7 @@ pub struct TerminalsResponse {
 ///
 /// ```json
 ///{
-///  "title": "three_ds",
+///  "title": "Three-Ds",
 ///  "description": "Information about the 3DS challenge.",
 ///  "type": "object",
 ///  "required": [
@@ -27568,7 +33707,7 @@ pub struct TerminalsResponse {
 ///    "acs_url": {
 ///      "description": "The URL of the authentication challenge.",
 ///      "type": "string",
-///      "format": "url"
+///      "format": "uri"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Authentication-Challenge-Type"
@@ -27590,7 +33729,7 @@ pub struct ThreeDs {
 ///
 /// ```json
 ///{
-///  "title": "three_ds_fingerprint",
+///  "title": "Three-Ds-Fingerprint",
 ///  "description": "Information about the 3DS fingerprint challenge.",
 ///  "type": "object",
 ///  "required": [
@@ -27607,7 +33746,7 @@ pub struct ThreeDs {
 ///    "fingerprint_url": {
 ///      "description": "The URL of the fingerprint. (Used only internally by Revolut.)",
 ///      "type": "string",
-///      "format": "url"
+///      "format": "uri"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Authentication-Challenge-Type"
@@ -27632,7 +33771,7 @@ pub struct ThreeDsFingerprint {
 ///
 /// ```json
 ///{
-///  "title": "three_ds_fingerprint",
+///  "title": "Three-Ds-Fingerprint-v2",
 ///  "description": "Information about the 3DS fingerprint challenge.",
 ///  "type": "object",
 ///  "required": [
@@ -27641,9 +33780,7 @@ pub struct ThreeDsFingerprint {
 ///  ],
 ///  "properties": {
 ///    "fingerprint_html": {
-///      "description": "Base64-encoded HTML string for the 3DS fingerprint challenge. This HTML is fully\nconstructed by Revolut — no modifications are needed.\n\nDecode this value using a `base64` decoder and render the resulting HTML in your\nfront-end application. Revolut automatically moves the payment to the full 3DS\nchallenge if the fingerprint is not handled within 15 seconds.",
-///      "type": "string",
-///      "format": "byte"
+///      "$ref": "#/components/schemas/Base64-Encoded-HTML"
 ///    },
 ///    "type": {
 ///      "$ref": "#/components/schemas/Authentication-Challenge-Type"
@@ -27654,13 +33791,7 @@ pub struct ThreeDsFingerprint {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct ThreeDsFingerprintV2 {
-    /// Base64-encoded HTML string for the 3DS fingerprint challenge. This HTML is fully
-    /// constructed by Revolut — no modifications are needed.
-    ///
-    /// Decode this value using a `base64` decoder and render the resulting HTML in your
-    /// front-end application. Revolut automatically moves the payment to the full 3DS
-    /// challenge if the fingerprint is not handled within 15 seconds.
-    pub fingerprint_html: ::std::string::String,
+    pub fingerprint_html: Base64EncodedHtml,
     #[serde(rename = "type")]
     pub type_: AuthenticationChallengeType,
 }
@@ -27670,6 +33801,7 @@ pub struct ThreeDsFingerprintV2 {
 ///
 /// ```json
 ///{
+///  "title": "Ticket",
 ///  "description": "Object containing information about a ticket associated with the booking.",
 ///  "type": "object",
 ///  "required": [
@@ -27707,6 +33839,7 @@ pub struct Ticket {
 ///
 /// ```json
 ///{
+///  "title": "Upcoming-Payment",
 ///  "description": "Object containing information about upcoming payments associated with the order.",
 ///  "type": "object",
 ///  "required": [
@@ -27720,7 +33853,7 @@ pub struct Ticket {
 ///      "format": "date-time"
 ///    },
 ///    "payment_method_id": {
-///      "description": "The unique ID of the customer's payment method used to complete the scheduled payment.\n\n:::info\nFor more information about operations related to customer's payment methods, see:\n  - [Retrieve payment method list of a customer](https://developer.revolut.com/docs/merchant/retrieve-payment-method-list)\n  - [Retrieve a customer's payment method](https://developer.revolut.com/docs/merchant/retrieve-payment-method)\n  - [Update a customer's payment method](https://developer.revolut.com/docs/merchant/update-payment-method)\n  - [Delete a customer's payment method](https://developer.revolut.com/docs/merchant/delete-payment-method)\n:::",
+///      "description": "The unique ID of the customer's payment method used to complete the scheduled payment.\n\n:::info\nFor more information about operations related to customer's payment methods, see:\n  - [Retrieve payment method list of a customer](https://developer.revolut.com/docs/api/merchant#retrieve-payment-method-list)\n  - [Retrieve a customer's payment method](https://developer.revolut.com/docs/api/merchant#retrieve-payment-method)\n  - [Update a customer's payment method](https://developer.revolut.com/docs/api/merchant#update-payment-method)\n  - [Delete a customer's payment method](https://developer.revolut.com/docs/api/merchant#delete-payment-method)\n:::",
 ///      "type": "string"
 ///    }
 ///  }
@@ -27735,10 +33868,10 @@ pub struct UpcomingPayment {
     ///
     /// :::info
     /// For more information about operations related to customer's payment methods, see:
-    ///   - [Retrieve payment method list of a customer](https://developer.revolut.com/docs/merchant/retrieve-payment-method-list)
-    ///   - [Retrieve a customer's payment method](https://developer.revolut.com/docs/merchant/retrieve-payment-method)
-    ///   - [Update a customer's payment method](https://developer.revolut.com/docs/merchant/update-payment-method)
-    ///   - [Delete a customer's payment method](https://developer.revolut.com/docs/merchant/delete-payment-method)
+    ///   - [Retrieve payment method list of a customer](https://developer.revolut.com/docs/api/merchant#retrieve-payment-method-list)
+    ///   - [Retrieve a customer's payment method](https://developer.revolut.com/docs/api/merchant#retrieve-payment-method)
+    ///   - [Update a customer's payment method](https://developer.revolut.com/docs/api/merchant#update-payment-method)
+    ///   - [Delete a customer's payment method](https://developer.revolut.com/docs/api/merchant#delete-payment-method)
     /// :::
     pub payment_method_id: ::std::string::String,
 }
@@ -27754,6 +33887,7 @@ pub struct UpcomingPayment {
 ///
 /// ```json
 ///{
+///  "title": "Usage-Aggregation-Method",
 ///  "description": "The method used to aggregate usage events over a billing cycle to calculate the chargeable amount.\n\n| Value | Behaviour |\n| ----- | --------- |\n| `sum` | Totals all reported usage events during the cycle. Use for cumulative metrics (e.g., API calls, data transferred). |\n| `latest` | Uses the most recently reported value at the end of the cycle. If no usage is reported in a cycle, `0` is used — values do not carry over from previous cycles. Use for gauge-style metrics (e.g., active seats). |\n| `max` | Uses the peak value reported during the cycle. Use for capacity-based billing (e.g., max concurrent connections). |",
 ///  "type": "string",
 ///  "enum": [
@@ -27833,16 +33967,19 @@ impl ::std::convert::TryFrom<::std::string::String> for UsageAggregationMethod {
 ///   | Object | Event types |
 ///   | --------- | ----------- |
 ///   | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |
-///   | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |
+///   | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_AUTHORISATION_STARTED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |
 ///   | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |
 ///   | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |
 ///   | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |
+///   | `Disbursement`  | <ul> <li>`DISBURSEMENT_COMPLETED`</li> <li>`DISBURSEMENT_DECLINED`</li> </ul> |
+///   | `Disbursement refund`  | <ul> <li>`DISBURSEMENT_REFUND_COMPLETED`</li> </ul> |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The event type of the webhook notification that's sent by Revolut to your webhook URL.\n\nEach event is related to status changes of a specific object in the Merchant API:\n\n  | Object | Event types |\n  | --------- | ----------- |\n  | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |\n  | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |\n  | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |\n  | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |\n  | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |",
+///  "title": "Webhook-Callback-Event",
+///  "description": "The event type of the webhook notification that's sent by Revolut to your webhook URL.\n\nEach event is related to status changes of a specific object in the Merchant API:\n\n  | Object | Event types |\n  | --------- | ----------- |\n  | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |\n  | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_AUTHORISATION_STARTED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |\n  | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |\n  | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |\n  | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |\n  | `Disbursement`  | <ul> <li>`DISBURSEMENT_COMPLETED`</li> <li>`DISBURSEMENT_DECLINED`</li> </ul> |\n  | `Disbursement refund`  | <ul> <li>`DISBURSEMENT_REFUND_COMPLETED`</li> </ul> |",
 ///  "type": "string",
 ///  "enum": [
 ///    "ORDER_COMPLETED",
@@ -27854,6 +33991,7 @@ impl ::std::convert::TryFrom<::std::string::String> for UsageAggregationMethod {
 ///    "ORDER_INCREMENTAL_AUTHORISATION_FAILED",
 ///    "ORDER_PAYMENT_AUTHENTICATION_CHALLENGED",
 ///    "ORDER_PAYMENT_AUTHENTICATED",
+///    "ORDER_PAYMENT_AUTHORISATION_STARTED",
 ///    "ORDER_PAYMENT_DECLINED",
 ///    "ORDER_PAYMENT_FAILED",
 ///    "SUBSCRIPTION_INITIATED",
@@ -27866,7 +34004,10 @@ impl ::std::convert::TryFrom<::std::string::String> for UsageAggregationMethod {
 ///    "DISPUTE_ACTION_REQUIRED",
 ///    "DISPUTE_UNDER_REVIEW",
 ///    "DISPUTE_WON",
-///    "DISPUTE_LOST"
+///    "DISPUTE_LOST",
+///    "DISBURSEMENT_COMPLETED",
+///    "DISBURSEMENT_DECLINED",
+///    "DISBURSEMENT_REFUND_COMPLETED"
 ///  ]
 ///}
 /// ```text
@@ -27902,6 +34043,8 @@ pub enum WebhookCallbackEvent {
     OrderPaymentAuthenticationChallenged,
     #[serde(rename = "ORDER_PAYMENT_AUTHENTICATED")]
     OrderPaymentAuthenticated,
+    #[serde(rename = "ORDER_PAYMENT_AUTHORISATION_STARTED")]
+    OrderPaymentAuthorisationStarted,
     #[serde(rename = "ORDER_PAYMENT_DECLINED")]
     OrderPaymentDeclined,
     #[serde(rename = "ORDER_PAYMENT_FAILED")]
@@ -27928,6 +34071,12 @@ pub enum WebhookCallbackEvent {
     DisputeWon,
     #[serde(rename = "DISPUTE_LOST")]
     DisputeLost,
+    #[serde(rename = "DISBURSEMENT_COMPLETED")]
+    DisbursementCompleted,
+    #[serde(rename = "DISBURSEMENT_DECLINED")]
+    DisbursementDeclined,
+    #[serde(rename = "DISBURSEMENT_REFUND_COMPLETED")]
+    DisbursementRefundCompleted,
 }
 impl ::std::fmt::Display for WebhookCallbackEvent {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -27949,6 +34098,9 @@ impl ::std::fmt::Display for WebhookCallbackEvent {
                 f.write_str("ORDER_PAYMENT_AUTHENTICATION_CHALLENGED")
             }
             Self::OrderPaymentAuthenticated => f.write_str("ORDER_PAYMENT_AUTHENTICATED"),
+            Self::OrderPaymentAuthorisationStarted => {
+                f.write_str("ORDER_PAYMENT_AUTHORISATION_STARTED")
+            }
             Self::OrderPaymentDeclined => f.write_str("ORDER_PAYMENT_DECLINED"),
             Self::OrderPaymentFailed => f.write_str("ORDER_PAYMENT_FAILED"),
             Self::SubscriptionInitiated => f.write_str("SUBSCRIPTION_INITIATED"),
@@ -27962,6 +34114,9 @@ impl ::std::fmt::Display for WebhookCallbackEvent {
             Self::DisputeUnderReview => f.write_str("DISPUTE_UNDER_REVIEW"),
             Self::DisputeWon => f.write_str("DISPUTE_WON"),
             Self::DisputeLost => f.write_str("DISPUTE_LOST"),
+            Self::DisbursementCompleted => f.write_str("DISBURSEMENT_COMPLETED"),
+            Self::DisbursementDeclined => f.write_str("DISBURSEMENT_DECLINED"),
+            Self::DisbursementRefundCompleted => f.write_str("DISBURSEMENT_REFUND_COMPLETED"),
         }
     }
 }
@@ -27986,6 +34141,7 @@ impl ::std::str::FromStr for WebhookCallbackEvent {
                 Ok(Self::OrderPaymentAuthenticationChallenged)
             }
             "ORDER_PAYMENT_AUTHENTICATED" => Ok(Self::OrderPaymentAuthenticated),
+            "ORDER_PAYMENT_AUTHORISATION_STARTED" => Ok(Self::OrderPaymentAuthorisationStarted),
             "ORDER_PAYMENT_DECLINED" => Ok(Self::OrderPaymentDeclined),
             "ORDER_PAYMENT_FAILED" => Ok(Self::OrderPaymentFailed),
             "SUBSCRIPTION_INITIATED" => Ok(Self::SubscriptionInitiated),
@@ -27999,6 +34155,9 @@ impl ::std::str::FromStr for WebhookCallbackEvent {
             "DISPUTE_UNDER_REVIEW" => Ok(Self::DisputeUnderReview),
             "DISPUTE_WON" => Ok(Self::DisputeWon),
             "DISPUTE_LOST" => Ok(Self::DisputeLost),
+            "DISBURSEMENT_COMPLETED" => Ok(Self::DisbursementCompleted),
+            "DISBURSEMENT_DECLINED" => Ok(Self::DisbursementDeclined),
+            "DISBURSEMENT_REFUND_COMPLETED" => Ok(Self::DisbursementRefundCompleted),
             _ => Err("invalid value".into()),
         }
     }
@@ -28025,13 +34184,14 @@ impl ::std::convert::TryFrom<::std::string::String> for WebhookCallbackEvent {
         value.parse()
     }
 }
-///`WebhookCreation`
+///Request body for creating or updating a webhook, including the endpoint URL and subscribed events.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "title": "Webhook schema for creation and update operations",
+///  "title": "Webhook-Creation",
+///  "description": "Request body for creating or updating a webhook, including the endpoint URL and subscribed events.",
 ///  "type": "object",
 ///  "required": [
 ///    "events",
@@ -28053,12 +34213,96 @@ pub struct WebhookCreation {
     pub events: WebhookEvents,
     pub url: WebhookUrl,
 }
-///`WebhookDisputeEvent`
+///A webhook event payload for disbursement-related events, including the disbursement ID.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Disbursement-Event",
+///  "description": "A webhook event payload for disbursement-related events, including the disbursement ID.",
+///  "type": "object",
+///  "required": [
+///    "event",
+///    "id"
+///  ],
+///  "properties": {
+///    "event": {
+///      "$ref": "#/components/schemas/Webhook-Callback-Event"
+///    },
+///    "id": {
+///      "description": "The ID of the disbursement the event is related to.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "reference": {
+///      "$ref": "#/components/schemas/Disbursement-Reference"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct WebhookDisbursementEvent {
+    pub event: WebhookCallbackEvent,
+    ///The ID of the disbursement the event is related to.
+    pub id: ::uuid::Uuid,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub reference: ::std::option::Option<DisbursementReference>,
+}
+///A webhook event payload for disbursement-refund-related events, including the disbursement refund ID.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Webhook-Disbursement-Refund-Event",
+///  "description": "A webhook event payload for disbursement-refund-related events, including the disbursement refund ID.",
+///  "type": "object",
+///  "required": [
+///    "event",
+///    "id",
+///    "original_disbursement_id"
+///  ],
+///  "properties": {
+///    "event": {
+///      "$ref": "#/components/schemas/Webhook-Callback-Event"
+///    },
+///    "id": {
+///      "description": "The ID of the disbursement refund the event is related to.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_disbursement_id": {
+///      "description": "The ID of the disbursement that was refunded.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "original_reference": {
+///      "$ref": "#/components/schemas/Disbursement-Reference"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct WebhookDisbursementRefundEvent {
+    pub event: WebhookCallbackEvent,
+    ///The ID of the disbursement refund the event is related to.
+    pub id: ::uuid::Uuid,
+    ///The ID of the disbursement that was refunded.
+    pub original_disbursement_id: ::uuid::Uuid,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub original_reference: ::std::option::Option<DisbursementReference>,
+}
+///A webhook event payload for dispute-related events, including the dispute ID.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "title": "Webhook-Dispute-Event",
+///  "description": "A webhook event payload for dispute-related events, including the dispute ID.",
 ///  "type": "object",
 ///  "required": [
 ///    "dispute_id",
@@ -28090,16 +34334,19 @@ pub struct WebhookDisputeEvent {
 ///   | Object | Event types |
 ///   | --------- | ----------- |
 ///   | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |
-///   | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |
+///   | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_AUTHORISATION_STARTED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |
 ///   | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |
 ///   | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |
 ///   | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |
+///   | `Disbursement`  | <ul> <li>`DISBURSEMENT_COMPLETED`</li> <li>`DISBURSEMENT_DECLINED`</li> </ul> |
+///   | `Disbursement refund`  | <ul> <li>`DISBURSEMENT_REFUND_COMPLETED`</li> </ul> |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "List of event types that the webhook is configured to listen to.\n\nEach event is related to status changes of a specific object in the Merchant API:\n\n  | Object | Event types |\n  | --------- | ----------- |\n  | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |\n  | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |\n  | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |\n  | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |\n  | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |",
+///  "title": "Webhook-Events",
+///  "description": "List of event types that the webhook is configured to listen to.\n\nEach event is related to status changes of a specific object in the Merchant API:\n\n  | Object | Event types |\n  | --------- | ----------- |\n  | `Order`   | <ul> <li>`ORDER_COMPLETED`</li> <li>`ORDER_AUTHORISED`</li> <li>`ORDER_CANCELLED`</li> <li>`ORDER_FAILED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_AUTHORISED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_DECLINED`</li> <li>`ORDER_INCREMENTAL_AUTHORISATION_FAILED`</li> </ul> |\n  | `Payment` | <ul> <li>`ORDER_PAYMENT_AUTHENTICATION_CHALLENGED`</li> <li>`ORDER_PAYMENT_AUTHENTICATED`</li> <li>`ORDER_PAYMENT_AUTHORISATION_STARTED`</li> <li>`ORDER_PAYMENT_DECLINED`</li> <li>`ORDER_PAYMENT_FAILED`</li> </ul> |\n  | `Subscription`  | <ul> <li>`SUBSCRIPTION_INITIATED`</li> <li>`SUBSCRIPTION_FINISHED`</li> <li>`SUBSCRIPTION_CANCELLED`</li> <li>`SUBSCRIPTION_OVERDUE`</li></ul> |\n  | `Payout`  | <ul> <li>`PAYOUT_INITIATED`</li> <li>`PAYOUT_COMPLETED`</li> <li>`PAYOUT_FAILED`</li> </ul> |\n  | `Dispute`  | <ul> <li>`DISPUTE_ACTION_REQUIRED`</li> <li>`DISPUTE_UNDER_REVIEW`</li> <li>`DISPUTE_WON`</li> <li>`DISPUTE_LOST`</li></ul> |\n  | `Disbursement`  | <ul> <li>`DISBURSEMENT_COMPLETED`</li> <li>`DISBURSEMENT_DECLINED`</li> </ul> |\n  | `Disbursement refund`  | <ul> <li>`DISBURSEMENT_REFUND_COMPLETED`</li> </ul> |",
 ///  "type": "array",
 ///  "items": {
 ///    "description": "The available event types your can listen to.",
@@ -28114,6 +34361,7 @@ pub struct WebhookDisputeEvent {
 ///      "ORDER_INCREMENTAL_AUTHORISATION_FAILED",
 ///      "ORDER_PAYMENT_AUTHENTICATION_CHALLENGED",
 ///      "ORDER_PAYMENT_AUTHENTICATED",
+///      "ORDER_PAYMENT_AUTHORISATION_STARTED",
 ///      "ORDER_PAYMENT_DECLINED",
 ///      "ORDER_PAYMENT_FAILED",
 ///      "SUBSCRIPTION_INITIATED",
@@ -28126,7 +34374,10 @@ pub struct WebhookDisputeEvent {
 ///      "DISPUTE_ACTION_REQUIRED",
 ///      "DISPUTE_UNDER_REVIEW",
 ///      "DISPUTE_WON",
-///      "DISPUTE_LOST"
+///      "DISPUTE_LOST",
+///      "DISBURSEMENT_COMPLETED",
+///      "DISBURSEMENT_DECLINED",
+///      "DISBURSEMENT_REFUND_COMPLETED"
 ///    ]
 ///  },
 ///  "minItems": 1
@@ -28170,6 +34421,7 @@ impl ::std::convert::From<::std::vec::Vec<WebhookEventsItem>> for WebhookEvents 
 ///    "ORDER_INCREMENTAL_AUTHORISATION_FAILED",
 ///    "ORDER_PAYMENT_AUTHENTICATION_CHALLENGED",
 ///    "ORDER_PAYMENT_AUTHENTICATED",
+///    "ORDER_PAYMENT_AUTHORISATION_STARTED",
 ///    "ORDER_PAYMENT_DECLINED",
 ///    "ORDER_PAYMENT_FAILED",
 ///    "SUBSCRIPTION_INITIATED",
@@ -28182,7 +34434,10 @@ impl ::std::convert::From<::std::vec::Vec<WebhookEventsItem>> for WebhookEvents 
 ///    "DISPUTE_ACTION_REQUIRED",
 ///    "DISPUTE_UNDER_REVIEW",
 ///    "DISPUTE_WON",
-///    "DISPUTE_LOST"
+///    "DISPUTE_LOST",
+///    "DISBURSEMENT_COMPLETED",
+///    "DISBURSEMENT_DECLINED",
+///    "DISBURSEMENT_REFUND_COMPLETED"
 ///  ]
 ///}
 /// ```text
@@ -28218,6 +34473,8 @@ pub enum WebhookEventsItem {
     OrderPaymentAuthenticationChallenged,
     #[serde(rename = "ORDER_PAYMENT_AUTHENTICATED")]
     OrderPaymentAuthenticated,
+    #[serde(rename = "ORDER_PAYMENT_AUTHORISATION_STARTED")]
+    OrderPaymentAuthorisationStarted,
     #[serde(rename = "ORDER_PAYMENT_DECLINED")]
     OrderPaymentDeclined,
     #[serde(rename = "ORDER_PAYMENT_FAILED")]
@@ -28244,6 +34501,12 @@ pub enum WebhookEventsItem {
     DisputeWon,
     #[serde(rename = "DISPUTE_LOST")]
     DisputeLost,
+    #[serde(rename = "DISBURSEMENT_COMPLETED")]
+    DisbursementCompleted,
+    #[serde(rename = "DISBURSEMENT_DECLINED")]
+    DisbursementDeclined,
+    #[serde(rename = "DISBURSEMENT_REFUND_COMPLETED")]
+    DisbursementRefundCompleted,
 }
 impl ::std::fmt::Display for WebhookEventsItem {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -28265,6 +34528,9 @@ impl ::std::fmt::Display for WebhookEventsItem {
                 f.write_str("ORDER_PAYMENT_AUTHENTICATION_CHALLENGED")
             }
             Self::OrderPaymentAuthenticated => f.write_str("ORDER_PAYMENT_AUTHENTICATED"),
+            Self::OrderPaymentAuthorisationStarted => {
+                f.write_str("ORDER_PAYMENT_AUTHORISATION_STARTED")
+            }
             Self::OrderPaymentDeclined => f.write_str("ORDER_PAYMENT_DECLINED"),
             Self::OrderPaymentFailed => f.write_str("ORDER_PAYMENT_FAILED"),
             Self::SubscriptionInitiated => f.write_str("SUBSCRIPTION_INITIATED"),
@@ -28278,6 +34544,9 @@ impl ::std::fmt::Display for WebhookEventsItem {
             Self::DisputeUnderReview => f.write_str("DISPUTE_UNDER_REVIEW"),
             Self::DisputeWon => f.write_str("DISPUTE_WON"),
             Self::DisputeLost => f.write_str("DISPUTE_LOST"),
+            Self::DisbursementCompleted => f.write_str("DISBURSEMENT_COMPLETED"),
+            Self::DisbursementDeclined => f.write_str("DISBURSEMENT_DECLINED"),
+            Self::DisbursementRefundCompleted => f.write_str("DISBURSEMENT_REFUND_COMPLETED"),
         }
     }
 }
@@ -28302,6 +34571,7 @@ impl ::std::str::FromStr for WebhookEventsItem {
                 Ok(Self::OrderPaymentAuthenticationChallenged)
             }
             "ORDER_PAYMENT_AUTHENTICATED" => Ok(Self::OrderPaymentAuthenticated),
+            "ORDER_PAYMENT_AUTHORISATION_STARTED" => Ok(Self::OrderPaymentAuthorisationStarted),
             "ORDER_PAYMENT_DECLINED" => Ok(Self::OrderPaymentDeclined),
             "ORDER_PAYMENT_FAILED" => Ok(Self::OrderPaymentFailed),
             "SUBSCRIPTION_INITIATED" => Ok(Self::SubscriptionInitiated),
@@ -28315,6 +34585,9 @@ impl ::std::str::FromStr for WebhookEventsItem {
             "DISPUTE_UNDER_REVIEW" => Ok(Self::DisputeUnderReview),
             "DISPUTE_WON" => Ok(Self::DisputeWon),
             "DISPUTE_LOST" => Ok(Self::DisputeLost),
+            "DISBURSEMENT_COMPLETED" => Ok(Self::DisbursementCompleted),
+            "DISBURSEMENT_DECLINED" => Ok(Self::DisbursementDeclined),
+            "DISBURSEMENT_REFUND_COMPLETED" => Ok(Self::DisbursementRefundCompleted),
             _ => Err("invalid value".into()),
         }
     }
@@ -28347,6 +34620,7 @@ impl ::std::convert::TryFrom<::std::string::String> for WebhookEventsItem {
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Id",
 ///  "description": "The ID of the webhook.",
 ///  "type": "string",
 ///  "format": "uuid"
@@ -28395,12 +34669,14 @@ impl ::std::fmt::Display for WebhookId {
         self.0.fmt(f)
     }
 }
-///`WebhookOrderEvent`
+///A webhook event payload for order-related events, including the order ID and optional reference fields.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Order-Event",
+///  "description": "A webhook event payload for order-related events, including the order ID and optional reference fields.",
 ///  "type": "object",
 ///  "required": [
 ///    "event",
@@ -28411,7 +34687,7 @@ impl ::std::fmt::Display for WebhookId {
 ///      "$ref": "#/components/schemas/Webhook-Callback-Event"
 ///    },
 ///    "incremental_authorisation_ext_reference": {
-///      "description": "The reference sent in the `reference` field of the [Increment authorisation](https://developer.revolut.com/docs/merchant/increment-authorisation) request. Only present for incremental authorisation events.",
+///      "description": "The reference sent in the `reference` field of the [Increment authorisation](https://developer.revolut.com/docs/api/merchant#increment-authorisation) request. Only present for incremental authorisation events.",
 ///      "type": "string"
 ///    },
 ///    "merchant_order_ext_ref": {
@@ -28430,7 +34706,7 @@ impl ::std::fmt::Display for WebhookId {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct WebhookOrderEvent {
     pub event: WebhookCallbackEvent,
-    ///The reference sent in the `reference` field of the [Increment authorisation](https://developer.revolut.com/docs/merchant/increment-authorisation) request. Only present for incremental authorisation events.
+    ///The reference sent in the `reference` field of the [Increment authorisation](https://developer.revolut.com/docs/api/merchant#increment-authorisation) request. Only present for incremental authorisation events.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub incremental_authorisation_ext_reference: ::std::option::Option<::std::string::String>,
     /// The information sent during order creation in the
@@ -28440,12 +34716,14 @@ pub struct WebhookOrderEvent {
     ///The ID of the order the event is related to.
     pub order_id: ::uuid::Uuid,
 }
-///`WebhookPayoutEvent`
+///A webhook event payload for payout-related events, including the payout ID.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Payout-Event",
+///  "description": "A webhook event payload for payout-related events, including the payout ID.",
 ///  "type": "object",
 ///  "required": [
 ///    "event",
@@ -28476,6 +34754,7 @@ pub struct WebhookPayoutEvent {
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Signing-Secret",
 ///  "description": "The signing secret for the webhook. Use it to verify the signature for the webhook request's payload.",
 ///  "type": "string"
 ///}
@@ -28513,12 +34792,14 @@ impl ::std::fmt::Display for WebhookSigningSecret {
         self.0.fmt(f)
     }
 }
-///`WebhookSubscriptionEvent`
+///A webhook event payload for subscription-related events, including the subscription ID and external reference.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Webhook-Subscription-Event",
+///  "description": "A webhook event payload for subscription-related events, including the subscription ID and external reference.",
 ///  "type": "object",
 ///  "required": [
 ///    "event",
@@ -28529,7 +34810,7 @@ impl ::std::fmt::Display for WebhookSigningSecret {
 ///      "$ref": "#/components/schemas/Webhook-Callback-Event"
 ///    },
 ///    "external_reference": {
-///      "description": "The information sent in the `external_reference` field of the [Create a subscription](https://developer.revolut.com/docs/merchant/create-subscription) request.",
+///      "description": "The information sent in the `external_reference` field of the [Create a subscription](https://developer.revolut.com/docs/api/merchant#create-subscription) request.",
 ///      "type": "string"
 ///    },
 ///    "subscription_id": {
@@ -28544,7 +34825,7 @@ impl ::std::fmt::Display for WebhookSigningSecret {
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct WebhookSubscriptionEvent {
     pub event: WebhookCallbackEvent,
-    ///The information sent in the `external_reference` field of the [Create a subscription](https://developer.revolut.com/docs/merchant/create-subscription) request.
+    ///The information sent in the `external_reference` field of the [Create a subscription](https://developer.revolut.com/docs/api/merchant#create-subscription) request.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub external_reference: ::std::option::Option<::std::string::String>,
     ///The ID of the subscription the event is related to.
@@ -28558,7 +34839,7 @@ pub struct WebhookSubscriptionEvent {
 ///
 /// ```json
 ///{
-///  "title": "Webhook update",
+///  "title": "Webhook-Update",
 ///  "description": "The request body for updating a webhook.\n\nAll fields are optional. Only the fields provided in the request will be updated.",
 ///  "type": "object",
 ///  "properties": {
@@ -28591,7 +34872,7 @@ impl ::std::default::Default for WebhookUpdate {
 ///
 /// Must be a valid HTTP or HTTPS URL, capable of receiving `POST` requests.
 ///
-/// :::caution
+/// :::warning
 /// Restrictions:
 /// - Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)
 /// - URI scheme is required and must be either `http` or `https`
@@ -28604,11 +34885,12 @@ impl ::std::default::Default for WebhookUpdate {
 ///
 /// ```json
 ///{
-///  "description": "Your webhook's URL to which event notifications will be sent. \n\nMust be a valid HTTP or HTTPS URL, capable of receiving `POST` requests.\n\n:::caution\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
+///  "title": "Webhook-Url",
+///  "description": "Your webhook's URL to which event notifications will be sent. \n\nMust be a valid HTTP or HTTPS URL, capable of receiving `POST` requests.\n\n:::warning\nRestrictions:\n- Must be a valid URI as defined by [RFC 3986](https://datatracker.ietf.org/doc/html/rfc3986)\n- URI scheme is required and must be either `http` or `https`\n- URI host is required and cannot be `localhost` or an IP address\n- Max length: `2000`\n- Reserved or invalid characters must be percent-encoded (for example, use `%20` instead of a space)\n:::",
 ///  "type": "string",
 ///  "format": "uri",
 ///  "maxLength": 2000,
-///  "pattern": "^https?:\\/{2}.+/gi"
+///  "pattern": "^https?:\\/{2}.+"
 ///}
 /// ```text
 /// </details>
@@ -28652,7 +34934,7 @@ impl ::std::fmt::Display for WebhookUrl {
 ///
 /// ```json
 ///{
-///  "title": "Webhook",
+///  "title": "Webhook-v2",
 ///  "description": "A webhook object.\n\nUnlike the legacy API, `signing_secret` is included in all webhook responses, not only on creation.",
 ///  "type": "object",
 ///  "required": [
@@ -28685,12 +34967,14 @@ pub struct WebhookV2 {
     pub signing_secret: WebhookSigningSecret,
     pub url: WebhookUrl,
 }
-///`Webhooks`
+///A list of configured webhooks for the merchant.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "title": "Webhooks",
+///  "description": "A list of configured webhooks for the merchant.",
 ///  "type": "object",
 ///  "required": [
 ///    "webhooks"

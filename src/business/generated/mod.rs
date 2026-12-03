@@ -38,6 +38,7 @@ pub mod error {
 ///  "description": "",
 ///  "type": "object",
 ///  "required": [
+///    "account_type",
 ///    "balance",
 ///    "created_at",
 ///    "currency",
@@ -47,6 +48,19 @@ pub mod error {
 ///    "updated_at"
 ///  ],
 ///  "properties": {
+///    "account_type": {
+///      "description": "The type of the account.\n\n| Value | Description |\n| --- | --- |\n| **`current`** | Standard account for everyday spending and transfers. |\n| **`merchant`** | Account for receiving payments as a [merchant](https://developer.revolut.com/docs/guides/merchant/introduction), for example from sales, invoices, and payment requests. |\n| **`savings`** | Savings account, such as a vault or cashback account. |\n| **`credit`** | Account associated with a credit card. |\n| **`debt`** | Account holding funds blocked or collected on behalf of a government authority. The account holder can't use these funds, and they contribute to the total negative balance. |\n| **`blocking`** | Account holding funds temporarily blocked during a compliance review. |\n| **`other`** | Any account type not covered by the above categories. |",
+///      "type": "string",
+///      "enum": [
+///        "current",
+///        "merchant",
+///        "savings",
+///        "credit",
+///        "debt",
+///        "blocking",
+///        "other"
+///      ]
+///    },
 ///    "balance": {
 ///      "description": "The current balance on the account.",
 ///      "type": "number",
@@ -92,6 +106,18 @@ pub mod error {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Account {
+    /// The type of the account.
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`current`** | Standard account for everyday spending and transfers. |
+    /// | **`merchant`** | Account for receiving payments as a [merchant](https://developer.revolut.com/docs/guides/merchant/introduction), for example from sales, invoices, and payment requests. |
+    /// | **`savings`** | Savings account, such as a vault or cashback account. |
+    /// | **`credit`** | Account associated with a credit card. |
+    /// | **`debt`** | Account holding funds blocked or collected on behalf of a government authority. The account holder can't use these funds, and they contribute to the total negative balance. |
+    /// | **`blocking`** | Account holding funds temporarily blocked during a compliance review. |
+    /// | **`other`** | Any account type not covered by the above categories. |
+    pub account_type: AccountAccountType,
     ///The current balance on the account.
     pub balance: f64,
     ///The date and time the account was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -108,6 +134,114 @@ pub struct Account {
     pub state: AccountState,
     ///The date and time the account was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+/// The type of the account.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`current`** | Standard account for everyday spending and transfers. |
+/// | **`merchant`** | Account for receiving payments as a [merchant](https://developer.revolut.com/docs/guides/merchant/introduction), for example from sales, invoices, and payment requests. |
+/// | **`savings`** | Savings account, such as a vault or cashback account. |
+/// | **`credit`** | Account associated with a credit card. |
+/// | **`debt`** | Account holding funds blocked or collected on behalf of a government authority. The account holder can't use these funds, and they contribute to the total negative balance. |
+/// | **`blocking`** | Account holding funds temporarily blocked during a compliance review. |
+/// | **`other`** | Any account type not covered by the above categories. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of the account.\n\n| Value | Description |\n| --- | --- |\n| **`current`** | Standard account for everyday spending and transfers. |\n| **`merchant`** | Account for receiving payments as a [merchant](https://developer.revolut.com/docs/guides/merchant/introduction), for example from sales, invoices, and payment requests. |\n| **`savings`** | Savings account, such as a vault or cashback account. |\n| **`credit`** | Account associated with a credit card. |\n| **`debt`** | Account holding funds blocked or collected on behalf of a government authority. The account holder can't use these funds, and they contribute to the total negative balance. |\n| **`blocking`** | Account holding funds temporarily blocked during a compliance review. |\n| **`other`** | Any account type not covered by the above categories. |",
+///  "type": "string",
+///  "enum": [
+///    "current",
+///    "merchant",
+///    "savings",
+///    "credit",
+///    "debt",
+///    "blocking",
+///    "other"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AccountAccountType {
+    #[serde(rename = "current")]
+    Current,
+    #[serde(rename = "merchant")]
+    Merchant,
+    #[serde(rename = "savings")]
+    Savings,
+    #[serde(rename = "credit")]
+    Credit,
+    #[serde(rename = "debt")]
+    Debt,
+    #[serde(rename = "blocking")]
+    Blocking,
+    #[serde(rename = "other")]
+    Other,
+}
+impl ::std::fmt::Display for AccountAccountType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Current => f.write_str("current"),
+            Self::Merchant => f.write_str("merchant"),
+            Self::Savings => f.write_str("savings"),
+            Self::Credit => f.write_str("credit"),
+            Self::Debt => f.write_str("debt"),
+            Self::Blocking => f.write_str("blocking"),
+            Self::Other => f.write_str("other"),
+        }
+    }
+}
+impl ::std::str::FromStr for AccountAccountType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "current" => Ok(Self::Current),
+            "merchant" => Ok(Self::Merchant),
+            "savings" => Ok(Self::Savings),
+            "credit" => Ok(Self::Credit),
+            "debt" => Ok(Self::Debt),
+            "blocking" => Ok(Self::Blocking),
+            "other" => Ok(Self::Other),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 ///
 ///
@@ -312,6 +446,63 @@ impl<'de> ::serde::Deserialize<'de> for AccountCurrency {
             })
     }
 }
+/// The unique identifier of a CoP (Confirmation of Payee) check.
+///
+/// Pass this as `name_validation_id` on a subsequent [`POST /pay`](https://developer.revolut.com/docs/api/business#create-payment) request to link the check to the payment.
+/// This prevents rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The unique identifier of a CoP (Confirmation of Payee) check.\n\nPass this as `name_validation_id` on a subsequent [`POST /pay`](https://developer.revolut.com/docs/api/business#create-payment) request to link the check to the payment.\nThis prevents rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AccountNameValidationId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for AccountNameValidationId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<AccountNameValidationId> for ::uuid::Uuid {
+    fn from(value: AccountNameValidationId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for AccountNameValidationId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for AccountNameValidationId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AccountNameValidationId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for AccountNameValidationId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for AccountNameValidationId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 /// A code which explains why a given result was returned, and the service that returned it.
 /// In some cases, it may provide more details about the result.
 ///
@@ -323,7 +514,7 @@ impl<'de> ::serde::Deserialize<'de> for AccountCurrency {
 ///  "type": "object",
 ///  "properties": {
 ///    "code": {
-///      "description": "The reason code. Possible values for AU:\n- **`close_match`** (business accounts): The provided name is similar to the account name.\n  The actual name is returned. Mismatched account type is corrected.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///      "description": "The reason code.\nPossible values for AU:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** (business accounts): | The provided name is similar to the account name. The actual name is returned. Mismatched account type is corrected. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "close_match",
@@ -353,14 +544,16 @@ impl<'de> ::serde::Deserialize<'de> for AccountCurrency {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AccountNameValidationReasonAu {
-    /// The reason code. Possible values for AU:
-    /// - **`close_match`** (business accounts): The provided name is similar to the account name.
-    ///   The actual name is returned. Mismatched account type is corrected.
-    /// - **`not_matched`**: The account details don't match the provided values.
-    /// - **`account_does_not_exist`**: The account does not exist.
-    /// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-    ///   Please contact the recipient for updated account details.
-    /// - **`cannot_be_checked`**: The account cannot be checked.
+    /// The reason code.
+    /// Possible values for AU:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`close_match`** (business accounts): | The provided name is similar to the account name. The actual name is returned. Mismatched account type is corrected. |
+    /// | **`not_matched`** | The account details don't match the provided values. |
+    /// | **`account_does_not_exist`** | The account does not exist. |
+    /// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+    /// | **`cannot_be_checked`** | The account cannot be checked. |
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<AccountNameValidationReasonAuCode>,
     /// The reason type.
@@ -381,20 +574,22 @@ impl ::std::default::Default for AccountNameValidationReasonAu {
         }
     }
 }
-/// The reason code. Possible values for AU:
-/// - **`close_match`** (business accounts): The provided name is similar to the account name.
-///   The actual name is returned. Mismatched account type is corrected.
-/// - **`not_matched`**: The account details don't match the provided values.
-/// - **`account_does_not_exist`**: The account does not exist.
-/// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-///   Please contact the recipient for updated account details.
-/// - **`cannot_be_checked`**: The account cannot be checked.
+/// The reason code.
+/// Possible values for AU:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`close_match`** (business accounts): | The provided name is similar to the account name. The actual name is returned. Mismatched account type is corrected. |
+/// | **`not_matched`** | The account details don't match the provided values. |
+/// | **`account_does_not_exist`** | The account does not exist. |
+/// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+/// | **`cannot_be_checked`** | The account cannot be checked. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The reason code. Possible values for AU:\n- **`close_match`** (business accounts): The provided name is similar to the account name.\n  The actual name is returned. Mismatched account type is corrected.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///  "description": "The reason code.\nPossible values for AU:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** (business accounts): | The provided name is similar to the account name. The actual name is returned. Mismatched account type is corrected. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "close_match",
@@ -592,7 +787,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 ///  "type": "object",
 ///  "properties": {
 ///    "code": {
-///      "description": "The reason code. Possible values for EUR:\n- **`close_match`**: The provided name is similar to the account name.\n  The actual name is returned.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///      "description": "The reason code.\nPossible values for EUR:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** | The provided name is similar to the account name. The actual name is returned. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "close_match",
@@ -622,14 +817,16 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AccountNameValidationReasonEur {
-    /// The reason code. Possible values for EUR:
-    /// - **`close_match`**: The provided name is similar to the account name.
-    ///   The actual name is returned.
-    /// - **`not_matched`**: The account details don't match the provided values.
-    /// - **`account_does_not_exist`**: The account does not exist.
-    /// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-    ///   Please contact the recipient for updated account details.
-    /// - **`cannot_be_checked`**: The account cannot be checked.
+    /// The reason code.
+    /// Possible values for EUR:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`close_match`** | The provided name is similar to the account name. The actual name is returned. |
+    /// | **`not_matched`** | The account details don't match the provided values. |
+    /// | **`account_does_not_exist`** | The account does not exist. |
+    /// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+    /// | **`cannot_be_checked`** | The account cannot be checked. |
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<AccountNameValidationReasonEurCode>,
     /// The reason type.
@@ -650,20 +847,22 @@ impl ::std::default::Default for AccountNameValidationReasonEur {
         }
     }
 }
-/// The reason code. Possible values for EUR:
-/// - **`close_match`**: The provided name is similar to the account name.
-///   The actual name is returned.
-/// - **`not_matched`**: The account details don't match the provided values.
-/// - **`account_does_not_exist`**: The account does not exist.
-/// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-///   Please contact the recipient for updated account details.
-/// - **`cannot_be_checked`**: The account cannot be checked.
+/// The reason code.
+/// Possible values for EUR:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`close_match`** | The provided name is similar to the account name. The actual name is returned. |
+/// | **`not_matched`** | The account details don't match the provided values. |
+/// | **`account_does_not_exist`** | The account does not exist. |
+/// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+/// | **`cannot_be_checked`** | The account cannot be checked. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The reason code. Possible values for EUR:\n- **`close_match`**: The provided name is similar to the account name.\n  The actual name is returned.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///  "description": "The reason code.\nPossible values for EUR:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** | The provided name is similar to the account name. The actual name is returned. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "close_match",
@@ -860,7 +1059,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 ///  "type": "object",
 ///  "properties": {
 ///    "code": {
-///      "description": "The reason code. Possible values for RO:\n- **`cannot_be_checked`**: The account cannot be checked.",
+///      "description": "The reason code.\nPossible values for RO:\n\n| Value | Description |\n| --- | --- |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "close_match",
@@ -890,8 +1089,12 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AccountNameValidationReasonRo {
-    /// The reason code. Possible values for RO:
-    /// - **`cannot_be_checked`**: The account cannot be checked.
+    /// The reason code.
+    /// Possible values for RO:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`cannot_be_checked`** | The account cannot be checked. |
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<AccountNameValidationReasonRoCode>,
     /// The reason type.
@@ -912,14 +1115,18 @@ impl ::std::default::Default for AccountNameValidationReasonRo {
         }
     }
 }
-/// The reason code. Possible values for RO:
-/// - **`cannot_be_checked`**: The account cannot be checked.
+/// The reason code.
+/// Possible values for RO:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`cannot_be_checked`** | The account cannot be checked. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The reason code. Possible values for RO:\n- **`cannot_be_checked`**: The account cannot be checked.",
+///  "description": "The reason code.\nPossible values for RO:\n\n| Value | Description |\n| --- | --- |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "close_match",
@@ -1117,7 +1324,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 ///  "type": "object",
 ///  "properties": {
 ///    "code": {
-///      "description": "The reason code. Possible values for UK:\n- **`close_match`**: The provided name is similar to the account name, the account type is correct.\n  The actual name is returned.\n- **`individual_account_name_matched`**: The names match but the counterparty is an individual, not a business.\n- **`company_account_name_matched`**: The names match but the counterparty is a business, not an individual.\n- **`individual_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business.\n  The actual name is returned.\n- **`company_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual.\n  The actual name is returned.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///      "description": "The reason code.\nPossible values for UK:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** | The provided name is similar to the account name, the account type is correct. The actual name is returned. |\n| **`individual_account_name_matched`** | The names match but the counterparty is an individual, not a business. |\n| **`company_account_name_matched`** | The names match but the counterparty is a business, not an individual. |\n| **`individual_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business. The actual name is returned. |\n| **`company_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual. The actual name is returned. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "close_match",
@@ -1147,20 +1354,20 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountNameValidationRea
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct AccountNameValidationReasonUk {
-    /// The reason code. Possible values for UK:
-    /// - **`close_match`**: The provided name is similar to the account name, the account type is correct.
-    ///   The actual name is returned.
-    /// - **`individual_account_name_matched`**: The names match but the counterparty is an individual, not a business.
-    /// - **`company_account_name_matched`**: The names match but the counterparty is a business, not an individual.
-    /// - **`individual_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business.
-    ///   The actual name is returned.
-    /// - **`company_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual.
-    ///   The actual name is returned.
-    /// - **`not_matched`**: The account details don't match the provided values.
-    /// - **`account_does_not_exist`**: The account does not exist.
-    /// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-    ///   Please contact the recipient for updated account details.
-    /// - **`cannot_be_checked`**: The account cannot be checked.
+    /// The reason code.
+    /// Possible values for UK:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`close_match`** | The provided name is similar to the account name, the account type is correct. The actual name is returned. |
+    /// | **`individual_account_name_matched`** | The names match but the counterparty is an individual, not a business. |
+    /// | **`company_account_name_matched`** | The names match but the counterparty is a business, not an individual. |
+    /// | **`individual_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business. The actual name is returned. |
+    /// | **`company_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual. The actual name is returned. |
+    /// | **`not_matched`** | The account details don't match the provided values. |
+    /// | **`account_does_not_exist`** | The account does not exist. |
+    /// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+    /// | **`cannot_be_checked`** | The account cannot be checked. |
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<AccountNameValidationReasonUkCode>,
     /// The reason type.
@@ -1181,26 +1388,26 @@ impl ::std::default::Default for AccountNameValidationReasonUk {
         }
     }
 }
-/// The reason code. Possible values for UK:
-/// - **`close_match`**: The provided name is similar to the account name, the account type is correct.
-///   The actual name is returned.
-/// - **`individual_account_name_matched`**: The names match but the counterparty is an individual, not a business.
-/// - **`company_account_name_matched`**: The names match but the counterparty is a business, not an individual.
-/// - **`individual_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business.
-///   The actual name is returned.
-/// - **`company_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual.
-///   The actual name is returned.
-/// - **`not_matched`**: The account details don't match the provided values.
-/// - **`account_does_not_exist`**: The account does not exist.
-/// - **`account_switched`**: The account has been switched using the Current Account Switching Service.
-///   Please contact the recipient for updated account details.
-/// - **`cannot_be_checked`**: The account cannot be checked.
+/// The reason code.
+/// Possible values for UK:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`close_match`** | The provided name is similar to the account name, the account type is correct. The actual name is returned. |
+/// | **`individual_account_name_matched`** | The names match but the counterparty is an individual, not a business. |
+/// | **`company_account_name_matched`** | The names match but the counterparty is a business, not an individual. |
+/// | **`individual_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business. The actual name is returned. |
+/// | **`company_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual. The actual name is returned. |
+/// | **`not_matched`** | The account details don't match the provided values. |
+/// | **`account_does_not_exist`** | The account does not exist. |
+/// | **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |
+/// | **`cannot_be_checked`** | The account cannot be checked. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The reason code. Possible values for UK:\n- **`close_match`**: The provided name is similar to the account name, the account type is correct.\n  The actual name is returned.\n- **`individual_account_name_matched`**: The names match but the counterparty is an individual, not a business.\n- **`company_account_name_matched`**: The names match but the counterparty is a business, not an individual.\n- **`individual_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business.\n  The actual name is returned.\n- **`company_account_close_match`**: The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual.\n  The actual name is returned.\n- **`not_matched`**: The account details don't match the provided values.\n- **`account_does_not_exist`**: The account does not exist.\n- **`account_switched`**: The account has been switched using the Current Account Switching Service.\n  Please contact the recipient for updated account details.\n- **`cannot_be_checked`**: The account cannot be checked.",
+///  "description": "The reason code.\nPossible values for UK:\n\n| Value | Description |\n| --- | --- |\n| **`close_match`** | The provided name is similar to the account name, the account type is correct. The actual name is returned. |\n| **`individual_account_name_matched`** | The names match but the counterparty is an individual, not a business. |\n| **`company_account_name_matched`** | The names match but the counterparty is a business, not an individual. |\n| **`individual_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect – the counterparty is an individual, not a business. The actual name is returned. |\n| **`company_account_close_match`** | The provided name is similar to the account name, and the account type is incorrect - the counterparty is a business, not an individual. The actual name is returned. |\n| **`not_matched`** | The account details don't match the provided values. |\n| **`account_does_not_exist`** | The account does not exist. |\n| **`account_switched`** | The account has been switched using the Current Account Switching Service. Please contact the recipient for updated account details. |\n| **`cannot_be_checked`** | The account cannot be checked. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "close_match",
@@ -1484,7 +1691,7 @@ impl ::std::convert::TryFrom<::std::string::String> for AccountState {
 ///      "format": "date-time"
 ///    },
 ///    "default_tax_rate_id": {
-///      "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) applied to items in this accounting category unless overridden for a specific item.",
+///      "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) applied to items in this accounting category unless overridden for a specific item.",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
@@ -1513,7 +1720,7 @@ pub struct AccountingCategoryResponse {
     pub code: ::std::option::Option<::std::string::String>,
     ///The date and time the accounting category was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
-    ///The ID of the default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) applied to items in this accounting category unless overridden for a specific item.
+    ///The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) applied to items in this accounting category unless overridden for a specific item.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub default_tax_rate_id: ::std::option::Option<::uuid::Uuid>,
     ///The unique ID of the accounting category.
@@ -1756,6 +1963,4219 @@ impl ::std::default::Default for AmountWithCurrency {
         }
     }
 }
+///Restricts the analytics to transactions on the given accounts. If not provided, the analytics cover all accounts of the business.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions on the given accounts. If not provided, the analytics cover all accounts of the business.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The ID of an account to include in the analytics.",
+///    "type": "string",
+///    "format": "uuid"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsAccountIds(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for AnalyticsAccountIds {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsAccountIds> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: AnalyticsAccountIds) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for AnalyticsAccountIds {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///The length of the interval that each returned data point covers, for example `month` returns one data point per month in the requested period.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The length of the interval that each returned data point covers, for example `month` returns one data point per month in the requested period.",
+///  "type": "string",
+///  "enum": [
+///    "day",
+///    "week",
+///    "month",
+///    "quarter",
+///    "year"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsAggregationCycle {
+    #[serde(rename = "day")]
+    Day,
+    #[serde(rename = "week")]
+    Week,
+    #[serde(rename = "month")]
+    Month,
+    #[serde(rename = "quarter")]
+    Quarter,
+    #[serde(rename = "year")]
+    Year,
+}
+impl ::std::fmt::Display for AnalyticsAggregationCycle {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Day => f.write_str("day"),
+            Self::Week => f.write_str("week"),
+            Self::Month => f.write_str("month"),
+            Self::Quarter => f.write_str("quarter"),
+            Self::Year => f.write_str("year"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsAggregationCycle {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "day" => Ok(Self::Day),
+            "week" => Ok(Self::Week),
+            "month" => Ok(Self::Month),
+            "quarter" => Ok(Self::Quarter),
+            "year" => Ok(Self::Year),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsAggregationCycle {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsAggregationCycle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsAggregationCycle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// A group of asset types:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`cash`** | Cash accounts. |
+/// | **`treasury`** | Combines `savings_deposits`, `savings_mmf`, and `crypto`. |
+/// | **`merchant`** | Merchant balances. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A group of asset types:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Cash accounts. |\n| **`treasury`** | Combines `savings_deposits`, `savings_mmf`, and `crypto`. |\n| **`merchant`** | Merchant balances. |",
+///  "type": "string",
+///  "enum": [
+///    "cash",
+///    "treasury",
+///    "merchant"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsAssetGroup {
+    #[serde(rename = "cash")]
+    Cash,
+    #[serde(rename = "treasury")]
+    Treasury,
+    #[serde(rename = "merchant")]
+    Merchant,
+}
+impl ::std::fmt::Display for AnalyticsAssetGroup {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Cash => f.write_str("cash"),
+            Self::Treasury => f.write_str("treasury"),
+            Self::Merchant => f.write_str("merchant"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsAssetGroup {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "cash" => Ok(Self::Cash),
+            "treasury" => Ok(Self::Treasury),
+            "merchant" => Ok(Self::Merchant),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsAssetGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsAssetGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsAssetGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`AnalyticsAssetGroupRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "asset_group",
+///    "type"
+///  ],
+///  "properties": {
+///    "asset_group": {
+///      "$ref": "#/components/schemas/AnalyticsAssetGroup"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "asset_group"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsAssetGroupRecordInfo {
+    pub asset_group: AnalyticsAssetGroup,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsAssetGroupRecordInfoType,
+}
+///`AnalyticsAssetGroupRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "asset_group"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsAssetGroupRecordInfoType {
+    #[serde(rename = "asset_group")]
+    AssetGroup,
+}
+impl ::std::fmt::Display for AnalyticsAssetGroupRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AssetGroup => f.write_str("asset_group"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsAssetGroupRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "asset_group" => Ok(Self::AssetGroup),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsAssetGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsAssetGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsAssetGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// The type of the asset contributing to the total wealth:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`cash`** | Funds in the business's cash accounts. |
+/// | **`savings_deposits`** | Funds in savings accounts and deposits. |
+/// | **`savings_mmf`** | Funds in savings money market funds. |
+/// | **`merchant`** | Funds held with merchants. |
+/// | **`crypto`** | Cryptocurrency holdings. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of the asset contributing to the total wealth:\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |",
+///  "type": "string",
+///  "enum": [
+///    "cash",
+///    "savings_deposits",
+///    "savings_mmf",
+///    "merchant",
+///    "crypto"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsAssetType {
+    #[serde(rename = "cash")]
+    Cash,
+    #[serde(rename = "savings_deposits")]
+    SavingsDeposits,
+    #[serde(rename = "savings_mmf")]
+    SavingsMmf,
+    #[serde(rename = "merchant")]
+    Merchant,
+    #[serde(rename = "crypto")]
+    Crypto,
+}
+impl ::std::fmt::Display for AnalyticsAssetType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Cash => f.write_str("cash"),
+            Self::SavingsDeposits => f.write_str("savings_deposits"),
+            Self::SavingsMmf => f.write_str("savings_mmf"),
+            Self::Merchant => f.write_str("merchant"),
+            Self::Crypto => f.write_str("crypto"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsAssetType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "cash" => Ok(Self::Cash),
+            "savings_deposits" => Ok(Self::SavingsDeposits),
+            "savings_mmf" => Ok(Self::SavingsMmf),
+            "merchant" => Ok(Self::Merchant),
+            "crypto" => Ok(Self::Crypto),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`AnalyticsAssetTypeRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "asset_type",
+///    "type"
+///  ],
+///  "properties": {
+///    "asset_type": {
+///      "$ref": "#/components/schemas/AnalyticsAssetType"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "asset_type"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsAssetTypeRecordInfo {
+    pub asset_type: AnalyticsAssetType,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsAssetTypeRecordInfoType,
+}
+///`AnalyticsAssetTypeRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "asset_type"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsAssetTypeRecordInfoType {
+    #[serde(rename = "asset_type")]
+    AssetType,
+}
+impl ::std::fmt::Display for AnalyticsAssetTypeRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AssetType => f.write_str("asset_type"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsAssetTypeRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "asset_type" => Ok(Self::AssetType),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsAssetTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsAssetTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsAssetTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Restricts the analytics to transactions made with the given brands.
+/// A brand groups multiple merchants.
+/// For example, `Amazon UK` and `Amazon PL` are merchants, and `Amazon` is their brand.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions made with the given brands.\nA brand groups multiple merchants.\nFor example, `Amazon UK` and `Amazon PL` are merchants, and `Amazon` is their brand.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The ID of a brand to include in the analytics.",
+///    "type": "string",
+///    "format": "uuid"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsBrandIds(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for AnalyticsBrandIds {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsBrandIds> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: AnalyticsBrandIds) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for AnalyticsBrandIds {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///Filters for the cashflow report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Filters for the cashflow report.",
+///  "type": "object",
+///  "properties": {
+///    "account_id": {
+///      "$ref": "#/components/schemas/AnalyticsAccountIds"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsCashflowFilter {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_id: ::std::option::Option<AnalyticsAccountIds>,
+}
+impl ::std::default::Default for AnalyticsCashflowFilter {
+    fn default() -> Self {
+        Self {
+            account_id: Default::default(),
+        }
+    }
+}
+///A cashflow report with income and spending time series and the period totals.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A cashflow report with income and spending time series and the period totals.",
+///  "type": "object",
+///  "required": [
+///    "income",
+///    "spent",
+///    "summary"
+///  ],
+///  "properties": {
+///    "income": {
+///      "description": "The income time series.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsTimeSeries"
+///        }
+///      ]
+///    },
+///    "spent": {
+///      "description": "The spending time series.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsTimeSeries"
+///        }
+///      ]
+///    },
+///    "summary": {
+///      "$ref": "#/components/schemas/AnalyticsCashflowSummary"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsCashflowResponse {
+    ///The income time series.
+    pub income: AnalyticsTimeSeries,
+    ///The spending time series.
+    pub spent: AnalyticsTimeSeries,
+    pub summary: AnalyticsCashflowSummary,
+}
+///`AnalyticsCashflowSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "aggregation_cycle",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "aggregation_cycle": {
+///      "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+///    },
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsCashflowFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsCashflowSearchRequest {
+    pub aggregation_cycle: AnalyticsAggregationCycle,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsCashflowFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///The period totals of a cashflow report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The period totals of a cashflow report.",
+///  "type": "object",
+///  "required": [
+///    "total",
+///    "total_income",
+///    "total_spent"
+///  ],
+///  "properties": {
+///    "total": {
+///      "description": "The net cashflow, calculated as income minus spending.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    },
+///    "total_income": {
+///      "description": "The total income for the requested period.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    },
+///    "total_spent": {
+///      "description": "The total spending for the requested period.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsCashflowSummary {
+    /// The net cashflow, calculated as income minus spending.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+    /// The total income for the requested period.
+    /// Expressed in the business's base currency.
+    pub total_income: AnalyticsMoney,
+    /// The total spending for the requested period.
+    /// Expressed in the business's base currency.
+    pub total_spent: AnalyticsMoney,
+}
+///Restricts the analytics to transactions in the given currencies.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions in the given currencies.",
+///  "type": "array",
+///  "items": {
+///    "$ref": "#/components/schemas/AnalyticsCurrency"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsCurrencies(pub ::std::vec::Vec<AnalyticsCurrency>);
+impl ::std::ops::Deref for AnalyticsCurrencies {
+    type Target = ::std::vec::Vec<AnalyticsCurrency>;
+    fn deref(&self) -> &::std::vec::Vec<AnalyticsCurrency> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsCurrencies> for ::std::vec::Vec<AnalyticsCurrency> {
+    fn from(value: AnalyticsCurrencies) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<AnalyticsCurrency>> for AnalyticsCurrencies {
+    fn from(value: ::std::vec::Vec<AnalyticsCurrency>) -> Self {
+        Self(value)
+    }
+}
+///The currency of the amount, provided as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code or a standard cryptocurrency code such as `BTC` or `ETH`.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The currency of the amount, provided as an [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code or a standard cryptocurrency code such as `BTC` or `ETH`.",
+///  "type": "string",
+///  "pattern": "^[A-Z]{3}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct AnalyticsCurrency(::std::string::String);
+impl ::std::ops::Deref for AnalyticsCurrency {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsCurrency> for ::std::string::String {
+    fn from(value: AnalyticsCurrency) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for AnalyticsCurrency {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{3}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{3}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsCurrency {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for AnalyticsCurrency {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///`AnalyticsCurrencyRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "currency",
+///    "type"
+///  ],
+///  "properties": {
+///    "currency": {
+///      "$ref": "#/components/schemas/AnalyticsCurrency"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "currency"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsCurrencyRecordInfo {
+    pub currency: AnalyticsCurrency,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsCurrencyRecordInfoType,
+}
+///`AnalyticsCurrencyRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "currency"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsCurrencyRecordInfoType {
+    #[serde(rename = "currency")]
+    Currency,
+}
+impl ::std::fmt::Display for AnalyticsCurrencyRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Currency => f.write_str("currency"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsCurrencyRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "currency" => Ok(Self::Currency),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsCurrencyRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsCurrencyRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsCurrencyRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Summary of the transactions that a user excluded from analytics.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Summary of the transactions that a user excluded from analytics.",
+///  "type": "object",
+///  "required": [
+///    "total",
+///    "transaction_count"
+///  ],
+///  "properties": {
+///    "total": {
+///      "description": "The total amount of the excluded transactions.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    },
+///    "transaction_count": {
+///      "description": "The number of excluded transactions.",
+///      "type": "integer",
+///      "minimum": 0.0
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsExcludedSummary {
+    /// The total amount of the excluded transactions.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+    ///The number of excluded transactions.
+    pub transaction_count: u64,
+}
+///A single row of a income breakdown, i.e. one group of transactions that share the value of the requested dimension.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A single row of a income breakdown, i.e. one group of transactions that share the value of the requested dimension.",
+///  "type": "object",
+///  "required": [
+///    "percentage",
+///    "record_type",
+///    "total",
+///    "transaction_count"
+///  ],
+///  "properties": {
+///    "percentage": {
+///      "description": "The share of the overall total that this group represents, on a 0-100 scale.",
+///      "type": "number",
+///      "maximum": 100.0,
+///      "minimum": 0.0
+///    },
+///    "record_info": {
+///      "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsIncomeRecordInfo"
+///        }
+///      ]
+///    },
+///    "record_type": {
+///      "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |",
+///      "type": "string",
+///      "enum": [
+///        "default",
+///        "other",
+///        "excluded"
+///      ]
+///    },
+///    "total": {
+///      "description": "The total of the transactions in this group, in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    },
+///    "transaction_count": {
+///      "description": "The number of transactions in this group.",
+///      "type": "integer",
+///      "minimum": 0.0
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeAggregationRecord {
+    ///The share of the overall total that this group represents, on a 0-100 scale.
+    pub percentage: f64,
+    ///The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub record_info: ::std::option::Option<AnalyticsIncomeRecordInfo>,
+    /// The type of this record:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`default`** | A group of transactions sharing a dimension value. |
+    /// | **`other`** | Transactions that have no value for the requested dimension. |
+    /// | **`excluded`** | Transactions that a user excluded from analytics. |
+    pub record_type: AnalyticsIncomeAggregationRecordRecordType,
+    ///The total of the transactions in this group, in the business's base currency.
+    pub total: AnalyticsMoney,
+    ///The number of transactions in this group.
+    pub transaction_count: u64,
+}
+/// The type of this record:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`default`** | A group of transactions sharing a dimension value. |
+/// | **`other`** | Transactions that have no value for the requested dimension. |
+/// | **`excluded`** | Transactions that a user excluded from analytics. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |",
+///  "type": "string",
+///  "enum": [
+///    "default",
+///    "other",
+///    "excluded"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsIncomeAggregationRecordRecordType {
+    #[serde(rename = "default")]
+    Default,
+    #[serde(rename = "other")]
+    Other,
+    #[serde(rename = "excluded")]
+    Excluded,
+}
+impl ::std::fmt::Display for AnalyticsIncomeAggregationRecordRecordType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Default => f.write_str("default"),
+            Self::Other => f.write_str("other"),
+            Self::Excluded => f.write_str("excluded"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsIncomeAggregationRecordRecordType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "default" => Ok(Self::Default),
+            "other" => Ok(Self::Other),
+            "excluded" => Ok(Self::Excluded),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsIncomeAggregationRecordRecordType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsIncomeAggregationRecordRecordType
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsIncomeAggregationRecordRecordType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///An income breakdown report with the period total and one row per dimension value.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An income breakdown report with the period total and one row per dimension value.",
+///  "type": "object",
+///  "required": [
+///    "aggregations",
+///    "total"
+///  ],
+///  "properties": {
+///    "aggregations": {
+///      "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsIncomeAggregationRecord"
+///      }
+///    },
+///    "excluded": {
+///      "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsExcludedSummary"
+///        }
+///      ]
+///    },
+///    "next_page_token": {
+///      "description": "An opaque cursor for the next page. Omitted when no further pages exist.",
+///      "type": "string"
+///    },
+///    "total": {
+///      "description": "The total income for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeBreakdownResponse {
+    ///Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.
+    pub aggregations: ::std::vec::Vec<AnalyticsIncomeAggregationRecord>,
+    ///Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub excluded: ::std::option::Option<AnalyticsExcludedSummary>,
+    ///An opaque cursor for the next page. Omitted when no further pages exist.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub next_page_token: ::std::option::Option<::std::string::String>,
+    /// The total income for the whole requested period, across all aggregation groups.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///`AnalyticsIncomeBreakdownSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "dimension",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "dimension": {
+///      "description": "The dimension to group income by.",
+///      "type": "string",
+///      "enum": [
+///        "transaction_type",
+///        "currency"
+///      ]
+///    },
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsIncomeFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "limit": {
+///      "$ref": "#/components/schemas/AnalyticsLimit"
+///    },
+///    "page_token": {
+///      "$ref": "#/components/schemas/AnalyticsPageToken"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeBreakdownSearchRequest {
+    ///The dimension to group income by.
+    pub dimension: AnalyticsIncomeBreakdownSearchRequestDimension,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsIncomeFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub limit: ::std::option::Option<AnalyticsLimit>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub page_token: ::std::option::Option<AnalyticsPageToken>,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///The dimension to group income by.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The dimension to group income by.",
+///  "type": "string",
+///  "enum": [
+///    "transaction_type",
+///    "currency"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsIncomeBreakdownSearchRequestDimension {
+    #[serde(rename = "transaction_type")]
+    TransactionType,
+    #[serde(rename = "currency")]
+    Currency,
+}
+impl ::std::fmt::Display for AnalyticsIncomeBreakdownSearchRequestDimension {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::TransactionType => f.write_str("transaction_type"),
+            Self::Currency => f.write_str("currency"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsIncomeBreakdownSearchRequestDimension {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "transaction_type" => Ok(Self::TransactionType),
+            "currency" => Ok(Self::Currency),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsIncomeBreakdownSearchRequestDimension {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsIncomeBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for AnalyticsIncomeBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Filters for the income report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Filters for the income report.",
+///  "type": "object",
+///  "properties": {
+///    "account_id": {
+///      "$ref": "#/components/schemas/AnalyticsAccountIds"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/AnalyticsCurrencies"
+///    },
+///    "transaction_type": {
+///      "$ref": "#/components/schemas/AnalyticsTransactionTypes"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeFilter {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_id: ::std::option::Option<AnalyticsAccountIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<AnalyticsCurrencies>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_type: ::std::option::Option<AnalyticsTransactionTypes>,
+}
+impl ::std::default::Default for AnalyticsIncomeFilter {
+    fn default() -> Self {
+        Self {
+            account_id: Default::default(),
+            currency: Default::default(),
+            transaction_type: Default::default(),
+        }
+    }
+}
+///The dimension value that an income breakdown row represents, for example a currency code or transaction type.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The dimension value that an income breakdown row represents, for example a currency code or transaction type.",
+///  "oneOf": [
+///    {
+///      "$ref": "#/components/schemas/AnalyticsTransactionTypeRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsCurrencyRecordInfo"
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(untagged)]
+pub enum AnalyticsIncomeRecordInfo {
+    TransactionTypeRecordInfo(AnalyticsTransactionTypeRecordInfo),
+    CurrencyRecordInfo(AnalyticsCurrencyRecordInfo),
+}
+impl ::std::convert::From<AnalyticsTransactionTypeRecordInfo> for AnalyticsIncomeRecordInfo {
+    fn from(value: AnalyticsTransactionTypeRecordInfo) -> Self {
+        Self::TransactionTypeRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsCurrencyRecordInfo> for AnalyticsIncomeRecordInfo {
+    fn from(value: AnalyticsCurrencyRecordInfo) -> Self {
+        Self::CurrencyRecordInfo(value)
+    }
+}
+///`AnalyticsIncomeSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "aggregation_cycle",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "aggregation_cycle": {
+///      "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+///    },
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsIncomeFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeSearchRequest {
+    pub aggregation_cycle: AnalyticsAggregationCycle,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsIncomeFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///An income time series report with the period total.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An income time series report with the period total.",
+///  "type": "object",
+///  "required": [
+///    "data_points",
+///    "total"
+///  ],
+///  "properties": {
+///    "data_points": {
+///      "description": "Data points for the requested aggregation cycle.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint"
+///      }
+///    },
+///    "total": {
+///      "description": "The total income for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsIncomeSearchResponse {
+    ///Data points for the requested aggregation cycle.
+    pub data_points: ::std::vec::Vec<AnalyticsTimeSeriesDataPoint>,
+    /// The total income for the whole requested period.
+    /// Equals the sum of all data point totals.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///The maximum number of rows to return per page.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The maximum number of rows to return per page.",
+///  "type": "integer",
+///  "maximum": 500.0,
+///  "minimum": 1.0
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsLimit(pub ::std::num::NonZeroU64);
+impl ::std::ops::Deref for AnalyticsLimit {
+    type Target = ::std::num::NonZeroU64;
+    fn deref(&self) -> &::std::num::NonZeroU64 {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsLimit> for ::std::num::NonZeroU64 {
+    fn from(value: AnalyticsLimit) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::num::NonZeroU64> for AnalyticsLimit {
+    fn from(value: ::std::num::NonZeroU64) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for AnalyticsLimit {
+    type Err = <::std::num::NonZeroU64 as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsLimit {
+    type Error = <::std::num::NonZeroU64 as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for AnalyticsLimit {
+    type Error = <::std::num::NonZeroU64 as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for AnalyticsLimit {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///Restricts the analytics to transactions with merchants in the given categories.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions with merchants in the given categories.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** A merchant category to include in the analytics.",
+///    "type": "string"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsMerchantCategories(pub ::std::vec::Vec<::std::string::String>);
+impl ::std::ops::Deref for AnalyticsMerchantCategories {
+    type Target = ::std::vec::Vec<::std::string::String>;
+    fn deref(&self) -> &::std::vec::Vec<::std::string::String> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantCategories> for ::std::vec::Vec<::std::string::String> {
+    fn from(value: AnalyticsMerchantCategories) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::std::string::String>> for AnalyticsMerchantCategories {
+    fn from(value: ::std::vec::Vec<::std::string::String>) -> Self {
+        Self(value)
+    }
+}
+///`AnalyticsMerchantCategoryRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "name",
+///    "type"
+///  ],
+///  "properties": {
+///    "name": {
+///      "description": "Merchant category display name.",
+///      "type": "string"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "merchant_category"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsMerchantCategoryRecordInfo {
+    ///Merchant category display name.
+    pub name: ::std::string::String,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsMerchantCategoryRecordInfoType,
+}
+///`AnalyticsMerchantCategoryRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "merchant_category"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsMerchantCategoryRecordInfoType {
+    #[serde(rename = "merchant_category")]
+    MerchantCategory,
+}
+impl ::std::fmt::Display for AnalyticsMerchantCategoryRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::MerchantCategory => f.write_str("merchant_category"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantCategoryRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "merchant_category" => Ok(Self::MerchantCategory),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantCategoryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantCategoryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantCategoryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Restricts the analytics to transactions with merchants in the given countries.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions with merchants in the given countries.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///    "type": "string",
+///    "pattern": "^[A-Z]{2}$"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsMerchantCountries(pub ::std::vec::Vec<AnalyticsMerchantCountriesItem>);
+impl ::std::ops::Deref for AnalyticsMerchantCountries {
+    type Target = ::std::vec::Vec<AnalyticsMerchantCountriesItem>;
+    fn deref(&self) -> &::std::vec::Vec<AnalyticsMerchantCountriesItem> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantCountries>
+    for ::std::vec::Vec<AnalyticsMerchantCountriesItem>
+{
+    fn from(value: AnalyticsMerchantCountries) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<AnalyticsMerchantCountriesItem>>
+    for AnalyticsMerchantCountries
+{
+    fn from(value: ::std::vec::Vec<AnalyticsMerchantCountriesItem>) -> Self {
+        Self(value)
+    }
+}
+///**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "**Array item:** The country of a merchant to include in the analytics, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///  "type": "string",
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct AnalyticsMerchantCountriesItem(::std::string::String);
+impl ::std::ops::Deref for AnalyticsMerchantCountriesItem {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantCountriesItem> for ::std::string::String {
+    fn from(value: AnalyticsMerchantCountriesItem) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantCountriesItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for AnalyticsMerchantCountriesItem {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///`AnalyticsMerchantCountryRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "country",
+///    "type"
+///  ],
+///  "properties": {
+///    "country": {
+///      "description": "Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///      "type": "string",
+///      "pattern": "^[A-Z]{2}$"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "merchant_country"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsMerchantCountryRecordInfo {
+    ///Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+    pub country: AnalyticsMerchantCountryRecordInfoCountry,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsMerchantCountryRecordInfoType,
+}
+///Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Merchant country, an [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) code.",
+///  "type": "string",
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct AnalyticsMerchantCountryRecordInfoCountry(::std::string::String);
+impl ::std::ops::Deref for AnalyticsMerchantCountryRecordInfoCountry {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantCountryRecordInfoCountry> for ::std::string::String {
+    fn from(value: AnalyticsMerchantCountryRecordInfoCountry) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantCountryRecordInfoCountry {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantCountryRecordInfoCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantCountryRecordInfoCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantCountryRecordInfoCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for AnalyticsMerchantCountryRecordInfoCountry {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///`AnalyticsMerchantCountryRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "merchant_country"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsMerchantCountryRecordInfoType {
+    #[serde(rename = "merchant_country")]
+    MerchantCountry,
+}
+impl ::std::fmt::Display for AnalyticsMerchantCountryRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::MerchantCountry => f.write_str("merchant_country"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantCountryRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "merchant_country" => Ok(Self::MerchantCountry),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantCountryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantCountryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantCountryRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`AnalyticsMerchantGroupRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "group",
+///    "id",
+///    "type"
+///  ],
+///  "properties": {
+///    "group": {
+///      "description": "Whether the record represents a merchant or a brand.\n\n| Value | Meaning | Example |\n|-------|---------|---------|\n| `merchant` | The merchant doesn't belong to any brand. | Joe's Café |\n| `brand` | The merchant belongs to a brand. | Amazon |",
+///      "type": "string",
+///      "enum": [
+///        "merchant",
+///        "brand"
+///      ]
+///    },
+///    "id": {
+///      "description": "The merchant UUID for the `merchant` group, or the brand UUID for the `brand` group.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "name": {
+///      "description": "Display name of the merchant or brand.",
+///      "type": "string"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "merchant_group"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsMerchantGroupRecordInfo {
+    /// Whether the record represents a merchant or a brand.
+    ///
+    /// | Value | Meaning | Example |
+    /// |-------|---------|---------|
+    /// | `merchant` | The merchant doesn't belong to any brand. | Joe's Café |
+    /// | `brand` | The merchant belongs to a brand. | Amazon |
+    pub group: AnalyticsMerchantGroupRecordInfoGroup,
+    ///The merchant UUID for the `merchant` group, or the brand UUID for the `brand` group.
+    pub id: ::uuid::Uuid,
+    ///Display name of the merchant or brand.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name: ::std::option::Option<::std::string::String>,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsMerchantGroupRecordInfoType,
+}
+/// Whether the record represents a merchant or a brand.
+///
+/// | Value | Meaning | Example |
+/// |-------|---------|---------|
+/// | `merchant` | The merchant doesn't belong to any brand. | Joe's Café |
+/// | `brand` | The merchant belongs to a brand. | Amazon |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Whether the record represents a merchant or a brand.\n\n| Value | Meaning | Example |\n|-------|---------|---------|\n| `merchant` | The merchant doesn't belong to any brand. | Joe's Café |\n| `brand` | The merchant belongs to a brand. | Amazon |",
+///  "type": "string",
+///  "enum": [
+///    "merchant",
+///    "brand"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsMerchantGroupRecordInfoGroup {
+    #[serde(rename = "merchant")]
+    Merchant,
+    #[serde(rename = "brand")]
+    Brand,
+}
+impl ::std::fmt::Display for AnalyticsMerchantGroupRecordInfoGroup {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Merchant => f.write_str("merchant"),
+            Self::Brand => f.write_str("brand"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantGroupRecordInfoGroup {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "merchant" => Ok(Self::Merchant),
+            "brand" => Ok(Self::Brand),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantGroupRecordInfoGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantGroupRecordInfoGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantGroupRecordInfoGroup {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`AnalyticsMerchantGroupRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "merchant_group"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsMerchantGroupRecordInfoType {
+    #[serde(rename = "merchant_group")]
+    MerchantGroup,
+}
+impl ::std::fmt::Display for AnalyticsMerchantGroupRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::MerchantGroup => f.write_str("merchant_group"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsMerchantGroupRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "merchant_group" => Ok(Self::MerchantGroup),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMerchantGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMerchantGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMerchantGroupRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Restricts the analytics to transactions made with the given merchants.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions made with the given merchants.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The ID of a merchant to include in the analytics.",
+///    "type": "string",
+///    "format": "uuid"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsMerchantIds(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for AnalyticsMerchantIds {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantIds> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: AnalyticsMerchantIds) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for AnalyticsMerchantIds {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///A monetary amount and the currency it is expressed in.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A monetary amount and the currency it is expressed in.",
+///  "type": "object",
+///  "required": [
+///    "amount",
+///    "currency"
+///  ],
+///  "properties": {
+///    "amount": {
+///      "description": "The monetary amount as a decimal string.",
+///      "type": "string",
+///      "pattern": "^-?\\d+(\\.\\d+)?$"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/AnalyticsCurrency"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsMoney {
+    ///The monetary amount as a decimal string.
+    pub amount: AnalyticsMoneyAmount,
+    pub currency: AnalyticsCurrency,
+}
+///The monetary amount as a decimal string.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The monetary amount as a decimal string.",
+///  "type": "string",
+///  "pattern": "^-?\\d+(\\.\\d+)?$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct AnalyticsMoneyAmount(::std::string::String);
+impl ::std::ops::Deref for AnalyticsMoneyAmount {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsMoneyAmount> for ::std::string::String {
+    fn from(value: AnalyticsMoneyAmount) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for AnalyticsMoneyAmount {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^-?\\d+(\\.\\d+)?$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^-?\\d+(\\.\\d+)?$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsMoneyAmount {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsMoneyAmount {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsMoneyAmount {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for AnalyticsMoneyAmount {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// An opaque cursor taken from `next_page_token` in a previous response.
+/// Omit it to retrieve the first page.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An opaque cursor taken from `next_page_token` in a previous response.\nOmit it to retrieve the first page.",
+///  "type": "string",
+///  "maxLength": 4096
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct AnalyticsPageToken(::std::string::String);
+impl ::std::ops::Deref for AnalyticsPageToken {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsPageToken> for ::std::string::String {
+    fn from(value: AnalyticsPageToken) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for AnalyticsPageToken {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 4096usize {
+            return Err("longer than 4096 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsPageToken {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsPageToken {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsPageToken {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for AnalyticsPageToken {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// The end date of the reporting period (exclusive).
+/// Interpreted in the business's timezone.
+/// Must be 1-365 days after `from`.
+/// Cannot be in the future.
+/// For example, to cover all of January 2025, set the dates as follows: `from` -> `2025-01-01`, `to` -> `2025-02-01`.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The end date of the reporting period (exclusive).\nInterpreted in the business's timezone.\nMust be 1-365 days after `from`.\nCannot be in the future.\nFor example, to cover all of January 2025, set the dates as follows: `from` -> `2025-01-01`, `to` -> `2025-02-01`.",
+///  "type": "string",
+///  "format": "date"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsReportingPeriodEnd(pub ::chrono::naive::NaiveDate);
+impl ::std::ops::Deref for AnalyticsReportingPeriodEnd {
+    type Target = ::chrono::naive::NaiveDate;
+    fn deref(&self) -> &::chrono::naive::NaiveDate {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsReportingPeriodEnd> for ::chrono::naive::NaiveDate {
+    fn from(value: AnalyticsReportingPeriodEnd) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::chrono::naive::NaiveDate> for AnalyticsReportingPeriodEnd {
+    fn from(value: ::chrono::naive::NaiveDate) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for AnalyticsReportingPeriodEnd {
+    type Err = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsReportingPeriodEnd {
+    type Error = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for AnalyticsReportingPeriodEnd {
+    type Error = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for AnalyticsReportingPeriodEnd {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+/// The start date of the reporting period (inclusive).
+/// Interpreted in the business's timezone.
+/// Cannot be in the future.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The start date of the reporting period (inclusive).\nInterpreted in the business's timezone.\nCannot be in the future.",
+///  "type": "string",
+///  "format": "date"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsReportingPeriodStart(pub ::chrono::naive::NaiveDate);
+impl ::std::ops::Deref for AnalyticsReportingPeriodStart {
+    type Target = ::chrono::naive::NaiveDate;
+    fn deref(&self) -> &::chrono::naive::NaiveDate {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsReportingPeriodStart> for ::chrono::naive::NaiveDate {
+    fn from(value: AnalyticsReportingPeriodStart) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::chrono::naive::NaiveDate> for AnalyticsReportingPeriodStart {
+    fn from(value: ::chrono::naive::NaiveDate) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for AnalyticsReportingPeriodStart {
+    type Err = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsReportingPeriodStart {
+    type Error = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for AnalyticsReportingPeriodStart {
+    type Error = <::chrono::naive::NaiveDate as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for AnalyticsReportingPeriodStart {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///Restricts the analytics to transactions made under the given spend programs.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions made under the given spend programs.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The ID of a spend program to include in the analytics.",
+///    "type": "string",
+///    "format": "uuid"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsSpendProgramIds(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for AnalyticsSpendProgramIds {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsSpendProgramIds> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: AnalyticsSpendProgramIds) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for AnalyticsSpendProgramIds {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///`AnalyticsSpendProgramRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "id",
+///    "type"
+///  ],
+///  "properties": {
+///    "id": {
+///      "description": "The spend program UUID.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "name": {
+///      "description": "Display name of the spend program.",
+///      "type": "string"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "spend_program"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendProgramRecordInfo {
+    ///The spend program UUID.
+    pub id: ::uuid::Uuid,
+    ///Display name of the spend program.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name: ::std::option::Option<::std::string::String>,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsSpendProgramRecordInfoType,
+}
+///`AnalyticsSpendProgramRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "spend_program"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsSpendProgramRecordInfoType {
+    #[serde(rename = "spend_program")]
+    SpendProgram,
+}
+impl ::std::fmt::Display for AnalyticsSpendProgramRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::SpendProgram => f.write_str("spend_program"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsSpendProgramRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "spend_program" => Ok(Self::SpendProgram),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsSpendProgramRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsSpendProgramRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsSpendProgramRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A single row of a spending breakdown, i.e. one group of transactions that share the value of the requested dimension.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A single row of a spending breakdown, i.e. one group of transactions that share the value of the requested dimension.",
+///  "type": "object",
+///  "required": [
+///    "percentage",
+///    "record_type",
+///    "total",
+///    "transaction_count"
+///  ],
+///  "properties": {
+///    "percentage": {
+///      "description": "The share of the overall total that this group represents, on a 0-100 scale.",
+///      "type": "number",
+///      "maximum": 100.0,
+///      "minimum": 0.0
+///    },
+///    "record_info": {
+///      "description": "The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsSpendingRecordInfo"
+///        }
+///      ]
+///    },
+///    "record_type": {
+///      "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |",
+///      "type": "string",
+///      "enum": [
+///        "default",
+///        "other",
+///        "excluded"
+///      ]
+///    },
+///    "total": {
+///      "description": "The total of the transactions in this group, in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    },
+///    "transaction_count": {
+///      "description": "The number of transactions in this group.",
+///      "type": "integer",
+///      "minimum": 0.0
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingAggregationRecord {
+    ///The share of the overall total that this group represents, on a 0-100 scale.
+    pub percentage: f64,
+    ///The dimension value of this row. Present only for `default` records; omitted for `other` and `excluded` records.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub record_info: ::std::option::Option<AnalyticsSpendingRecordInfo>,
+    /// The type of this record:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`default`** | A group of transactions sharing a dimension value. |
+    /// | **`other`** | Transactions that have no value for the requested dimension. |
+    /// | **`excluded`** | Transactions that a user excluded from analytics. |
+    pub record_type: AnalyticsSpendingAggregationRecordRecordType,
+    ///The total of the transactions in this group, in the business's base currency.
+    pub total: AnalyticsMoney,
+    ///The number of transactions in this group.
+    pub transaction_count: u64,
+}
+/// The type of this record:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`default`** | A group of transactions sharing a dimension value. |
+/// | **`other`** | Transactions that have no value for the requested dimension. |
+/// | **`excluded`** | Transactions that a user excluded from analytics. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of this record:\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of transactions sharing a dimension value. |\n| **`other`** | Transactions that have no value for the requested dimension. |\n| **`excluded`** | Transactions that a user excluded from analytics. |",
+///  "type": "string",
+///  "enum": [
+///    "default",
+///    "other",
+///    "excluded"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsSpendingAggregationRecordRecordType {
+    #[serde(rename = "default")]
+    Default,
+    #[serde(rename = "other")]
+    Other,
+    #[serde(rename = "excluded")]
+    Excluded,
+}
+impl ::std::fmt::Display for AnalyticsSpendingAggregationRecordRecordType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Default => f.write_str("default"),
+            Self::Other => f.write_str("other"),
+            Self::Excluded => f.write_str("excluded"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsSpendingAggregationRecordRecordType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "default" => Ok(Self::Default),
+            "other" => Ok(Self::Other),
+            "excluded" => Ok(Self::Excluded),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsSpendingAggregationRecordRecordType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsSpendingAggregationRecordRecordType
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for AnalyticsSpendingAggregationRecordRecordType
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A spending breakdown report with the period total and one row per dimension value.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A spending breakdown report with the period total and one row per dimension value.",
+///  "type": "object",
+///  "required": [
+///    "aggregations",
+///    "total"
+///  ],
+///  "properties": {
+///    "aggregations": {
+///      "description": "Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsSpendingAggregationRecord"
+///      }
+///    },
+///    "excluded": {
+///      "description": "Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsExcludedSummary"
+///        }
+///      ]
+///    },
+///    "next_page_token": {
+///      "description": "An opaque cursor for the next page. Omitted when no further pages exist.",
+///      "type": "string"
+///    },
+///    "total": {
+///      "description": "The total spending for the whole requested period, across all aggregation groups.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingBreakdownResponse {
+    ///Rows grouped by the requested dimension, ordered by total in the business's base currency in descending order.
+    pub aggregations: ::std::vec::Vec<AnalyticsSpendingAggregationRecord>,
+    ///Summary of the transactions excluded from analytics by the user. Returned only on the first page, only when relevant.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub excluded: ::std::option::Option<AnalyticsExcludedSummary>,
+    ///An opaque cursor for the next page. Omitted when no further pages exist.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub next_page_token: ::std::option::Option<::std::string::String>,
+    /// The total spending for the whole requested period, across all aggregation groups.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///`AnalyticsSpendingBreakdownSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "dimension",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "dimension": {
+///      "description": "The dimension to group spending by.",
+///      "type": "string",
+///      "enum": [
+///        "transaction_type",
+///        "merchant_category",
+///        "merchant_country",
+///        "merchant_group",
+///        "team_member",
+///        "currency",
+///        "spend_program"
+///      ]
+///    },
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsSpendingFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "limit": {
+///      "$ref": "#/components/schemas/AnalyticsLimit"
+///    },
+///    "page_token": {
+///      "$ref": "#/components/schemas/AnalyticsPageToken"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingBreakdownSearchRequest {
+    ///The dimension to group spending by.
+    pub dimension: AnalyticsSpendingBreakdownSearchRequestDimension,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsSpendingFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub limit: ::std::option::Option<AnalyticsLimit>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub page_token: ::std::option::Option<AnalyticsPageToken>,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///The dimension to group spending by.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The dimension to group spending by.",
+///  "type": "string",
+///  "enum": [
+///    "transaction_type",
+///    "merchant_category",
+///    "merchant_country",
+///    "merchant_group",
+///    "team_member",
+///    "currency",
+///    "spend_program"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsSpendingBreakdownSearchRequestDimension {
+    #[serde(rename = "transaction_type")]
+    TransactionType,
+    #[serde(rename = "merchant_category")]
+    MerchantCategory,
+    #[serde(rename = "merchant_country")]
+    MerchantCountry,
+    #[serde(rename = "merchant_group")]
+    MerchantGroup,
+    #[serde(rename = "team_member")]
+    TeamMember,
+    #[serde(rename = "currency")]
+    Currency,
+    #[serde(rename = "spend_program")]
+    SpendProgram,
+}
+impl ::std::fmt::Display for AnalyticsSpendingBreakdownSearchRequestDimension {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::TransactionType => f.write_str("transaction_type"),
+            Self::MerchantCategory => f.write_str("merchant_category"),
+            Self::MerchantCountry => f.write_str("merchant_country"),
+            Self::MerchantGroup => f.write_str("merchant_group"),
+            Self::TeamMember => f.write_str("team_member"),
+            Self::Currency => f.write_str("currency"),
+            Self::SpendProgram => f.write_str("spend_program"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsSpendingBreakdownSearchRequestDimension {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "transaction_type" => Ok(Self::TransactionType),
+            "merchant_category" => Ok(Self::MerchantCategory),
+            "merchant_country" => Ok(Self::MerchantCountry),
+            "merchant_group" => Ok(Self::MerchantGroup),
+            "team_member" => Ok(Self::TeamMember),
+            "currency" => Ok(Self::Currency),
+            "spend_program" => Ok(Self::SpendProgram),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsSpendingBreakdownSearchRequestDimension {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsSpendingBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for AnalyticsSpendingBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Filters for the spending report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Filters for the spending report.",
+///  "type": "object",
+///  "properties": {
+///    "account_id": {
+///      "$ref": "#/components/schemas/AnalyticsAccountIds"
+///    },
+///    "brand_id": {
+///      "$ref": "#/components/schemas/AnalyticsBrandIds"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/AnalyticsCurrencies"
+///    },
+///    "merchant_category": {
+///      "$ref": "#/components/schemas/AnalyticsMerchantCategories"
+///    },
+///    "merchant_country": {
+///      "$ref": "#/components/schemas/AnalyticsMerchantCountries"
+///    },
+///    "merchant_id": {
+///      "$ref": "#/components/schemas/AnalyticsMerchantIds"
+///    },
+///    "spend_program_id": {
+///      "$ref": "#/components/schemas/AnalyticsSpendProgramIds"
+///    },
+///    "team_member_id": {
+///      "$ref": "#/components/schemas/AnalyticsTeamMemberIds"
+///    },
+///    "transaction_type": {
+///      "$ref": "#/components/schemas/AnalyticsTransactionTypes"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingFilter {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_id: ::std::option::Option<AnalyticsAccountIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub brand_id: ::std::option::Option<AnalyticsBrandIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<AnalyticsCurrencies>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_category: ::std::option::Option<AnalyticsMerchantCategories>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_country: ::std::option::Option<AnalyticsMerchantCountries>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_id: ::std::option::Option<AnalyticsMerchantIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub spend_program_id: ::std::option::Option<AnalyticsSpendProgramIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub team_member_id: ::std::option::Option<AnalyticsTeamMemberIds>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transaction_type: ::std::option::Option<AnalyticsTransactionTypes>,
+}
+impl ::std::default::Default for AnalyticsSpendingFilter {
+    fn default() -> Self {
+        Self {
+            account_id: Default::default(),
+            brand_id: Default::default(),
+            currency: Default::default(),
+            merchant_category: Default::default(),
+            merchant_country: Default::default(),
+            merchant_id: Default::default(),
+            spend_program_id: Default::default(),
+            team_member_id: Default::default(),
+            transaction_type: Default::default(),
+        }
+    }
+}
+///The dimension value that a spending breakdown row represents, for example a merchant category name or a team member ID.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The dimension value that a spending breakdown row represents, for example a merchant category name or a team member ID.",
+///  "oneOf": [
+///    {
+///      "$ref": "#/components/schemas/AnalyticsMerchantCategoryRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsMerchantCountryRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsMerchantGroupRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsTeamMemberRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsTransactionTypeRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsCurrencyRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsSpendProgramRecordInfo"
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(untagged)]
+pub enum AnalyticsSpendingRecordInfo {
+    MerchantCategoryRecordInfo(AnalyticsMerchantCategoryRecordInfo),
+    MerchantCountryRecordInfo(AnalyticsMerchantCountryRecordInfo),
+    MerchantGroupRecordInfo(AnalyticsMerchantGroupRecordInfo),
+    TeamMemberRecordInfo(AnalyticsTeamMemberRecordInfo),
+    TransactionTypeRecordInfo(AnalyticsTransactionTypeRecordInfo),
+    CurrencyRecordInfo(AnalyticsCurrencyRecordInfo),
+    SpendProgramRecordInfo(AnalyticsSpendProgramRecordInfo),
+}
+impl ::std::convert::From<AnalyticsMerchantCategoryRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsMerchantCategoryRecordInfo) -> Self {
+        Self::MerchantCategoryRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantCountryRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsMerchantCountryRecordInfo) -> Self {
+        Self::MerchantCountryRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsMerchantGroupRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsMerchantGroupRecordInfo) -> Self {
+        Self::MerchantGroupRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsTeamMemberRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsTeamMemberRecordInfo) -> Self {
+        Self::TeamMemberRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsTransactionTypeRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsTransactionTypeRecordInfo) -> Self {
+        Self::TransactionTypeRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsCurrencyRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsCurrencyRecordInfo) -> Self {
+        Self::CurrencyRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsSpendProgramRecordInfo> for AnalyticsSpendingRecordInfo {
+    fn from(value: AnalyticsSpendProgramRecordInfo) -> Self {
+        Self::SpendProgramRecordInfo(value)
+    }
+}
+///`AnalyticsSpendingSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "aggregation_cycle",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "aggregation_cycle": {
+///      "$ref": "#/components/schemas/AnalyticsAggregationCycle"
+///    },
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsSpendingFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingSearchRequest {
+    pub aggregation_cycle: AnalyticsAggregationCycle,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsSpendingFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///A spending time series report with the period total.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A spending time series report with the period total.",
+///  "type": "object",
+///  "required": [
+///    "data_points",
+///    "total"
+///  ],
+///  "properties": {
+///    "data_points": {
+///      "description": "Data points for the requested aggregation cycle.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint"
+///      }
+///    },
+///    "total": {
+///      "description": "The total spending for the whole requested period.\nEquals the sum of all data point totals.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsSpendingSearchResponse {
+    ///Data points for the requested aggregation cycle.
+    pub data_points: ::std::vec::Vec<AnalyticsTimeSeriesDataPoint>,
+    /// The total spending for the whole requested period.
+    /// Equals the sum of all data point totals.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///Restricts the analytics to transactions made by the given team members.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions made by the given team members.",
+///  "type": "array",
+///  "items": {
+///    "description": "**Array item:** The ID of a team member to include in the analytics.",
+///    "type": "string",
+///    "format": "uuid"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsTeamMemberIds(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for AnalyticsTeamMemberIds {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsTeamMemberIds> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: AnalyticsTeamMemberIds) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for AnalyticsTeamMemberIds {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///`AnalyticsTeamMemberRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "id",
+///    "type"
+///  ],
+///  "properties": {
+///    "id": {
+///      "description": "The team member UUID.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "team_member"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTeamMemberRecordInfo {
+    ///The team member UUID.
+    pub id: ::uuid::Uuid,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsTeamMemberRecordInfoType,
+}
+///`AnalyticsTeamMemberRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "team_member"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsTeamMemberRecordInfoType {
+    #[serde(rename = "team_member")]
+    TeamMember,
+}
+impl ::std::fmt::Display for AnalyticsTeamMemberRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::TeamMember => f.write_str("team_member"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsTeamMemberRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "team_member" => Ok(Self::TeamMember),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsTeamMemberRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsTeamMemberRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsTeamMemberRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A time series of a cashflow side.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A time series of a cashflow side.",
+///  "type": "object",
+///  "required": [
+///    "data_points"
+///  ],
+///  "properties": {
+///    "data_points": {
+///      "description": "Data points for the requested aggregation cycle.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsTimeSeriesDataPoint"
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTimeSeries {
+    ///Data points for the requested aggregation cycle.
+    pub data_points: ::std::vec::Vec<AnalyticsTimeSeriesDataPoint>,
+}
+///A single data point of a time series.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A single data point of a time series.",
+///  "type": "object",
+///  "required": [
+///    "from",
+///    "to",
+///    "total"
+///  ],
+///  "properties": {
+///    "from": {
+///      "description": "The start date of this data point (inclusive). Interpreted in the business's timezone.",
+///      "type": "string",
+///      "format": "date"
+///    },
+///    "to": {
+///      "description": "The end date of this data point (exclusive). Interpreted in the business's timezone.",
+///      "type": "string",
+///      "format": "date"
+///    },
+///    "total": {
+///      "description": "The total for this data point's interval, i.e. the sum of the transactions in this interval.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTimeSeriesDataPoint {
+    ///The start date of this data point (inclusive). Interpreted in the business's timezone.
+    pub from: ::chrono::naive::NaiveDate,
+    ///The end date of this data point (exclusive). Interpreted in the business's timezone.
+    pub to: ::chrono::naive::NaiveDate,
+    /// The total for this data point's interval, i.e. the sum of the transactions in this interval.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///A single row of a total wealth breakdown, i.e. one asset type or asset group.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A single row of a total wealth breakdown, i.e. one asset type or asset group.",
+///  "type": "object",
+///  "required": [
+///    "account_count",
+///    "percentage",
+///    "record_info",
+///    "record_type",
+///    "total"
+///  ],
+///  "properties": {
+///    "account_count": {
+///      "description": "The number of accounts included in this group.",
+///      "type": "integer",
+///      "minimum": 0.0
+///    },
+///    "percentage": {
+///      "description": "The share of the overall total that this group represents, on a 0-100 scale.",
+///      "type": "number",
+///      "maximum": 100.0,
+///      "minimum": 0.0
+///    },
+///    "record_info": {
+///      "description": "The asset type or group of this row.",
+///      "oneOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsAssetTypeRecordInfo"
+///        },
+///        {
+///          "$ref": "#/components/schemas/AnalyticsAssetGroupRecordInfo"
+///        }
+///      ]
+///    },
+///    "record_type": {
+///      "description": "The type of this record.\nTotal wealth breakdowns contain only `default` records.\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of assets sharing the requested dimension value. |",
+///      "type": "string",
+///      "enum": [
+///        "default"
+///      ]
+///    },
+///    "total": {
+///      "description": "The total value of the assets in this group, in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthAggregationRecord {
+    ///The number of accounts included in this group.
+    pub account_count: u64,
+    ///The share of the overall total that this group represents, on a 0-100 scale.
+    pub percentage: f64,
+    ///The asset type or group of this row.
+    pub record_info: AnalyticsTotalWealthAggregationRecordRecordInfo,
+    /// The type of this record.
+    /// Total wealth breakdowns contain only `default` records.
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`default`** | A group of assets sharing the requested dimension value. |
+    pub record_type: AnalyticsTotalWealthAggregationRecordRecordType,
+    ///The total value of the assets in this group, in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///The asset type or group of this row.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The asset type or group of this row.",
+///  "oneOf": [
+///    {
+///      "$ref": "#/components/schemas/AnalyticsAssetTypeRecordInfo"
+///    },
+///    {
+///      "$ref": "#/components/schemas/AnalyticsAssetGroupRecordInfo"
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(untagged)]
+pub enum AnalyticsTotalWealthAggregationRecordRecordInfo {
+    TypeRecordInfo(AnalyticsAssetTypeRecordInfo),
+    GroupRecordInfo(AnalyticsAssetGroupRecordInfo),
+}
+impl ::std::convert::From<AnalyticsAssetTypeRecordInfo>
+    for AnalyticsTotalWealthAggregationRecordRecordInfo
+{
+    fn from(value: AnalyticsAssetTypeRecordInfo) -> Self {
+        Self::TypeRecordInfo(value)
+    }
+}
+impl ::std::convert::From<AnalyticsAssetGroupRecordInfo>
+    for AnalyticsTotalWealthAggregationRecordRecordInfo
+{
+    fn from(value: AnalyticsAssetGroupRecordInfo) -> Self {
+        Self::GroupRecordInfo(value)
+    }
+}
+/// The type of this record.
+/// Total wealth breakdowns contain only `default` records.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`default`** | A group of assets sharing the requested dimension value. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The type of this record.\nTotal wealth breakdowns contain only `default` records.\n\n| Value | Description |\n| --- | --- |\n| **`default`** | A group of assets sharing the requested dimension value. |",
+///  "type": "string",
+///  "enum": [
+///    "default"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsTotalWealthAggregationRecordRecordType {
+    #[serde(rename = "default")]
+    Default,
+}
+impl ::std::fmt::Display for AnalyticsTotalWealthAggregationRecordRecordType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Default => f.write_str("default"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsTotalWealthAggregationRecordRecordType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "default" => Ok(Self::Default),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsTotalWealthAggregationRecordRecordType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsTotalWealthAggregationRecordRecordType
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for AnalyticsTotalWealthAggregationRecordRecordType
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A total wealth breakdown by asset type or asset group.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A total wealth breakdown by asset type or asset group.",
+///  "type": "object",
+///  "required": [
+///    "aggregations",
+///    "total"
+///  ],
+///  "properties": {
+///    "aggregations": {
+///      "description": "Rows for the requested dimension, ordered by total in the business's base currency in descending order.\nRows with the same total keep the order in which the values are listed in the enum - see `record_info.asset_type` and `record_info.asset_group`.\nGroup totals and account counts are combined before percentages are calculated.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsTotalWealthAggregationRecord"
+///      }
+///    },
+///    "total": {
+///      "description": "The total wealth of the business.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthBreakdownResponse {
+    /// Rows for the requested dimension, ordered by total in the business's base currency in descending order.
+    /// Rows with the same total keep the order in which the values are listed in the enum - see `record_info.asset_type` and `record_info.asset_group`.
+    /// Group totals and account counts are combined before percentages are calculated.
+    pub aggregations: ::std::vec::Vec<AnalyticsTotalWealthAggregationRecord>,
+    /// The total wealth of the business.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///`AnalyticsTotalWealthBreakdownSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "dimension",
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "dimension": {
+///      "description": "The dimension to group wealth by:\n\n| Dimension value | Example groupings |\n| --- | --- |\n| **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |\n| **`asset_group`** | `cash`, `treasury`, `merchant` |",
+///      "type": "string",
+///      "enum": [
+///        "asset_type",
+///        "asset_group"
+///      ]
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthBreakdownSearchRequest {
+    /// The dimension to group wealth by:
+    ///
+    /// | Dimension value | Example groupings |
+    /// | --- | --- |
+    /// | **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |
+    /// | **`asset_group`** | `cash`, `treasury`, `merchant` |
+    pub dimension: AnalyticsTotalWealthBreakdownSearchRequestDimension,
+    pub from: AnalyticsReportingPeriodStart,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+/// The dimension to group wealth by:
+///
+/// | Dimension value | Example groupings |
+/// | --- | --- |
+/// | **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |
+/// | **`asset_group`** | `cash`, `treasury`, `merchant` |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The dimension to group wealth by:\n\n| Dimension value | Example groupings |\n| --- | --- |\n| **`asset_type`** | `cash`, `savings_deposits`, `savings_mmf`, `merchant`, `crypto` |\n| **`asset_group`** | `cash`, `treasury`, `merchant` |",
+///  "type": "string",
+///  "enum": [
+///    "asset_type",
+///    "asset_group"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsTotalWealthBreakdownSearchRequestDimension {
+    #[serde(rename = "asset_type")]
+    AssetType,
+    #[serde(rename = "asset_group")]
+    AssetGroup,
+}
+impl ::std::fmt::Display for AnalyticsTotalWealthBreakdownSearchRequestDimension {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::AssetType => f.write_str("asset_type"),
+            Self::AssetGroup => f.write_str("asset_group"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsTotalWealthBreakdownSearchRequestDimension {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "asset_type" => Ok(Self::AssetType),
+            "asset_group" => Ok(Self::AssetGroup),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsTotalWealthBreakdownSearchRequestDimension {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for AnalyticsTotalWealthBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for AnalyticsTotalWealthBreakdownSearchRequestDimension
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///A single data point of a total wealth time series.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A single data point of a total wealth time series.",
+///  "type": "object",
+///  "required": [
+///    "from",
+///    "to",
+///    "total"
+///  ],
+///  "properties": {
+///    "from": {
+///      "description": "The start date of this data point (inclusive). Interpreted in the business's timezone.",
+///      "type": "string",
+///      "format": "date"
+///    },
+///    "to": {
+///      "description": "The end date of this data point (exclusive). Interpreted in the business's timezone.",
+///      "type": "string",
+///      "format": "date"
+///    },
+///    "total": {
+///      "description": "The total value of the business's assets.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthDataPoint {
+    ///The start date of this data point (inclusive). Interpreted in the business's timezone.
+    pub from: ::chrono::naive::NaiveDate,
+    ///The end date of this data point (exclusive). Interpreted in the business's timezone.
+    pub to: ::chrono::naive::NaiveDate,
+    /// The total value of the business's assets.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+///Filters for the total wealth report.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Filters for the total wealth report.",
+///  "type": "object",
+///  "properties": {
+///    "asset_type": {
+///      "description": "Restricts the report to the given asset type.\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |\n\nOmit it to include all asset types.",
+///      "type": "string",
+///      "enum": [
+///        "cash",
+///        "savings_deposits",
+///        "savings_mmf",
+///        "merchant",
+///        "crypto"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthFilter {
+    /// Restricts the report to the given asset type.
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`cash`** | Funds in the business's cash accounts. |
+    /// | **`savings_deposits`** | Funds in savings accounts and deposits. |
+    /// | **`savings_mmf`** | Funds in savings money market funds. |
+    /// | **`merchant`** | Funds held with merchants. |
+    /// | **`crypto`** | Cryptocurrency holdings. |
+    ///
+    /// Omit it to include all asset types.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub asset_type: ::std::option::Option<AnalyticsTotalWealthFilterAssetType>,
+}
+impl ::std::default::Default for AnalyticsTotalWealthFilter {
+    fn default() -> Self {
+        Self {
+            asset_type: Default::default(),
+        }
+    }
+}
+/// Restricts the report to the given asset type.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`cash`** | Funds in the business's cash accounts. |
+/// | **`savings_deposits`** | Funds in savings accounts and deposits. |
+/// | **`savings_mmf`** | Funds in savings money market funds. |
+/// | **`merchant`** | Funds held with merchants. |
+/// | **`crypto`** | Cryptocurrency holdings. |
+///
+/// Omit it to include all asset types.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the report to the given asset type.\n\n| Value | Description |\n| --- | --- |\n| **`cash`** | Funds in the business's cash accounts. |\n| **`savings_deposits`** | Funds in savings accounts and deposits. |\n| **`savings_mmf`** | Funds in savings money market funds. |\n| **`merchant`** | Funds held with merchants. |\n| **`crypto`** | Cryptocurrency holdings. |\n\nOmit it to include all asset types.",
+///  "type": "string",
+///  "enum": [
+///    "cash",
+///    "savings_deposits",
+///    "savings_mmf",
+///    "merchant",
+///    "crypto"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsTotalWealthFilterAssetType {
+    #[serde(rename = "cash")]
+    Cash,
+    #[serde(rename = "savings_deposits")]
+    SavingsDeposits,
+    #[serde(rename = "savings_mmf")]
+    SavingsMmf,
+    #[serde(rename = "merchant")]
+    Merchant,
+    #[serde(rename = "crypto")]
+    Crypto,
+}
+impl ::std::fmt::Display for AnalyticsTotalWealthFilterAssetType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Cash => f.write_str("cash"),
+            Self::SavingsDeposits => f.write_str("savings_deposits"),
+            Self::SavingsMmf => f.write_str("savings_mmf"),
+            Self::Merchant => f.write_str("merchant"),
+            Self::Crypto => f.write_str("crypto"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsTotalWealthFilterAssetType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "cash" => Ok(Self::Cash),
+            "savings_deposits" => Ok(Self::SavingsDeposits),
+            "savings_mmf" => Ok(Self::SavingsMmf),
+            "merchant" => Ok(Self::Merchant),
+            "crypto" => Ok(Self::Crypto),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsTotalWealthFilterAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsTotalWealthFilterAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsTotalWealthFilterAssetType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///`AnalyticsTotalWealthSearchRequest`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "from",
+///    "to"
+///  ],
+///  "properties": {
+///    "filter": {
+///      "$ref": "#/components/schemas/AnalyticsTotalWealthFilter"
+///    },
+///    "from": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodStart"
+///    },
+///    "to": {
+///      "$ref": "#/components/schemas/AnalyticsReportingPeriodEnd"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthSearchRequest {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub filter: ::std::option::Option<AnalyticsTotalWealthFilter>,
+    pub from: AnalyticsReportingPeriodStart,
+    pub to: AnalyticsReportingPeriodEnd,
+}
+///A total wealth time series report with the period total.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A total wealth time series report with the period total.",
+///  "type": "object",
+///  "required": [
+///    "data_points",
+///    "total"
+///  ],
+///  "properties": {
+///    "data_points": {
+///      "description": "Daily data points over the requested period.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/AnalyticsTotalWealthDataPoint"
+///      }
+///    },
+///    "total": {
+///      "description": "The total wealth of the business.\nExpressed in the business's base currency.",
+///      "allOf": [
+///        {
+///          "$ref": "#/components/schemas/AnalyticsMoney"
+///        }
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTotalWealthSearchResponse {
+    ///Daily data points over the requested period.
+    pub data_points: ::std::vec::Vec<AnalyticsTotalWealthDataPoint>,
+    /// The total wealth of the business.
+    /// Expressed in the business's base currency.
+    pub total: AnalyticsMoney,
+}
+/// The transaction type. For example:
+///
+/// | Transaction direction | Example values |
+/// | --------------------- | -------------- |
+/// | Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |
+/// | Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |
+/// | Either direction | `transfer`, `other` |
+///
+/// New transaction types may be added.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The transaction type. For example:\n\n| Transaction direction | Example values |\n| --------------------- | -------------- |\n| Money in | `cashback`, `refund`, `card_refund`, `topup`, `merchant_withdrawal`, `reward`, `rev_payment_refund` |\n| Money out | `atm`, `fee`, `physical_card`, `rev_payment`, `tax`, `virtual_card` |\n| Either direction | `transfer`, `other` |\n\nNew transaction types may be added.",
+///  "type": "string"
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
+#[serde(transparent)]
+pub struct AnalyticsTransactionType(pub ::std::string::String);
+impl ::std::ops::Deref for AnalyticsTransactionType {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsTransactionType> for ::std::string::String {
+    fn from(value: AnalyticsTransactionType) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for AnalyticsTransactionType {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for AnalyticsTransactionType {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::fmt::Display for AnalyticsTransactionType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///`AnalyticsTransactionTypeRecordInfo`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "transaction_type",
+///    "type"
+///  ],
+///  "properties": {
+///    "transaction_type": {
+///      "$ref": "#/components/schemas/AnalyticsTransactionType"
+///    },
+///    "type": {
+///      "type": "string",
+///      "enum": [
+///        "transaction_type"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct AnalyticsTransactionTypeRecordInfo {
+    pub transaction_type: AnalyticsTransactionType,
+    #[serde(rename = "type")]
+    pub type_: AnalyticsTransactionTypeRecordInfoType,
+}
+///`AnalyticsTransactionTypeRecordInfoType`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "transaction_type"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum AnalyticsTransactionTypeRecordInfoType {
+    #[serde(rename = "transaction_type")]
+    TransactionType,
+}
+impl ::std::fmt::Display for AnalyticsTransactionTypeRecordInfoType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::TransactionType => f.write_str("transaction_type"),
+        }
+    }
+}
+impl ::std::str::FromStr for AnalyticsTransactionTypeRecordInfoType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "transaction_type" => Ok(Self::TransactionType),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for AnalyticsTransactionTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for AnalyticsTransactionTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for AnalyticsTransactionTypeRecordInfoType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Restricts the analytics to transactions of the given types.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Restricts the analytics to transactions of the given types.",
+///  "type": "array",
+///  "items": {
+///    "$ref": "#/components/schemas/AnalyticsTransactionType"
+///  },
+///  "maxItems": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct AnalyticsTransactionTypes(pub ::std::vec::Vec<AnalyticsTransactionType>);
+impl ::std::ops::Deref for AnalyticsTransactionTypes {
+    type Target = ::std::vec::Vec<AnalyticsTransactionType>;
+    fn deref(&self) -> &::std::vec::Vec<AnalyticsTransactionType> {
+        &self.0
+    }
+}
+impl ::std::convert::From<AnalyticsTransactionTypes> for ::std::vec::Vec<AnalyticsTransactionType> {
+    fn from(value: AnalyticsTransactionTypes) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<AnalyticsTransactionType>> for AnalyticsTransactionTypes {
+    fn from(value: ::std::vec::Vec<AnalyticsTransactionType>) -> Self {
+        Self(value)
+    }
+}
 ///The country of the bank, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
 ///
 /// <details><summary>JSON schema</summary>
@@ -1845,7 +6265,7 @@ impl<'de> ::serde::Deserialize<'de> for BankCountryCode {
 ///      "type": "string"
 ///    },
 ///    "country": {
-///      "description": "The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///      "description": "The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
 ///      "type": "string",
 ///      "pattern": "^[A-Z]{2}$"
 ///    },
@@ -1874,7 +6294,7 @@ pub struct BeneficiaryAddress {
     ///The name of the city.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub city: ::std::option::Option<::std::string::String>,
-    ///The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+    ///The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
     pub country: BeneficiaryAddressCountry,
     ///The postcode of the counterparty address.
     pub postcode: ::std::string::String,
@@ -1888,13 +6308,13 @@ pub struct BeneficiaryAddress {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub street_line2: ::std::option::Option<::std::string::String>,
 }
-///The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+///The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///  "description": "The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
 ///  "type": "string",
 ///  "pattern": "^[A-Z]{2}$"
 ///}
@@ -2121,8 +6541,79 @@ impl ::std::convert::TryFrom<::std::string::String> for BusinessMerchantCategory
         value.parse()
     }
 }
+///The list of linked accounts.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The list of linked accounts.",
+///  "type": "array",
+///  "items": {
+///    "type": "string",
+///    "format": "uuid"
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardAccounts(pub ::std::vec::Vec<::uuid::Uuid>);
+impl ::std::ops::Deref for CardAccounts {
+    type Target = ::std::vec::Vec<::uuid::Uuid>;
+    fn deref(&self) -> &::std::vec::Vec<::uuid::Uuid> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardAccounts> for ::std::vec::Vec<::uuid::Uuid> {
+    fn from(value: CardAccounts) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<::uuid::Uuid>> for CardAccounts {
+    fn from(value: ::std::vec::Vec<::uuid::Uuid>) -> Self {
+        Self(value)
+    }
+}
+///The list of merchant categories that are available for card spending. If not specified, categories are not restricted.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The list of merchant categories that are available for card spending. If not specified, categories are not restricted.",
+///  "type": "array",
+///  "items": {
+///    "$ref": "#/components/schemas/BusinessMerchantCategory"
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardBusinessMerchantCategories(pub ::std::vec::Vec<BusinessMerchantCategory>);
+impl ::std::ops::Deref for CardBusinessMerchantCategories {
+    type Target = ::std::vec::Vec<BusinessMerchantCategory>;
+    fn deref(&self) -> &::std::vec::Vec<BusinessMerchantCategory> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardBusinessMerchantCategories>
+    for ::std::vec::Vec<BusinessMerchantCategory>
+{
+    fn from(value: CardBusinessMerchantCategories) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<BusinessMerchantCategory>>
+    for CardBusinessMerchantCategories
+{
+    fn from(value: ::std::vec::Vec<BusinessMerchantCategory>) -> Self {
+        Self(value)
+    }
+}
 /// Returned for locked cards (`state=locked`).
-/// Indicates whether the card can be [unlocked](https://developer.revolut.com/docs/business/unlock-card) manually (via API or in-app).
+/// Indicates whether the card can be [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) manually (via API or in-app).
 /// If `true`, you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock the card.
 ///
 /// :::info
@@ -2135,7 +6626,7 @@ impl ::std::convert::TryFrom<::std::string::String> for BusinessMerchantCategory
 ///
 /// ```json
 ///{
-///  "description": "Returned for locked cards (`state=locked`).\nIndicates whether the card can be [unlocked](https://developer.revolut.com/docs/business/unlock-card) manually (via API or in-app).\nIf `true`, you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock the card.\n\n:::info\nCards can be locked for various reasons.\nFor example, a card can be locked by the user, due to spending period settings, or automatically by the system.\nOnly certain types of lock can be lifted manually.\n:::",
+///  "description": "Returned for locked cards (`state=locked`).\nIndicates whether the card can be [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) manually (via API or in-app).\nIf `true`, you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock the card.\n\n:::info\nCards can be locked for various reasons.\nFor example, a card can be locked by the user, due to spending period settings, or automatically by the system.\nOnly certain types of lock can be lifted manually.\n:::",
 ///  "type": "boolean"
 ///}
 /// ```text
@@ -2272,6 +6763,164 @@ impl ::std::convert::From<Vec<CardContact>> for CardContacts {
         Self(value)
     }
 }
+///The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
+///  "type": "array",
+///  "items": {
+///    "type": "string",
+///    "pattern": "^[A-Z]{2}$"
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardCountries(pub ::std::vec::Vec<CardCountriesItem>);
+impl ::std::ops::Deref for CardCountries {
+    type Target = ::std::vec::Vec<CardCountriesItem>;
+    fn deref(&self) -> &::std::vec::Vec<CardCountriesItem> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardCountries> for ::std::vec::Vec<CardCountriesItem> {
+    fn from(value: CardCountries) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<CardCountriesItem>> for CardCountries {
+    fn from(value: ::std::vec::Vec<CardCountriesItem>) -> Self {
+        Self(value)
+    }
+}
+///`CardCountriesItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CardCountriesItem(::std::string::String);
+impl ::std::ops::Deref for CardCountriesItem {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardCountriesItem> for ::std::string::String {
+    fn from(value: CardCountriesItem) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CardCountriesItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CardCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CardCountriesItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CardCountriesItem {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///  "type": "string",
+///  "format": "date-time"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardCreatedAt(pub ::chrono::DateTime<::chrono::offset::Utc>);
+impl ::std::ops::Deref for CardCreatedAt {
+    type Target = ::chrono::DateTime<::chrono::offset::Utc>;
+    fn deref(&self) -> &::chrono::DateTime<::chrono::offset::Utc> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardCreatedAt> for ::chrono::DateTime<::chrono::offset::Utc> {
+    fn from(value: CardCreatedAt) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::chrono::DateTime<::chrono::offset::Utc>> for CardCreatedAt {
+    fn from(value: ::chrono::DateTime<::chrono::offset::Utc>) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardCreatedAt {
+    type Err = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardCreatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for CardCreatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for CardCreatedAt {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///`CardCreatedResponse`
 ///
 /// <details><summary>JSON schema</summary>
@@ -2291,66 +6940,43 @@ impl ::std::convert::From<Vec<CardContact>> for CardContacts {
 ///  ],
 ///  "properties": {
 ///    "accounts": {
-///      "description": "The list of linked accounts.",
-///      "type": "array",
-///      "items": {
-///        "type": "string",
-///        "format": "uuid"
-///      }
+///      "$ref": "#/components/schemas/CardAccounts"
 ///    },
 ///    "can_be_unlocked": {
 ///      "$ref": "#/components/schemas/CardCanBeUnlocked"
 ///    },
 ///    "categories": {
-///      "description": "The list of merchant categories that are available for card spending.             \nIf this parameter is not specified, categories are not restricted.",
-///      "type": "array",
-///      "items": {
-///        "$ref": "#/components/schemas/BusinessMerchantCategory"
-///      }
+///      "$ref": "#/components/schemas/CardBusinessMerchantCategories"
 ///    },
 ///    "contact_ids": {
 ///      "$ref": "#/components/schemas/CardContacts"
 ///    },
 ///    "countries": {
-///      "description": "The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
-///      "type": "array",
-///      "items": {
-///        "type": "string",
-///        "pattern": "^[A-Z]{2}$"
-///      }
+///      "$ref": "#/components/schemas/CardCountries"
 ///    },
 ///    "created_at": {
-///      "description": "The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-///      "type": "string",
-///      "format": "date-time"
+///      "$ref": "#/components/schemas/CardCreatedAt"
 ///    },
 ///    "expiry": {
-///      "description": "The card expiration date.",
-///      "type": "string",
-///      "format": "DD/YYYY",
-///      "pattern": "^[0-9]{2}/[0-9]{4}$"
+///      "$ref": "#/components/schemas/CardExpiry"
 ///    },
 ///    "holder_id": {
-///      "description": "The ID of the team member who is the holder of the card.\nIf the card belongs to the business, this will be empty.\n\nFor more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/CardHolderId"
 ///    },
 ///    "id": {
-///      "description": "The ID of the card.",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/CardId"
 ///    },
 ///    "label": {
-///      "description": "The label of the card.",
-///      "type": "string"
+///      "$ref": "#/components/schemas/CardLabel"
 ///    },
 ///    "last_digits": {
-///      "description": "The last 4 digits of the card's PAN.",
-///      "type": "string",
-///      "pattern": "^[0-9]{4}$"
+///      "$ref": "#/components/schemas/CardLastDigits"
+///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
 ///    },
 ///    "merchant_controls": {
-///      "$ref": "#/components/schemas/MerchantControlsSchema"
+///      "$ref": "#/components/schemas/CardMerchantControls"
 ///    },
 ///    "product": {
 ///      "$ref": "#/components/schemas/CardProduct"
@@ -2359,28 +6985,19 @@ impl ::std::convert::From<Vec<CardContact>> for CardContacts {
 ///      "$ref": "#/components/schemas/CardReferences"
 ///    },
 ///    "spending_limits": {
-///      "$ref": "#/components/schemas/SpendingLimits"
+///      "$ref": "#/components/schemas/SpendingLimitsSchema"
 ///    },
 ///    "spending_period": {
-///      "description": "The controls for the card's spending period.\n\nThey specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.",
-///      "type": "object",
-///      "allOf": [
-///        {
-///          "$ref": "#/components/schemas/SpendingPeriodSchema"
-///        }
-///      ]
+///      "$ref": "#/components/schemas/CardSpendingPeriod"
 ///    },
 ///    "state": {
 ///      "$ref": "#/components/schemas/CardState"
 ///    },
 ///    "updated_at": {
-///      "description": "The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-///      "type": "string",
-///      "format": "date-time"
+///      "$ref": "#/components/schemas/CardUpdatedAt"
 ///    },
 ///    "virtual": {
-///      "description": "Specifies whether the card is virtual (`true`) or physical (`false`).",
-///      "type": "boolean"
+///      "$ref": "#/components/schemas/CardVirtual"
 ///    }
 ///  }
 ///}
@@ -2388,195 +7005,194 @@ impl ::std::convert::From<Vec<CardContact>> for CardContacts {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CardCreatedResponse {
-    ///The list of linked accounts.
-    pub accounts: ::std::vec::Vec<::uuid::Uuid>,
+    pub accounts: CardAccounts,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub can_be_unlocked: ::std::option::Option<CardCanBeUnlocked>,
-    /// The list of merchant categories that are available for card spending.
-    /// If this parameter is not specified, categories are not restricted.
-    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub categories: ::std::vec::Vec<BusinessMerchantCategory>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub categories: ::std::option::Option<CardBusinessMerchantCategories>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub contact_ids: ::std::option::Option<CardContacts>,
-    ///The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
-    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub countries: ::std::vec::Vec<CardCreatedResponseCountriesItem>,
-    ///The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-    pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
-    ///The card expiration date.
-    pub expiry: ::std::string::String,
-    /// The ID of the team member who is the holder of the card.
-    /// If the card belongs to the business, this will be empty.
-    ///
-    /// For more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub holder_id: ::std::option::Option<::uuid::Uuid>,
-    ///The ID of the card.
-    pub id: ::uuid::Uuid,
-    ///The label of the card.
+    pub countries: ::std::option::Option<CardCountries>,
+    pub created_at: CardCreatedAt,
+    pub expiry: CardExpiry,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub label: ::std::option::Option<::std::string::String>,
-    ///The last 4 digits of the card's PAN.
-    pub last_digits: CardCreatedResponseLastDigits,
+    pub holder_id: ::std::option::Option<CardHolderId>,
+    pub id: CardId,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub merchant_controls: ::std::option::Option<MerchantControlsSchema>,
+    pub label: ::std::option::Option<CardLabel>,
+    pub last_digits: CardLastDigits,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_controls: ::std::option::Option<CardMerchantControls>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub product: ::std::option::Option<CardProduct>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub references: ::std::option::Option<CardReferences>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_limits: ::std::option::Option<SpendingLimits>,
-    /// The controls for the card's spending period.
-    ///
-    /// They specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.
+    pub spending_limits: ::std::option::Option<SpendingLimitsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_period: ::std::option::Option<SpendingPeriodSchema>,
+    pub spending_period: ::std::option::Option<CardSpendingPeriod>,
     pub state: CardState,
-    ///The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-    pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
-    ///Specifies whether the card is virtual (`true`) or physical (`false`).
+    pub updated_at: CardUpdatedAt,
     #[serde(rename = "virtual")]
-    pub virtual_: bool,
+    pub virtual_: CardVirtual,
 }
-///`CardCreatedResponseCountriesItem`
+///The card expiration date.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "description": "The card expiration date.",
 ///  "type": "string",
-///  "pattern": "^[A-Z]{2}$"
+///  "format": "MM/YYYY",
+///  "pattern": "^(0[1-9]|1[0-2])/[0-9]{4}$"
 ///}
 /// ```text
 /// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
 #[serde(transparent)]
-pub struct CardCreatedResponseCountriesItem(::std::string::String);
-impl ::std::ops::Deref for CardCreatedResponseCountriesItem {
+pub struct CardExpiry(pub ::std::string::String);
+impl ::std::ops::Deref for CardExpiry {
     type Target = ::std::string::String;
     fn deref(&self) -> &::std::string::String {
         &self.0
     }
 }
-impl ::std::convert::From<CardCreatedResponseCountriesItem> for ::std::string::String {
-    fn from(value: CardCreatedResponseCountriesItem) -> Self {
+impl ::std::convert::From<CardExpiry> for ::std::string::String {
+    fn from(value: CardExpiry) -> Self {
         value.0
     }
 }
-impl ::std::str::FromStr for CardCreatedResponseCountriesItem {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
-        }
+impl ::std::convert::From<::std::string::String> for CardExpiry {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardExpiry {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
         Ok(Self(value.to_string()))
     }
 }
-impl ::std::convert::TryFrom<&str> for CardCreatedResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+impl ::std::fmt::Display for CardExpiry {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
     }
 }
-impl ::std::convert::TryFrom<&::std::string::String> for CardCreatedResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for CardCreatedResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CardCreatedResponseCountriesItem {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///The last 4 digits of the card's PAN.
+/// The ID of the team member who is the holder of the card.
+/// If the card belongs to the business, this will be empty.
+///
+/// For more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The last 4 digits of the card's PAN.",
+///  "description": "The ID of the team member who is the holder of the card.\nIf the card belongs to the business, this will be empty.\n\nFor more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).",
 ///  "type": "string",
-///  "pattern": "^[0-9]{4}$"
+///  "format": "uuid"
 ///}
 /// ```text
 /// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(transparent)]
-pub struct CardCreatedResponseLastDigits(::std::string::String);
-impl ::std::ops::Deref for CardCreatedResponseLastDigits {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+pub struct CardHolderId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for CardHolderId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
         &self.0
     }
 }
-impl ::std::convert::From<CardCreatedResponseLastDigits> for ::std::string::String {
-    fn from(value: CardCreatedResponseLastDigits) -> Self {
+impl ::std::convert::From<CardHolderId> for ::uuid::Uuid {
+    fn from(value: CardHolderId) -> Self {
         value.0
     }
 }
-impl ::std::str::FromStr for CardCreatedResponseLastDigits {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[0-9]{4}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[0-9]{4}$\"".into());
-        }
-        Ok(Self(value.to_string()))
+impl ::std::convert::From<::uuid::Uuid> for CardHolderId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
     }
 }
-impl ::std::convert::TryFrom<&str> for CardCreatedResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+impl ::std::str::FromStr for CardHolderId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardHolderId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<&::std::string::String> for CardCreatedResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+impl ::std::convert::TryFrom<String> for CardHolderId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
         value.parse()
     }
 }
-impl ::std::convert::TryFrom<::std::string::String> for CardCreatedResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+impl ::std::fmt::Display for CardHolderId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///The ID of the card.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The ID of the card.",
+///  "type": "string",
+///  "format": "uuid"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardId(pub ::uuid::Uuid);
+impl ::std::ops::Deref for CardId {
+    type Target = ::uuid::Uuid;
+    fn deref(&self) -> &::uuid::Uuid {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardId> for ::uuid::Uuid {
+    fn from(value: CardId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::uuid::Uuid> for CardId {
+    fn from(value: ::uuid::Uuid) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardId {
+    type Err = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
         value.parse()
     }
 }
-impl<'de> ::serde::Deserialize<'de> for CardCreatedResponseLastDigits {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
+impl ::std::convert::TryFrom<String> for CardId {
+    type Error = <::uuid::Uuid as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for CardId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
     }
 }
 ///The list of accounts that will be linked to the card.
@@ -2962,11 +7578,14 @@ impl ::std::fmt::Display for CardInvitationCreatedHolderId {
 ///    "label": {
 ///      "$ref": "#/components/schemas/CardInvitationLabel"
 ///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
+///    },
 ///    "merchant_controls": {
-///      "$ref": "#/components/schemas/CardInvitationMerchantControls"
+///      "$ref": "#/components/schemas/MerchantControlsSchema"
 ///    },
 ///    "spending_limits": {
-///      "$ref": "#/components/schemas/SpendingLimits"
+///      "$ref": "#/components/schemas/SpendingLimitsSchema"
 ///    },
 ///    "spending_period": {
 ///      "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
@@ -3000,9 +7619,11 @@ pub struct CardInvitationCreatedResponse {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub label: ::std::option::Option<CardInvitationLabel>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub merchant_controls: ::std::option::Option<CardInvitationMerchantControls>,
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_limits: ::std::option::Option<SpendingLimits>,
+    pub merchant_controls: ::std::option::Option<MerchantControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub spending_limits: ::std::option::Option<SpendingLimitsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spending_period: ::std::option::Option<CardInvitationSpendingPeriod>,
     pub state: CardInvitationState,
@@ -3012,18 +7633,17 @@ pub struct CardInvitationCreatedResponse {
 }
 /// The date and time after which this card invitation expires if not claimed or cancelled before then.
 /// Specified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-/// ::::::note
+/// :::note
 /// Only returned for invitations in state `created`.
 /// :::tip
 /// For other states, to find out when a card invitation transitioned to its [final state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state), check the `updated_at` value.
 /// :::
-/// ::::::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The date and time after which this card invitation expires if not claimed or cancelled before then.\nSpecified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n::::::note\nOnly returned for invitations in state `created`.\n:::tip\nFor other states, to find out when a card invitation transitioned to its [final state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state), check the `updated_at` value. \n:::\n::::::",
+///  "description": "The date and time after which this card invitation expires if not claimed or cancelled before then.\nSpecified in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n:::note\nOnly returned for invitations in state `created`.\n:::tip\nFor other states, to find out when a card invitation transitioned to its [final state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state), check the `updated_at` value. \n:::",
 ///  "type": "string",
 ///  "format": "date-time"
 ///}
@@ -3226,35 +7846,6 @@ impl ::std::fmt::Display for CardInvitationLabel {
         self.0.fmt(f)
     }
 }
-///`CardInvitationMerchantControls`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "$ref": "#/components/schemas/MerchantControlsSchema"
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-#[serde(transparent)]
-pub struct CardInvitationMerchantControls(pub MerchantControlsSchema);
-impl ::std::ops::Deref for CardInvitationMerchantControls {
-    type Target = MerchantControlsSchema;
-    fn deref(&self) -> &MerchantControlsSchema {
-        &self.0
-    }
-}
-impl ::std::convert::From<CardInvitationMerchantControls> for MerchantControlsSchema {
-    fn from(value: CardInvitationMerchantControls) -> Self {
-        value.0
-    }
-}
-impl ::std::convert::From<MerchantControlsSchema> for CardInvitationMerchantControls {
-    fn from(value: MerchantControlsSchema) -> Self {
-        Self(value)
-    }
-}
 ///`CardInvitationResponse`
 ///
 /// <details><summary>JSON schema</summary>
@@ -3298,14 +7889,17 @@ impl ::std::convert::From<MerchantControlsSchema> for CardInvitationMerchantCont
 ///    "label": {
 ///      "$ref": "#/components/schemas/CardInvitationLabel"
 ///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
+///    },
 ///    "merchant_controls": {
-///      "$ref": "#/components/schemas/CardInvitationMerchantControls"
+///      "$ref": "#/components/schemas/MerchantControlsSchema"
 ///    },
 ///    "spend_program": {
 ///      "$ref": "#/components/schemas/SpendProgram"
 ///    },
 ///    "spending_limits": {
-///      "$ref": "#/components/schemas/SpendingLimits"
+///      "$ref": "#/components/schemas/SpendingLimitsSchema"
 ///    },
 ///    "spending_period": {
 ///      "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
@@ -3341,75 +7935,19 @@ pub struct CardInvitationResponse {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub label: ::std::option::Option<CardInvitationLabel>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub merchant_controls: ::std::option::Option<CardInvitationMerchantControls>,
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_controls: ::std::option::Option<MerchantControlsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spend_program: ::std::option::Option<SpendProgram>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_limits: ::std::option::Option<SpendingLimits>,
+    pub spending_limits: ::std::option::Option<SpendingLimitsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spending_period: ::std::option::Option<CardInvitationSpendingPeriod>,
     pub state: CardInvitationState,
     pub updated_at: CardInvitationUpdatedAt,
     #[serde(rename = "virtual")]
     pub virtual_: CardInvitationVirtual,
-}
-///`CardInvitationSpendProgram`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "$ref": "#/components/schemas/SpendProgram"
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-#[serde(transparent)]
-pub struct CardInvitationSpendProgram(pub SpendProgram);
-impl ::std::ops::Deref for CardInvitationSpendProgram {
-    type Target = SpendProgram;
-    fn deref(&self) -> &SpendProgram {
-        &self.0
-    }
-}
-impl ::std::convert::From<CardInvitationSpendProgram> for SpendProgram {
-    fn from(value: CardInvitationSpendProgram) -> Self {
-        value.0
-    }
-}
-impl ::std::convert::From<SpendProgram> for CardInvitationSpendProgram {
-    fn from(value: SpendProgram) -> Self {
-        Self(value)
-    }
-}
-///`CardInvitationSpendingLimits`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "$ref": "#/components/schemas/SpendingLimits"
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-#[serde(transparent)]
-pub struct CardInvitationSpendingLimits(pub SpendingLimits);
-impl ::std::ops::Deref for CardInvitationSpendingLimits {
-    type Target = SpendingLimits;
-    fn deref(&self) -> &SpendingLimits {
-        &self.0
-    }
-}
-impl ::std::convert::From<CardInvitationSpendingLimits> for SpendingLimits {
-    fn from(value: CardInvitationSpendingLimits) -> Self {
-        value.0
-    }
-}
-impl ::std::convert::From<SpendingLimits> for CardInvitationSpendingLimits {
-    fn from(value: SpendingLimits) -> Self {
-        Self(value)
-    }
 }
 /// The controls for the card's spending period.
 ///
@@ -3449,10 +7987,13 @@ impl ::std::convert::From<SpendingPeriodSchema> for CardInvitationSpendingPeriod
     }
 }
 /// The current state of the card invitation:
-/// - **`created`**: Invitation has been created but not yet claimed.
-/// - **`expired`**: Invitation has expired due to expiry date being reached or manual cancellation.
-/// - **`failed`**: Invitation claim attempt failed.
-/// - **`redeemed`**: Invitation has been successfully claimed.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`created`** | Invitation has been created but not yet claimed. |
+/// | **`expired`** | Invitation has expired due to expiry date being reached or manual cancellation. |
+/// | **`failed`** | Invitation claim attempt failed. |
+/// | **`redeemed`** | Invitation has been successfully claimed. |
 ///
 /// To learn more about card invitation lifecycle, see the guide: [Manage card invitations → Card invitation state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state).
 ///
@@ -3460,7 +8001,7 @@ impl ::std::convert::From<SpendingPeriodSchema> for CardInvitationSpendingPeriod
 ///
 /// ```json
 ///{
-///  "description": "The current state of the card invitation:\n- **`created`**: Invitation has been created but not yet claimed.\n- **`expired`**: Invitation has expired due to expiry date being reached or manual cancellation.\n- **`failed`**: Invitation claim attempt failed.\n- **`redeemed`**: Invitation has been successfully claimed.\n\nTo learn more about card invitation lifecycle, see the guide: [Manage card invitations → Card invitation state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state).",
+///  "description": "The current state of the card invitation:\n\n| Value | Description |\n| --- | --- |\n| **`created`** | Invitation has been created but not yet claimed. |\n| **`expired`** | Invitation has expired due to expiry date being reached or manual cancellation. |\n| **`failed`** | Invitation claim attempt failed. |\n| **`redeemed`** | Invitation has been successfully claimed. |\n\nTo learn more about card invitation lifecycle, see the guide: [Manage card invitations → Card invitation state](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-card-invitations#card-invitation-state).",
 ///  "type": "string",
 ///  "enum": [
 ///    "created",
@@ -3631,14 +8172,17 @@ impl ::std::fmt::Display for CardInvitationUpdatedAt {
 ///    "label": {
 ///      "$ref": "#/components/schemas/CardInvitationLabel"
 ///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
+///    },
 ///    "merchant_controls": {
-///      "$ref": "#/components/schemas/CardInvitationMerchantControls"
+///      "$ref": "#/components/schemas/MerchantControlsSchema"
 ///    },
 ///    "spend_program": {
 ///      "$ref": "#/components/schemas/SpendProgram"
 ///    },
 ///    "spending_limits": {
-///      "$ref": "#/components/schemas/SpendingLimits"
+///      "$ref": "#/components/schemas/SpendingLimitsSchema"
 ///    },
 ///    "spending_period": {
 ///      "$ref": "#/components/schemas/CardInvitationSpendingPeriod"
@@ -3672,11 +8216,13 @@ pub struct CardInvitationUpdatedResponse {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub label: ::std::option::Option<CardInvitationLabel>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub merchant_controls: ::std::option::Option<CardInvitationMerchantControls>,
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_controls: ::std::option::Option<MerchantControlsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spend_program: ::std::option::Option<SpendProgram>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_limits: ::std::option::Option<SpendingLimits>,
+    pub spending_limits: ::std::option::Option<SpendingLimitsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spending_period: ::std::option::Option<CardInvitationSpendingPeriod>,
     pub state: CardInvitationState,
@@ -3770,6 +8316,157 @@ impl ::std::convert::From<::std::vec::Vec<CardInvitationResponse>> for CardInvit
         Self(value)
     }
 }
+///The label of the card.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The label of the card.",
+///  "type": "string"
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize, ::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd,
+)]
+#[serde(transparent)]
+pub struct CardLabel(pub ::std::string::String);
+impl ::std::ops::Deref for CardLabel {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardLabel> for ::std::string::String {
+    fn from(value: CardLabel) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for CardLabel {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardLabel {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::fmt::Display for CardLabel {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///The last 4 digits of the card's PAN.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The last 4 digits of the card's PAN.",
+///  "type": "string",
+///  "pattern": "^[0-9]{4}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CardLastDigits(::std::string::String);
+impl ::std::ops::Deref for CardLastDigits {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardLastDigits> for ::std::string::String {
+    fn from(value: CardLastDigits) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CardLastDigits {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[0-9]{4}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[0-9]{4}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardLastDigits {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CardLastDigits {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CardLastDigits {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CardLastDigits {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// The merchant-level controls for card spending.
+///
+/// They block or allow the card to only transact with specific merchants.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The merchant-level controls for card spending.\n\nThey block or allow the card to only transact with specific merchants.",
+///  "type": "object",
+///  "allOf": [
+///    {
+///      "$ref": "#/components/schemas/MerchantControlsSchema"
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardMerchantControls(pub MerchantControlsSchema);
+impl ::std::ops::Deref for CardMerchantControls {
+    type Target = MerchantControlsSchema;
+    fn deref(&self) -> &MerchantControlsSchema {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardMerchantControls> for MerchantControlsSchema {
+    fn from(value: CardMerchantControls) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<MerchantControlsSchema> for CardMerchantControls {
+    fn from(value: MerchantControlsSchema) -> Self {
+        Self(value)
+    }
+}
 /// The card product offered by the card provider for this card.
 /// In other words, the program that the card was issued under.
 ///
@@ -3805,11 +8502,11 @@ pub struct CardProduct {
 /// One of the name-value pairs assigned to the card for tracking.
 ///
 /// :::info
-/// Each time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/business/get-transaction#response) (`card.references`), helping track transactions made with this card.
+/// Each time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/api/business#get-transaction#response) (`card.references`), helping track transactions made with this card.
 /// :::
 ///
 /// The names must be unique.
-/// The references can be [amended](https://developer.revolut.com/docs/business/update-card-references) up to 10 times.
+/// The references can be [amended](https://developer.revolut.com/docs/api/business#update-card-references) up to 10 times.
 /// References are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).
 /// They are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present).
 ///
@@ -3823,7 +8520,7 @@ pub struct CardProduct {
 ///
 /// ```json
 ///{
-///  "description": "Reference for the card.\nOne of the name-value pairs assigned to the card for tracking.\n\n:::info\nEach time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/business/get-transaction#response) (`card.references`), helping track transactions made with this card.\n:::\n\nThe names must be unique.\nThe references can be [amended](https://developer.revolut.com/docs/business/update-card-references) up to 10 times.\nReferences are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).\nThey are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present). \n\n:::note\nThe references recorded on a transaction are those assigned to the card at the time the transaction took place.\nIf the references are amended, the new references are only applied to future transactions.\nExisting transaction are not affected.\n:::",
+///  "description": "Reference for the card.\nOne of the name-value pairs assigned to the card for tracking.\n\n:::info\nEach time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/api/business#get-transaction#response) (`card.references`), helping track transactions made with this card.\n:::\n\nThe names must be unique.\nThe references can be [amended](https://developer.revolut.com/docs/api/business#update-card-references) up to 10 times.\nReferences are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).\nThey are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present). \n\n:::note\nThe references recorded on a transaction are those assigned to the card at the time the transaction took place.\nIf the references are amended, the new references are only applied to future transactions.\nExisting transaction are not affected.\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "name",
@@ -3839,7 +8536,7 @@ pub struct CardProduct {
 ///    "value": {
 ///      "description": "The value for this reference.",
 ///      "type": "string",
-///      "maxLength": 30,
+///      "maxLength": 50,
 ///      "minLength": 1
 ///    }
 ///  }
@@ -3936,7 +8633,7 @@ impl<'de> ::serde::Deserialize<'de> for CardReferenceName {
 ///{
 ///  "description": "The value for this reference.",
 ///  "type": "string",
-///  "maxLength": 30,
+///  "maxLength": 50,
 ///  "minLength": 1
 ///}
 /// ```text
@@ -3958,8 +8655,8 @@ impl ::std::convert::From<CardReferenceValue> for ::std::string::String {
 impl ::std::str::FromStr for CardReferenceValue {
     type Err = self::error::ConversionError;
     fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 30usize {
-            return Err("longer than 30 characters".into());
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
         }
         if value.chars().count() < 1usize {
             return Err("shorter than 1 characters".into());
@@ -4005,11 +8702,11 @@ impl<'de> ::serde::Deserialize<'de> for CardReferenceValue {
 /// Up to 5 name-value pairs assigned to the card for tracking.
 ///
 /// :::info
-/// Each time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/business/get-transaction#response) (`card.references`), helping track transactions made with this card.
+/// Each time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/api/business#get-transaction#response) (`card.references`), helping track transactions made with this card.
 /// :::
 ///
 /// The names must be unique.
-/// The references can be [amended](https://developer.revolut.com/docs/business/update-card-references) up to 10 times.
+/// The references can be [amended](https://developer.revolut.com/docs/api/business#update-card-references) up to 10 times.
 ///
 /// References are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).
 /// They are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present).
@@ -4024,7 +8721,7 @@ impl<'de> ::serde::Deserialize<'de> for CardReferenceValue {
 ///
 /// ```json
 ///{
-///  "description": "References for the card.\nUp to 5 name-value pairs assigned to the card for tracking.\n\n:::info\nEach time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/business/get-transaction#response) (`card.references`), helping track transactions made with this card.\n:::\n\nThe names must be unique.\nThe references can be [amended](https://developer.revolut.com/docs/business/update-card-references) up to 10 times.\n\nReferences are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).\nThey are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present).\n\n:::note\nThe references recorded on a transaction are those assigned to the card at the time the transaction took place.\nIf the references are amended, they will only be applied to future transactions.\nExisting transaction are not affected.\n:::",
+///  "description": "References for the card.\nUp to 5 name-value pairs assigned to the card for tracking.\n\n:::info\nEach time the card is used, the references are recorded in the [transaction details](https://developer.revolut.com/docs/api/business#get-transaction#response) (`card.references`), helping track transactions made with this card.\n:::\n\nThe names must be unique.\nThe references can be [amended](https://developer.revolut.com/docs/api/business#update-card-references) up to 10 times.\n\nReferences are only supported for cards owned by the business (i.e. [company](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) or [auto-issued cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards)).\nThey are **not** supported for [team member cards](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#different-types-of-cards) (i.e. with `holder_id` present).\n\n:::note\nThe references recorded on a transaction are those assigned to the card at the time the transaction took place.\nIf the references are amended, they will only be applied to future transactions.\nExisting transaction are not affected.\n:::",
 ///  "type": "array",
 ///  "items": {
 ///    "$ref": "#/components/schemas/CardReference"
@@ -4073,66 +8770,43 @@ impl ::std::convert::From<Vec<CardReference>> for CardReferences {
 ///  ],
 ///  "properties": {
 ///    "accounts": {
-///      "description": "The list of linked accounts.",
-///      "type": "array",
-///      "items": {
-///        "type": "string",
-///        "format": "uuid"
-///      }
+///      "$ref": "#/components/schemas/CardAccounts"
 ///    },
 ///    "can_be_unlocked": {
 ///      "$ref": "#/components/schemas/CardCanBeUnlocked"
 ///    },
 ///    "categories": {
-///      "description": "The list of merchant categories that are available for card spending. If not specified, categories are not restricted.",
-///      "type": "array",
-///      "items": {
-///        "$ref": "#/components/schemas/BusinessMerchantCategory"
-///      }
+///      "$ref": "#/components/schemas/CardBusinessMerchantCategories"
 ///    },
 ///    "contact_ids": {
 ///      "$ref": "#/components/schemas/CardContacts"
 ///    },
 ///    "countries": {
-///      "description": "The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.",
-///      "type": "array",
-///      "items": {
-///        "type": "string",
-///        "pattern": "^[A-Z]{2}$"
-///      }
+///      "$ref": "#/components/schemas/CardCountries"
 ///    },
 ///    "created_at": {
-///      "description": "The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-///      "type": "string",
-///      "format": "date-time"
+///      "$ref": "#/components/schemas/CardCreatedAt"
 ///    },
 ///    "expiry": {
-///      "description": "The card expiration date.",
-///      "type": "string",
-///      "format": "DD/YYYY",
-///      "pattern": "^[0-9]{2}/[0-9]{4}$"
+///      "$ref": "#/components/schemas/CardExpiry"
 ///    },
 ///    "holder_id": {
-///      "description": "The ID of the team member who is the holder of the card.\nIf the card belongs to the business, this will be empty.\n\nFor more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/CardHolderId"
 ///    },
 ///    "id": {
-///      "description": "The ID of the card.",
-///      "type": "string",
-///      "format": "uuid"
+///      "$ref": "#/components/schemas/CardId"
 ///    },
 ///    "label": {
-///      "description": "The label of the card.",
-///      "type": "string"
+///      "$ref": "#/components/schemas/CardLabel"
 ///    },
 ///    "last_digits": {
-///      "description": "The last 4 digits of the card's PAN.",
-///      "type": "string",
-///      "pattern": "^[0-9]{4}$"
+///      "$ref": "#/components/schemas/CardLastDigits"
+///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
 ///    },
 ///    "merchant_controls": {
-///      "$ref": "#/components/schemas/MerchantControlsSchema"
+///      "$ref": "#/components/schemas/CardMerchantControls"
 ///    },
 ///    "product": {
 ///      "$ref": "#/components/schemas/CardProduct"
@@ -4144,28 +8818,19 @@ impl ::std::convert::From<Vec<CardReference>> for CardReferences {
 ///      "$ref": "#/components/schemas/SpendProgram"
 ///    },
 ///    "spending_limits": {
-///      "$ref": "#/components/schemas/SpendingLimits"
+///      "$ref": "#/components/schemas/SpendingLimitsSchema"
 ///    },
 ///    "spending_period": {
-///      "description": "The controls for the card's spending period.\n\nThey specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.",
-///      "type": "object",
-///      "allOf": [
-///        {
-///          "$ref": "#/components/schemas/SpendingPeriodSchema"
-///        }
-///      ]
+///      "$ref": "#/components/schemas/CardSpendingPeriod"
 ///    },
 ///    "state": {
 ///      "$ref": "#/components/schemas/CardState"
 ///    },
 ///    "updated_at": {
-///      "description": "The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
-///      "type": "string",
-///      "format": "date-time"
+///      "$ref": "#/components/schemas/CardUpdatedAt"
 ///    },
 ///    "virtual": {
-///      "description": "Specifies whether the card is virtual (`true`) or physical (`false`).",
-///      "type": "boolean"
+///      "$ref": "#/components/schemas/CardVirtual"
 ///    }
 ///  }
 ///}
@@ -4173,37 +8838,27 @@ impl ::std::convert::From<Vec<CardReference>> for CardReferences {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct CardResponse {
-    ///The list of linked accounts.
-    pub accounts: ::std::vec::Vec<::uuid::Uuid>,
+    pub accounts: CardAccounts,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub can_be_unlocked: ::std::option::Option<CardCanBeUnlocked>,
-    ///The list of merchant categories that are available for card spending. If not specified, categories are not restricted.
-    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub categories: ::std::vec::Vec<BusinessMerchantCategory>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub categories: ::std::option::Option<CardBusinessMerchantCategories>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub contact_ids: ::std::option::Option<CardContacts>,
-    ///The list of countries where the card can be used, specified as 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) codes.
-    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-    pub countries: ::std::vec::Vec<CardResponseCountriesItem>,
-    ///The date and time the card was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-    pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
-    ///The card expiration date.
-    pub expiry: ::std::string::String,
-    /// The ID of the team member who is the holder of the card.
-    /// If the card belongs to the business, this will be empty.
-    ///
-    /// For more information, see the guides: [Manage Cards - Create a virtual card](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#create-a-virtual-card).
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub holder_id: ::std::option::Option<::uuid::Uuid>,
-    ///The ID of the card.
-    pub id: ::uuid::Uuid,
-    ///The label of the card.
+    pub countries: ::std::option::Option<CardCountries>,
+    pub created_at: CardCreatedAt,
+    pub expiry: CardExpiry,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub label: ::std::option::Option<::std::string::String>,
-    ///The last 4 digits of the card's PAN.
-    pub last_digits: CardResponseLastDigits,
+    pub holder_id: ::std::option::Option<CardHolderId>,
+    pub id: CardId,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub merchant_controls: ::std::option::Option<MerchantControlsSchema>,
+    pub label: ::std::option::Option<CardLabel>,
+    pub last_digits: CardLastDigits,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_controls: ::std::option::Option<CardMerchantControls>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub product: ::std::option::Option<CardProduct>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
@@ -4211,181 +8866,200 @@ pub struct CardResponse {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub spend_program: ::std::option::Option<SpendProgram>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_limits: ::std::option::Option<SpendingLimits>,
-    /// The controls for the card's spending period.
-    ///
-    /// They specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.
+    pub spending_limits: ::std::option::Option<SpendingLimitsSchema>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub spending_period: ::std::option::Option<SpendingPeriodSchema>,
+    pub spending_period: ::std::option::Option<CardSpendingPeriod>,
     pub state: CardState,
-    ///The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-    pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
-    ///Specifies whether the card is virtual (`true`) or physical (`false`).
+    pub updated_at: CardUpdatedAt,
     #[serde(rename = "virtual")]
-    pub virtual_: bool,
+    pub virtual_: CardVirtual,
 }
-///`CardResponseCountriesItem`
+///`CardResponseWithTerminated`
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "type": "string",
-///  "pattern": "^[A-Z]{2}$"
+///  "type": "object",
+///  "required": [
+///    "accounts",
+///    "created_at",
+///    "expiry",
+///    "id",
+///    "last_digits",
+///    "state",
+///    "updated_at",
+///    "virtual"
+///  ],
+///  "properties": {
+///    "accounts": {
+///      "$ref": "#/components/schemas/CardAccounts"
+///    },
+///    "can_be_unlocked": {
+///      "$ref": "#/components/schemas/CardCanBeUnlocked"
+///    },
+///    "categories": {
+///      "$ref": "#/components/schemas/CardBusinessMerchantCategories"
+///    },
+///    "contact_ids": {
+///      "$ref": "#/components/schemas/CardContacts"
+///    },
+///    "countries": {
+///      "$ref": "#/components/schemas/CardCountries"
+///    },
+///    "created_at": {
+///      "$ref": "#/components/schemas/CardCreatedAt"
+///    },
+///    "expiry": {
+///      "$ref": "#/components/schemas/CardExpiry"
+///    },
+///    "holder_id": {
+///      "$ref": "#/components/schemas/CardHolderId"
+///    },
+///    "id": {
+///      "$ref": "#/components/schemas/CardId"
+///    },
+///    "label": {
+///      "$ref": "#/components/schemas/CardLabel"
+///    },
+///    "last_digits": {
+///      "$ref": "#/components/schemas/CardLastDigits"
+///    },
+///    "mcc_controls": {
+///      "$ref": "#/components/schemas/MccControlsSchema"
+///    },
+///    "merchant_controls": {
+///      "$ref": "#/components/schemas/CardMerchantControls"
+///    },
+///    "product": {
+///      "$ref": "#/components/schemas/CardProduct"
+///    },
+///    "references": {
+///      "$ref": "#/components/schemas/CardReferences"
+///    },
+///    "spend_program": {
+///      "$ref": "#/components/schemas/SpendProgram"
+///    },
+///    "spending_limits": {
+///      "$ref": "#/components/schemas/SpendingLimitsWithUsage"
+///    },
+///    "spending_period": {
+///      "$ref": "#/components/schemas/CardSpendingPeriod"
+///    },
+///    "state": {
+///      "$ref": "#/components/schemas/CardStateWithTerminated"
+///    },
+///    "terminated_at": {
+///      "$ref": "#/components/schemas/CardTerminatedAt"
+///    },
+///    "updated_at": {
+///      "$ref": "#/components/schemas/CardUpdatedAt"
+///    },
+///    "virtual": {
+///      "$ref": "#/components/schemas/CardVirtual"
+///    }
+///  }
 ///}
 /// ```text
 /// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-#[serde(transparent)]
-pub struct CardResponseCountriesItem(::std::string::String);
-impl ::std::ops::Deref for CardResponseCountriesItem {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
-        &self.0
-    }
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CardResponseWithTerminated {
+    pub accounts: CardAccounts,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub can_be_unlocked: ::std::option::Option<CardCanBeUnlocked>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub categories: ::std::option::Option<CardBusinessMerchantCategories>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub contact_ids: ::std::option::Option<CardContacts>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub countries: ::std::option::Option<CardCountries>,
+    pub created_at: CardCreatedAt,
+    pub expiry: CardExpiry,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub holder_id: ::std::option::Option<CardHolderId>,
+    pub id: CardId,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub label: ::std::option::Option<CardLabel>,
+    pub last_digits: CardLastDigits,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub mcc_controls: ::std::option::Option<MccControlsSchema>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub merchant_controls: ::std::option::Option<CardMerchantControls>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub product: ::std::option::Option<CardProduct>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub references: ::std::option::Option<CardReferences>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub spend_program: ::std::option::Option<SpendProgram>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub spending_limits: ::std::option::Option<SpendingLimitsWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub spending_period: ::std::option::Option<CardSpendingPeriod>,
+    pub state: CardStateWithTerminated,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub terminated_at: ::std::option::Option<CardTerminatedAt>,
+    pub updated_at: CardUpdatedAt,
+    #[serde(rename = "virtual")]
+    pub virtual_: CardVirtual,
 }
-impl ::std::convert::From<CardResponseCountriesItem> for ::std::string::String {
-    fn from(value: CardResponseCountriesItem) -> Self {
-        value.0
-    }
-}
-impl ::std::str::FromStr for CardResponseCountriesItem {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for CardResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for CardResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for CardResponseCountriesItem {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CardResponseCountriesItem {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
-    }
-}
-///The last 4 digits of the card's PAN.
+/// The controls for the card's spending period.
+///
+/// They specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The last 4 digits of the card's PAN.",
-///  "type": "string",
-///  "pattern": "^[0-9]{4}$"
+///  "description": "The controls for the card's spending period.\n\nThey specify the dates when the card becomes available or unavailable for spending, and define what happens after the end date.",
+///  "type": "object",
+///  "allOf": [
+///    {
+///      "$ref": "#/components/schemas/SpendingPeriodSchema"
+///    }
+///  ]
 ///}
 /// ```text
 /// </details>
-#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 #[serde(transparent)]
-pub struct CardResponseLastDigits(::std::string::String);
-impl ::std::ops::Deref for CardResponseLastDigits {
-    type Target = ::std::string::String;
-    fn deref(&self) -> &::std::string::String {
+pub struct CardSpendingPeriod(pub SpendingPeriodSchema);
+impl ::std::ops::Deref for CardSpendingPeriod {
+    type Target = SpendingPeriodSchema;
+    fn deref(&self) -> &SpendingPeriodSchema {
         &self.0
     }
 }
-impl ::std::convert::From<CardResponseLastDigits> for ::std::string::String {
-    fn from(value: CardResponseLastDigits) -> Self {
+impl ::std::convert::From<CardSpendingPeriod> for SpendingPeriodSchema {
+    fn from(value: CardSpendingPeriod) -> Self {
         value.0
     }
 }
-impl ::std::str::FromStr for CardResponseLastDigits {
-    type Err = self::error::ConversionError;
-    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
-            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[0-9]{4}$").unwrap());
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[0-9]{4}$\"".into());
-        }
-        Ok(Self(value.to_string()))
-    }
-}
-impl ::std::convert::TryFrom<&str> for CardResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<&::std::string::String> for CardResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: &::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl ::std::convert::TryFrom<::std::string::String> for CardResponseLastDigits {
-    type Error = self::error::ConversionError;
-    fn try_from(
-        value: ::std::string::String,
-    ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CardResponseLastDigits {
-    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
-    where
-        D: ::serde::Deserializer<'de>,
-    {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
-            .map_err(|e: self::error::ConversionError| {
-                <D::Error as ::serde::de::Error>::custom(e.to_string())
-            })
+impl ::std::convert::From<SpendingPeriodSchema> for CardSpendingPeriod {
+    fn from(value: SpendingPeriodSchema) -> Self {
+        Self(value)
     }
 }
 /// The state that the card is in.
 ///
 /// Possible values:
-/// - `active`: The card is available for spending.
-///   Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future.
-/// - `frozen`: The card has been frozen and is temporarily unavailable for spending.
-/// - `locked`: The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/business/lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past.
-///   A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/business/unlock-card) and active.
-///   :::tip
-///   To see if the card can be unlocked, check the `can_be_unlocked` parameter.
-///   Note that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.
-///   :::
-/// - `created`: The card has been created but is not yet active.
-///   Used only for a specific type of cards.
-/// - `pending`: This status is currently not in use.
+/// | Value | Description |
+/// | --- | --- |
+/// | **`active`** | The card is available for spending. Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future. |
+/// | **`frozen`** | The card has been frozen and is temporarily unavailable for spending. |
+/// | **`locked`** | The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/api/business#lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past. A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) and active. |
+/// | **`created`** | The card has been created but is not yet active. Used only for a specific type of cards. |
+/// | **`pending`** | This status is currently not in use. |
+///
+/// :::tip[Card locked?]
+/// To see if the card can be unlocked, check the `can_be_unlocked` parameter.
+/// Note that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The state that the card is in.\n\nPossible values:\n- `active`: The card is available for spending. \n  Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future.\n- `frozen`: The card has been frozen and is temporarily unavailable for spending. \n- `locked`: The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/business/lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past.\n  A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/business/unlock-card) and active.\n  :::tip\n  To see if the card can be unlocked, check the `can_be_unlocked` parameter.\n  Note that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.\n  :::\n- `created`: The card has been created but is not yet active.\n  Used only for a specific type of cards.\n- `pending`: This status is currently not in use.",
+///  "description": "The state that the card is in.\n\nPossible values:\n| Value | Description |\n| --- | --- |\n| **`active`** | The card is available for spending. Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future. |\n| **`frozen`** | The card has been frozen and is temporarily unavailable for spending. |\n| **`locked`** | The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/api/business#lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past. A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) and active. |\n| **`created`** | The card has been created but is not yet active. Used only for a specific type of cards. |\n| **`pending`** | This status is currently not in use. |\n\n:::tip[Card locked?]\nTo see if the card can be unlocked, check the `can_be_unlocked` parameter.\nNote that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "created",
@@ -4467,6 +9141,275 @@ impl ::std::convert::TryFrom<::std::string::String> for CardState {
         value.parse()
     }
 }
+/// The state that the card is in.
+///
+/// Possible values:
+/// | Value | Description |
+/// | --- | --- |
+/// | **`active`** | The card is available for spending. Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future. |
+/// | **`frozen`** | The card has been frozen and is temporarily unavailable for spending. |
+/// | **`locked`** | The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/api/business#lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past. A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) and active. |
+/// | **`created`** | The card has been created but is not yet active. Used only for a specific type of cards. |
+/// | **`pending`** | This status is currently not in use. |
+/// | **`terminated`** | The card is terminated and cannot be used. This is a final state and cannot be reversed. |
+///
+/// :::tip[Card locked?]
+/// To see if the card can be unlocked, check the `can_be_unlocked` parameter.
+/// Note that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The state that the card is in.\n\nPossible values:\n| Value | Description |\n| --- | --- |\n| **`active`** | The card is available for spending. Newly created cards typically go into `active` unless subject to certain conditions, for example, spending period starting in the future. |\n| **`frozen`** | The card has been frozen and is temporarily unavailable for spending. |\n| **`locked`** | The card is locked, typically due to an [admin lock](https://developer.revolut.com/docs/api/business#lock-card) or spending period settings, i.e. when its `spending_period.start_date` is in the future or `spending_period.end_date` is in the past. A locked card is unavailable for spending until it's [unlocked](https://developer.revolut.com/docs/api/business#unlock-card) and active. |\n| **`created`** | The card has been created but is not yet active. Used only for a specific type of cards. |\n| **`pending`** | This status is currently not in use. |\n| **`terminated`** | The card is terminated and cannot be used. This is a final state and cannot be reversed. |\n\n:::tip[Card locked?]\nTo see if the card can be unlocked, check the `can_be_unlocked` parameter.\nNote that you'll still need the [necessary scope or permission](https://developer.revolut.com/docs/guides/manage-accounts/cards/manage-cards#lock-or-unlock-cards) to unlock it.\n:::",
+///  "type": "string",
+///  "enum": [
+///    "created",
+///    "pending",
+///    "active",
+///    "frozen",
+///    "locked",
+///    "terminated"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum CardStateWithTerminated {
+    #[serde(rename = "created")]
+    Created,
+    #[serde(rename = "pending")]
+    Pending,
+    #[serde(rename = "active")]
+    Active,
+    #[serde(rename = "frozen")]
+    Frozen,
+    #[serde(rename = "locked")]
+    Locked,
+    #[serde(rename = "terminated")]
+    Terminated,
+}
+impl ::std::fmt::Display for CardStateWithTerminated {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Created => f.write_str("created"),
+            Self::Pending => f.write_str("pending"),
+            Self::Active => f.write_str("active"),
+            Self::Frozen => f.write_str("frozen"),
+            Self::Locked => f.write_str("locked"),
+            Self::Terminated => f.write_str("terminated"),
+        }
+    }
+}
+impl ::std::str::FromStr for CardStateWithTerminated {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "created" => Ok(Self::Created),
+            "pending" => Ok(Self::Pending),
+            "active" => Ok(Self::Active),
+            "frozen" => Ok(Self::Frozen),
+            "locked" => Ok(Self::Locked),
+            "terminated" => Ok(Self::Terminated),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardStateWithTerminated {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CardStateWithTerminated {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CardStateWithTerminated {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///The date and time the card was terminated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Only returned for cards in the `terminated` state. This is distinct from `updated_at`, as a terminated card can still have updates after termination.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The date and time the card was terminated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format. Only returned for cards in the `terminated` state. This is distinct from `updated_at`, as a terminated card can still have updates after termination.",
+///  "type": "string",
+///  "format": "date-time"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardTerminatedAt(pub ::chrono::DateTime<::chrono::offset::Utc>);
+impl ::std::ops::Deref for CardTerminatedAt {
+    type Target = ::chrono::DateTime<::chrono::offset::Utc>;
+    fn deref(&self) -> &::chrono::DateTime<::chrono::offset::Utc> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardTerminatedAt> for ::chrono::DateTime<::chrono::offset::Utc> {
+    fn from(value: CardTerminatedAt) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::chrono::DateTime<::chrono::offset::Utc>> for CardTerminatedAt {
+    fn from(value: ::chrono::DateTime<::chrono::offset::Utc>) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardTerminatedAt {
+    type Err = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardTerminatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for CardTerminatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for CardTerminatedAt {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The date and time the card was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///  "type": "string",
+///  "format": "date-time"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardUpdatedAt(pub ::chrono::DateTime<::chrono::offset::Utc>);
+impl ::std::ops::Deref for CardUpdatedAt {
+    type Target = ::chrono::DateTime<::chrono::offset::Utc>;
+    fn deref(&self) -> &::chrono::DateTime<::chrono::offset::Utc> {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardUpdatedAt> for ::chrono::DateTime<::chrono::offset::Utc> {
+    fn from(value: CardUpdatedAt) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::chrono::DateTime<::chrono::offset::Utc>> for CardUpdatedAt {
+    fn from(value: ::chrono::DateTime<::chrono::offset::Utc>) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardUpdatedAt {
+    type Err = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardUpdatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for CardUpdatedAt {
+    type Error = <::chrono::DateTime<::chrono::offset::Utc> as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for CardUpdatedAt {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+///Specifies whether the card is virtual (`true`) or physical (`false`).
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Specifies whether the card is virtual (`true`) or physical (`false`).",
+///  "type": "boolean"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct CardVirtual(pub bool);
+impl ::std::ops::Deref for CardVirtual {
+    type Target = bool;
+    fn deref(&self) -> &bool {
+        &self.0
+    }
+}
+impl ::std::convert::From<CardVirtual> for bool {
+    fn from(value: CardVirtual) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<bool> for CardVirtual {
+    fn from(value: bool) -> Self {
+        Self(value)
+    }
+}
+impl ::std::str::FromStr for CardVirtual {
+    type Err = <bool as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CardVirtual {
+    type Error = <bool as ::std::str::FromStr>::Err;
+    fn try_from(value: &str) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<String> for CardVirtual {
+    type Error = <bool as ::std::str::FromStr>::Err;
+    fn try_from(value: String) -> ::std::result::Result<Self, Self::Error> {
+        value.parse()
+    }
+}
+impl ::std::fmt::Display for CardVirtual {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
 ///A list of cards.
 ///
 /// <details><summary>JSON schema</summary>
@@ -4500,13 +9443,13 @@ impl ::std::convert::From<::std::vec::Vec<CardResponse>> for CardsResponse {
         Self(value)
     }
 }
-///The [accounting category](https://developer.revolut.com/docs/business/accounting-categories) of the expense split.
+///The [accounting category](https://developer.revolut.com/docs/api/business#delete-accounting-category) of the expense split.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The [accounting category](https://developer.revolut.com/docs/business/accounting-categories) of the expense split.",
+///  "description": "The [accounting category](https://developer.revolut.com/docs/api/business#delete-accounting-category) of the expense split.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -4540,18 +9483,30 @@ pub struct Category {
     ///The name of the accounting category.
     pub name: ::std::string::String,
 }
-/// The party to which any transaction fees are charged if the resulting transaction route has associated fees.
-/// Some transactions with fees might not be possible with the specified option, in which case error `3287` is returned.
+/// The party to which any transaction fees are charged if the resulting transaction route has associated fees:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |
+/// | **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |
+/// | **`prefer_debtor`** | Selects the SWIFT **OUR** option when available. If the payment doesn't offer the OUR option, this value is ignored and the default fee handling applies — no error `3287` is returned. |
+///
+/// :::note
+/// Some transactions with fees might not support forced charge bearer selection.
+/// If this is the case, the request will return an error.
+/// This does **not** apply to `prefer_debtor`, which falls back to default if `debtor` is not available.
+/// :::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The party to which any transaction fees are charged if the resulting transaction route has associated fees. \nSome transactions with fees might not be possible with the specified option, in which case error `3287` is returned.",
+///  "description": "The party to which any transaction fees are charged if the resulting transaction route has associated fees: \n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |\n| **`prefer_debtor`** | Selects the SWIFT **OUR** option when available. If the payment doesn't offer the OUR option, this value is ignored and the default fee handling applies — no error `3287` is returned. |\n\n:::note\nSome transactions with fees might not support forced charge bearer selection.\nIf this is the case, the request will return an error.\nThis does **not** apply to `prefer_debtor`, which falls back to default if `debtor` is not available.\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "shared",
-///    "debtor"
+///    "debtor",
+///    "prefer_debtor"
 ///  ]
 ///}
 /// ```text
@@ -4573,12 +9528,15 @@ pub enum ChargeBearer {
     Shared,
     #[serde(rename = "debtor")]
     Debtor,
+    #[serde(rename = "prefer_debtor")]
+    PreferDebtor,
 }
 impl ::std::fmt::Display for ChargeBearer {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match *self {
             Self::Shared => f.write_str("shared"),
             Self::Debtor => f.write_str("debtor"),
+            Self::PreferDebtor => f.write_str("prefer_debtor"),
         }
     }
 }
@@ -4588,6 +9546,7 @@ impl ::std::str::FromStr for ChargeBearer {
         match value {
             "shared" => Ok(Self::Shared),
             "debtor" => Ok(Self::Debtor),
+            "prefer_debtor" => Ok(Self::PreferDebtor),
             _ => Err("invalid value".into()),
         }
     }
@@ -4760,16 +9719,40 @@ pub struct Counterparty {
 ///      "description": "The bank account number of the counterparty.",
 ///      "type": "string"
 ///    },
+///    "account_type": {
+///      "description": "Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.",
+///      "type": "string",
+///      "enum": [
+///        "checking",
+///        "savings"
+///      ]
+///    },
+///    "address": {
+///      "$ref": "#/components/schemas/CounterpartyAddress"
+///    },
 ///    "bank_country": {
 ///      "$ref": "#/components/schemas/BankCountryCode"
+///    },
+///    "bank_number": {
+///      "description": "Brazilian bank identification code (COMPE). Returned for BR counterparties.",
+///      "type": "string"
 ///    },
 ///    "bic": {
 ///      "description": "The BIC number of the counterparty's account if applicable.",
 ///      "type": "string"
 ///    },
+///    "branch_code": {
+///      "description": "Brazilian branch (agência) code. Returned for BR counterparties.",
+///      "type": "string"
+///    },
 ///    "bsb_code": {
 ///      "description": "The BSB number of the counterparty's account if applicable.",
 ///      "type": "string"
+///    },
+///    "business_registration_id": {
+///      "description": "Company registration number. Used for business LK counterparties.",
+///      "type": "string",
+///      "maxLength": 64
 ///    },
 ///    "clabe": {
 ///      "description": "The CLABE number of the counterparty's account if applicable.",
@@ -4795,13 +9778,31 @@ pub struct Counterparty {
 ///      "description": "The name of the counterparty.",
 ///      "type": "string"
 ///    },
+///    "national_id": {
+///      "description": "National identification number.\nSpecifies Colombian Cédula de Ciudadanía when `bank_country` is `CO` and `profile_type` is `personal`.",
+///      "type": "string"
+///    },
+///    "phone": {
+///      "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |",
+///      "type": "string",
+///      "maxLength": 20
+///    },
 ///    "recipient_charges": {
-///      "description": "Indicates the possibility of the recipient charges.\n\n:::caution\nThis field is deprecated and should be disregarded.\nIt is returned for legacy purposes only.\n:::",
+///      "description": "Indicates the possibility of the recipient charges.\n\n:::warning\nThis field is deprecated and should be disregarded.\nIt is returned for legacy purposes only.\n:::",
 ///      "deprecated": true,
 ///      "type": "string",
 ///      "enum": [
 ///        "no",
 ///        "expected"
+///      ]
+///    },
+///    "route": {
+///      "description": "Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.",
+///      "type": "string",
+///      "enum": [
+///        "ach",
+///        "fedwire",
+///        "swift"
 ///      ]
 ///    },
 ///    "routing_number": {
@@ -4811,6 +9812,11 @@ pub struct Counterparty {
 ///    "sort_code": {
 ///      "description": "The sort code of the counterparty's account if applicable.",
 ///      "type": "string"
+///    },
+///    "tax_id": {
+///      "description": "Tax identification number.\nRouted based on `bank_country` and recipient type:\n\n| Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |\n|-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|\n| **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\\d{11}$` or `^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$`         | `52998224725` or `529.982.247-25`        |\n| **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\\d{14}$` or `^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |\n| **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\\d{10}$`                                          | `9012345678`                             |\n| **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |",
+///      "type": "string",
+///      "maxLength": 20
 ///    },
 ///    "type": {
 ///      "description": "Indicates the type of account.",
@@ -4829,14 +9835,28 @@ pub struct CounterpartyAccount {
     ///The bank account number of the counterparty.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub account_no: ::std::option::Option<::std::string::String>,
+    ///Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_type: ::std::option::Option<CounterpartyAccountAccountType>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub address: ::std::option::Option<CounterpartyAddress>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bank_country: ::std::option::Option<BankCountryCode>,
+    ///Brazilian bank identification code (COMPE). Returned for BR counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub bank_number: ::std::option::Option<::std::string::String>,
     ///The BIC number of the counterparty's account if applicable.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bic: ::std::option::Option<::std::string::String>,
+    ///Brazilian branch (agência) code. Returned for BR counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub branch_code: ::std::option::Option<::std::string::String>,
     ///The BSB number of the counterparty's account if applicable.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bsb_code: ::std::option::Option<::std::string::String>,
+    ///Company registration number. Used for business LK counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub business_registration_id: ::std::option::Option<CounterpartyAccountBusinessRegistrationId>,
     ///The CLABE number of the counterparty's account if applicable.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub clabe: ::std::option::Option<::std::string::String>,
@@ -4852,27 +9872,275 @@ pub struct CounterpartyAccount {
     ///The name of the counterparty.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
+    /// National identification number.
+    /// Specifies Colombian Cédula de Ciudadanía when `bank_country` is `CO` and `profile_type` is `personal`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub national_id: ::std::option::Option<::std::string::String>,
+    /// The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.
+    ///
+    /// Country-specific formats:
+    ///
+    /// | Country | Format description          | Format          | Example         |
+    /// |---------|-----------------------------|-----------------|-----------------|
+    /// | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
+    /// | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
+    /// | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub phone: ::std::option::Option<CounterpartyAccountPhone>,
     /// Indicates the possibility of the recipient charges.
     ///
-    /// :::caution
+    /// :::warning
     /// This field is deprecated and should be disregarded.
     /// It is returned for legacy purposes only.
     /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub recipient_charges: ::std::option::Option<CounterpartyAccountRecipientCharges>,
+    ///Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub route: ::std::option::Option<CounterpartyAccountRoute>,
     ///The routing number of the counterparty's account if applicable.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub routing_number: ::std::option::Option<::std::string::String>,
     ///The sort code of the counterparty's account if applicable.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub sort_code: ::std::option::Option<::std::string::String>,
+    /// Tax identification number.
+    /// Routed based on `bank_country` and recipient type:
+    ///
+    /// | Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |
+    /// |-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|
+    /// | **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\d{11}$` or `^\d{3}\.\d{3}\.\d{3}-\d{2}$`         | `52998224725` or `529.982.247-25`        |
+    /// | **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\d{14}$` or `^\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |
+    /// | **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\d{10}$`                                          | `9012345678`                             |
+    /// | **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub tax_id: ::std::option::Option<CounterpartyAccountTaxId>,
     ///Indicates the type of account.
     #[serde(rename = "type")]
     pub type_: CounterpartyAccountType,
 }
+///Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Bank account type. Returned for BR, CO, and CL counterparties. Defaults to `checking` for US ACH transfers.",
+///  "type": "string",
+///  "enum": [
+///    "checking",
+///    "savings"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum CounterpartyAccountAccountType {
+    #[serde(rename = "checking")]
+    Checking,
+    #[serde(rename = "savings")]
+    Savings,
+}
+impl ::std::fmt::Display for CounterpartyAccountAccountType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Checking => f.write_str("checking"),
+            Self::Savings => f.write_str("savings"),
+        }
+    }
+}
+impl ::std::str::FromStr for CounterpartyAccountAccountType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "checking" => Ok(Self::Checking),
+            "savings" => Ok(Self::Savings),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Company registration number. Used for business LK counterparties.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Company registration number. Used for business LK counterparties.",
+///  "type": "string",
+///  "maxLength": 64
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAccountBusinessRegistrationId(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAccountBusinessRegistrationId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAccountBusinessRegistrationId> for ::std::string::String {
+    fn from(value: CounterpartyAccountBusinessRegistrationId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAccountBusinessRegistrationId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAccountBusinessRegistrationId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAccountBusinessRegistrationId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountBusinessRegistrationId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAccountBusinessRegistrationId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.
+///
+/// Country-specific formats:
+///
+/// | Country | Format description          | Format          | Example         |
+/// |---------|-----------------------------|-----------------|-----------------|
+/// | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
+/// | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
+/// | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |",
+///  "type": "string",
+///  "maxLength": 20
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAccountPhone(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAccountPhone {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAccountPhone> for ::std::string::String {
+    fn from(value: CounterpartyAccountPhone) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAccountPhone {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 20usize {
+            return Err("longer than 20 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAccountPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAccountPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAccountPhone {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
 /// Indicates the possibility of the recipient charges.
 ///
-/// :::caution
+/// :::warning
 /// This field is deprecated and should be disregarded.
 /// It is returned for legacy purposes only.
 /// :::
@@ -4881,7 +10149,7 @@ pub struct CounterpartyAccount {
 ///
 /// ```json
 ///{
-///  "description": "Indicates the possibility of the recipient charges.\n\n:::caution\nThis field is deprecated and should be disregarded.\nIt is returned for legacy purposes only.\n:::",
+///  "description": "Indicates the possibility of the recipient charges.\n\n:::warning\nThis field is deprecated and should be disregarded.\nIt is returned for legacy purposes only.\n:::",
 ///  "deprecated": true,
 ///  "type": "string",
 ///  "enum": [
@@ -4947,6 +10215,161 @@ impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountRecip
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
+    }
+}
+///Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Routing method for US/USD transfers. Defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.",
+///  "type": "string",
+///  "enum": [
+///    "ach",
+///    "fedwire",
+///    "swift"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum CounterpartyAccountRoute {
+    #[serde(rename = "ach")]
+    Ach,
+    #[serde(rename = "fedwire")]
+    Fedwire,
+    #[serde(rename = "swift")]
+    Swift,
+}
+impl ::std::fmt::Display for CounterpartyAccountRoute {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Ach => f.write_str("ach"),
+            Self::Fedwire => f.write_str("fedwire"),
+            Self::Swift => f.write_str("swift"),
+        }
+    }
+}
+impl ::std::str::FromStr for CounterpartyAccountRoute {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "ach" => Ok(Self::Ach),
+            "fedwire" => Ok(Self::Fedwire),
+            "swift" => Ok(Self::Swift),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAccountRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAccountRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Tax identification number.
+/// Routed based on `bank_country` and recipient type:
+///
+/// | Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |
+/// |-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|
+/// | **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\d{11}$` or `^\d{3}\.\d{3}\.\d{3}-\d{2}$`         | `52998224725` or `529.982.247-25`        |
+/// | **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\d{14}$` or `^\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |
+/// | **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\d{10}$`                                          | `9012345678`                             |
+/// | **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Tax identification number.\nRouted based on `bank_country` and recipient type:\n\n| Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |\n|-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|\n| **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\\d{11}$` or `^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$`         | `52998224725` or `529.982.247-25`        |\n| **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\\d{14}$` or `^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |\n| **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\\d{10}$`                                          | `9012345678`                             |\n| **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |",
+///  "type": "string",
+///  "maxLength": 20
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAccountTaxId(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAccountTaxId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAccountTaxId> for ::std::string::String {
+    fn from(value: CounterpartyAccountTaxId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAccountTaxId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 20usize {
+            return Err("longer than 20 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAccountTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAccountTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAccountTaxId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
     }
 }
 ///Indicates the type of account.
@@ -5020,6 +10443,488 @@ impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAccountType 
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
+    }
+}
+///The address of the counterparty's account.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The address of the counterparty's account.",
+///  "type": "object",
+///  "required": [
+///    "country"
+///  ],
+///  "properties": {
+///    "city": {
+///      "description": "The name of the city.",
+///      "type": "string",
+///      "maxLength": 50
+///    },
+///    "country": {
+///      "description": "The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///      "type": "string",
+///      "pattern": "^[A-Z]{2}$"
+///    },
+///    "postcode": {
+///      "description": "The postcode of the counterparty address.",
+///      "type": "string",
+///      "maxLength": 15
+///    },
+///    "region": {
+///      "description": "The name of the region (state or province), for example, Ontario for Canada.",
+///      "type": "string",
+///      "maxLength": 50
+///    },
+///    "street_line1": {
+///      "description": "Street line 1 information.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "street_line2": {
+///      "description": "Street line 2 information.",
+///      "type": "string",
+///      "maxLength": 100
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyAddress {
+    ///The name of the city.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub city: ::std::option::Option<CounterpartyAddressCity>,
+    ///The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+    pub country: CounterpartyAddressCountry,
+    ///The postcode of the counterparty address.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub postcode: ::std::option::Option<CounterpartyAddressPostcode>,
+    ///The name of the region (state or province), for example, Ontario for Canada.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub region: ::std::option::Option<CounterpartyAddressRegion>,
+    ///Street line 1 information.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub street_line1: ::std::option::Option<CounterpartyAddressStreetLine1>,
+    ///Street line 2 information.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub street_line2: ::std::option::Option<CounterpartyAddressStreetLine2>,
+}
+///The name of the city.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The name of the city.",
+///  "type": "string",
+///  "maxLength": 50
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressCity(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressCity {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressCity> for ::std::string::String {
+    fn from(value: CounterpartyAddressCity) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressCity {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressCity {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The country of the counterparty, as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///  "type": "string",
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressCountry(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressCountry {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressCountry> for ::std::string::String {
+    fn from(value: CounterpartyAddressCountry) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressCountry {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressCountry {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The postcode of the counterparty address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The postcode of the counterparty address.",
+///  "type": "string",
+///  "maxLength": 15
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressPostcode(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressPostcode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressPostcode> for ::std::string::String {
+    fn from(value: CounterpartyAddressPostcode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressPostcode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 15usize {
+            return Err("longer than 15 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressPostcode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The name of the region (state or province), for example, Ontario for Canada.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The name of the region (state or province), for example, Ontario for Canada.",
+///  "type": "string",
+///  "maxLength": 50
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressRegion(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressRegion {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressRegion> for ::std::string::String {
+    fn from(value: CounterpartyAddressRegion) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressRegion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressRegion {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Street line 1 information.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Street line 1 information.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressStreetLine1(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressStreetLine1 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressStreetLine1> for ::std::string::String {
+    fn from(value: CounterpartyAddressStreetLine1) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressStreetLine1 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressStreetLine1 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Street line 2 information.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Street line 2 information.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CounterpartyAddressStreetLine2(::std::string::String);
+impl ::std::ops::Deref for CounterpartyAddressStreetLine2 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CounterpartyAddressStreetLine2> for ::std::string::String {
+    fn from(value: CounterpartyAddressStreetLine2) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CounterpartyAddressStreetLine2 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CounterpartyAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CounterpartyAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CounterpartyAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CounterpartyAddressStreetLine2 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
     }
 }
 ///`CounterpartyCard`
@@ -5155,6 +11060,67 @@ impl ::std::convert::TryFrom<::std::string::String> for CounterpartyCardScheme {
         value.parse()
     }
 }
+///The response containing supported bank countries and their available currencies.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The response containing supported bank countries and their available currencies.",
+///  "type": "object",
+///  "required": [
+///    "countries"
+///  ],
+///  "properties": {
+///    "countries": {
+///      "description": "A list of supported bank countries.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/CounterpartyCountry"
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyCountriesResponse {
+    ///A list of supported bank countries.
+    pub countries: ::std::vec::Vec<CounterpartyCountry>,
+}
+///A supported bank country with its available currencies.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A supported bank country with its available currencies.",
+///  "type": "object",
+///  "required": [
+///    "country",
+///    "currencies"
+///  ],
+///  "properties": {
+///    "country": {
+///      "$ref": "#/components/schemas/BankCountryCode"
+///    },
+///    "currencies": {
+///      "description": "The currencies available for counterparty creation in this country.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/Currency"
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyCountry {
+    pub country: BankCountryCode,
+    ///The currencies available for counterparty creation in this country.
+    pub currencies: ::std::vec::Vec<Currency>,
+}
 ///`CounterpartyError`
 ///
 /// <details><summary>JSON schema</summary>
@@ -5221,6 +11187,140 @@ impl ::std::default::Default for CounterpartyErrorParams {
             counterparty_id: Default::default(),
         }
     }
+}
+///Represents a contextual field and its rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Represents a contextual field and its rules.",
+///  "type": "object",
+///  "required": [
+///    "name",
+///    "required"
+///  ],
+///  "properties": {
+///    "name": {
+///      "description": "The name of the field to be provided in the [Create a counterparty endpoint](https://developer.revolut.com/docs/api/business#add-counterparty) request body. \nMatches the field names in the Create a counterparty endpoint exactly (e.g. `first_name`, `last_name`, `tax_id`, `route`, `account_type`).",
+///      "type": "string"
+///    },
+///    "options": {
+///      "description": "A list of allowed values for the field (enum).\nIf provided, the field value must be one of these options.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/CounterpartyRequirementsFieldOption"
+///      }
+///    },
+///    "regex": {
+///      "$ref": "#/components/schemas/CounterpartyRequirementsFieldRegex"
+///    },
+///    "required": {
+///      "description": "Indicates whether this field must be provided when creating the counterparty.",
+///      "type": "boolean"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyRequirementsField {
+    /// The name of the field to be provided in the [Create a counterparty endpoint](https://developer.revolut.com/docs/api/business#add-counterparty) request body.
+    /// Matches the field names in the Create a counterparty endpoint exactly (e.g. `first_name`, `last_name`, `tax_id`, `route`, `account_type`).
+    pub name: ::std::string::String,
+    /// A list of allowed values for the field (enum).
+    /// If provided, the field value must be one of these options.
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub options: ::std::vec::Vec<CounterpartyRequirementsFieldOption>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub regex: ::std::option::Option<CounterpartyRequirementsFieldRegex>,
+    ///Indicates whether this field must be provided when creating the counterparty.
+    pub required: bool,
+}
+///An allowed value option for the field.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An allowed value option for the field.",
+///  "type": "object",
+///  "required": [
+///    "value"
+///  ],
+///  "properties": {
+///    "value": {
+///      "description": "The accepted value to be passed to the API.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyRequirementsFieldOption {
+    ///The accepted value to be passed to the API.
+    pub value: ::std::string::String,
+}
+///Regular expression validation rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Regular expression validation rules.",
+///  "type": "object",
+///  "required": [
+///    "description",
+///    "pattern"
+///  ],
+///  "properties": {
+///    "description": {
+///      "description": "A human-readable description of the regex constraint.",
+///      "type": "string"
+///    },
+///    "pattern": {
+///      "description": "The regex pattern the field value must match.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyRequirementsFieldRegex {
+    ///A human-readable description of the regex constraint.
+    pub description: ::std::string::String,
+    ///The regex pattern the field value must match.
+    pub pattern: ::std::string::String,
+}
+///The response containing applicable counterparty fields and their validation rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The response containing applicable counterparty fields and their validation rules.",
+///  "type": "object",
+///  "required": [
+///    "fields"
+///  ],
+///  "properties": {
+///    "fields": {
+///      "description": "A list of applicable and conditionally required fields for the specific counterparty context.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/CounterpartyRequirementsField"
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CounterpartyRequirementsResponse {
+    ///A list of applicable and conditionally required fields for the specific counterparty context.
+    pub fields: ::std::vec::Vec<CounterpartyRequirementsField>,
 }
 ///Indicates the state of the counterparty.
 ///
@@ -5534,7 +11634,7 @@ impl<'de> ::serde::Deserialize<'de> for CountryCodeMerchant {
 ///      "minLength": 1
 ///    },
 ///    "default_tax_rate_id": {
-///      "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
+///      "description": "The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
@@ -5552,7 +11652,7 @@ impl<'de> ::serde::Deserialize<'de> for CountryCodeMerchant {
 pub struct CreateAccountingCategoryRequest {
     ///The code name for the accounting category.
     pub code: CreateAccountingCategoryRequestCode,
-    ///The ID of the default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
+    ///The ID of the default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub default_tax_rate_id: ::std::option::Option<::uuid::Uuid>,
     ///The full name for the accounting category.
@@ -5704,18 +11804,25 @@ impl<'de> ::serde::Deserialize<'de> for CreateAccountingCategoryRequestName {
             })
     }
 }
-///
+///`CreateCounterpartyRequest`
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "",
 ///  "type": "object",
 ///  "properties": {
 ///    "account_no": {
 ///      "description": "The bank account number of the counterparty.",
 ///      "type": "string"
+///    },
+///    "account_type": {
+///      "description": "Bank account type. Defaults to `checking` for US ACH transfers when omitted. \n\nRequired for BR, CO, and CL counterparties.",
+///      "type": "string",
+///      "enum": [
+///        "checking",
+///        "savings"
+///      ]
 ///    },
 ///    "address": {
 ///      "$ref": "#/components/schemas/BeneficiaryAddress"
@@ -5723,20 +11830,37 @@ impl<'de> ::serde::Deserialize<'de> for CreateAccountingCategoryRequestName {
 ///    "bank_country": {
 ///      "$ref": "#/components/schemas/BankCountryCode"
 ///    },
+///    "bank_number": {
+///      "description": "Brazilian bank identification code (COMPE). Required for BR counterparties.",
+///      "type": "string",
+///      "maxLength": 3,
+///      "minLength": 3
+///    },
 ///    "bic": {
 ///      "description": "The BIC number of the counterparty's account. This field is required for non-SEPA IBAN/SWIFT.",
 ///      "type": "string"
 ///    },
+///    "branch_code": {
+///      "description": "Brazilian branch (agência) code. Required for BR counterparties.",
+///      "type": "string",
+///      "maxLength": 4,
+///      "minLength": 4
+///    },
 ///    "bsb_code": {
 ///      "description": "The BSB number of the counterparty's account. This field is required for AUD accounts.",
 ///      "type": "string"
+///    },
+///    "business_registration_id": {
+///      "description": "Company registration number. Required for business LK counterparties (`profile_type`: `business`).",
+///      "type": "string",
+///      "maxLength": 64
 ///    },
 ///    "clabe": {
 ///      "description": "The CLABE number of the counterparty's account. This field is required for SWIFT MX.",
 ///      "type": "string"
 ///    },
 ///    "company_name": {
-///      "description": "The name of the counterparty, provided when the counterparty is a **company** (business account type) and is **not** being added via Revtag.\n\nIf specified, `individual_name` and `name` must be empty.\n\n:::caution\nThe `company_name` must contain at least 2 letters (not just characters).\nFor example, names like `12` will fail validation because they are two characters but not two letters.\n:::",
+///      "description": "The name of the counterparty, provided when the counterparty is a **company** (business account type) and is **not** being added via Revtag.\n\nIf specified, `individual_name` and `name` must be empty.\n\n:::warning\nThe `company_name` must contain at least 2 letters (not just characters).\nFor example, names like `12` will fail validation because they are two characters but not two letters.\n:::",
 ///      "type": "string"
 ///    },
 ///    "currency": {
@@ -5757,6 +11881,15 @@ impl<'de> ::serde::Deserialize<'de> for CreateAccountingCategoryRequestName {
 ///      "description": "The name of the counterparty, provided when the counterparty is being added via **Revtag**.\n\nIf specified, `individual_name` and `company_name` must be empty.\n\n:::note\nThe name that you provide must match or closely match the actual name associated with the account that you're trying to add.\nOtherwise, the creation fails and a `404` error is returned.\n:::\n",
 ///      "type": "string"
 ///    },
+///    "national_id": {
+///      "description": "National identification number. Required  when `bank_country` is `CO` and `profile_type` is `personal`, must specify Colombian Cédula de Ciudadanía.",
+///      "type": "string"
+///    },
+///    "phone": {
+///      "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\n- For internal (Revolut) counterparties: the recipient's Revolut phone number used to look them up.\n- For external counterparties in CO, KR, and LK: the bank account phone number. Required when `bank_country` is `CO`, `KR`, or `LK`.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |",
+///      "type": "string",
+///      "maxLength": 20
+///    },
 ///    "profile_type": {
 ///      "description": "The type of the Revolut profile.\nIndicates whether the counterparty is a personal or business account.\nProvide it when adding a Revolut counterparty via Revtag.",
 ///      "type": "string",
@@ -5769,6 +11902,15 @@ impl<'de> ::serde::Deserialize<'de> for CreateAccountingCategoryRequestName {
 ///      "description": "The [Revtag](https://help.revolut.com/help/transfers/internal-transfers/username-payments/revtags/) of the counterparty to add.",
 ///      "type": "string"
 ///    },
+///    "route": {
+///      "description": "Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses. \n\nRequired when `bank_country` is `US` and the desired routing method differs from the default.",
+///      "type": "string",
+///      "enum": [
+///        "ach",
+///        "fedwire",
+///        "swift"
+///      ]
+///    },
 ///    "routing_number": {
 ///      "description": "The routing number of the counterparty's account. This field is required for USD accounts.",
 ///      "type": "string"
@@ -5776,6 +11918,11 @@ impl<'de> ::serde::Deserialize<'de> for CreateAccountingCategoryRequestName {
 ///    "sort_code": {
 ///      "description": "The sort code of the counterparty's account. This field is required for GBP accounts.",
 ///      "type": "string"
+///    },
+///    "tax_id": {
+///      "description": "Tax identification number.\n\nRequired and routed based on `bank_country` and recipient type:\n\n| Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |\n|-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|\n| **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\\d{11}$` or `^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$`         | `52998224725` or `529.982.247-25`        |\n| **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\\d{14}$` or `^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |\n| **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\\d{10}$`                                          | `9012345678`                             |\n| **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |",
+///      "type": "string",
+///      "maxLength": 20
 ///    }
 ///  }
 ///}
@@ -5786,16 +11933,31 @@ pub struct CreateCounterpartyRequest {
     ///The bank account number of the counterparty.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub account_no: ::std::option::Option<::std::string::String>,
+    /// Bank account type. Defaults to `checking` for US ACH transfers when omitted.
+    ///
+    /// Required for BR, CO, and CL counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub account_type: ::std::option::Option<CreateCounterpartyRequestAccountType>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub address: ::std::option::Option<BeneficiaryAddress>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bank_country: ::std::option::Option<BankCountryCode>,
+    ///Brazilian bank identification code (COMPE). Required for BR counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub bank_number: ::std::option::Option<CreateCounterpartyRequestBankNumber>,
     ///The BIC number of the counterparty's account. This field is required for non-SEPA IBAN/SWIFT.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bic: ::std::option::Option<::std::string::String>,
+    ///Brazilian branch (agência) code. Required for BR counterparties.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub branch_code: ::std::option::Option<CreateCounterpartyRequestBranchCode>,
     ///The BSB number of the counterparty's account. This field is required for AUD accounts.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub bsb_code: ::std::option::Option<::std::string::String>,
+    ///Company registration number. Required for business LK counterparties (`profile_type`: `business`).
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub business_registration_id:
+        ::std::option::Option<CreateCounterpartyRequestBusinessRegistrationId>,
     ///The CLABE number of the counterparty's account. This field is required for SWIFT MX.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub clabe: ::std::option::Option<::std::string::String>,
@@ -5803,7 +11965,7 @@ pub struct CreateCounterpartyRequest {
     ///
     /// If specified, `individual_name` and `name` must be empty.
     ///
-    /// :::caution
+    /// :::warning
     /// The `company_name` must contain at least 2 letters (not just characters).
     /// For example, names like `12` will fail validation because they are two characters but not two letters.
     /// :::
@@ -5830,6 +11992,23 @@ pub struct CreateCounterpartyRequest {
     ///
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
+    ///National identification number. Required  when `bank_country` is `CO` and `profile_type` is `personal`, must specify Colombian Cédula de Ciudadanía.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub national_id: ::std::option::Option<::std::string::String>,
+    /// The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.
+    ///
+    /// - For internal (Revolut) counterparties: the recipient's Revolut phone number used to look them up.
+    /// - For external counterparties in CO, KR, and LK: the bank account phone number. Required when `bank_country` is `CO`, `KR`, or `LK`.
+    ///
+    /// Country-specific formats:
+    ///
+    /// | Country | Format description          | Format          | Example         |
+    /// |---------|-----------------------------|-----------------|-----------------|
+    /// | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
+    /// | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
+    /// | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub phone: ::std::option::Option<CreateCounterpartyRequestPhone>,
     /// The type of the Revolut profile.
     /// Indicates whether the counterparty is a personal or business account.
     /// Provide it when adding a Revolut counterparty via Revtag.
@@ -5838,21 +12017,42 @@ pub struct CreateCounterpartyRequest {
     ///The [Revtag](https://help.revolut.com/help/transfers/internal-transfers/username-payments/revtags/) of the counterparty to add.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub revtag: ::std::option::Option<::std::string::String>,
+    /// Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.
+    ///
+    /// Required when `bank_country` is `US` and the desired routing method differs from the default.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub route: ::std::option::Option<CreateCounterpartyRequestRoute>,
     ///The routing number of the counterparty's account. This field is required for USD accounts.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub routing_number: ::std::option::Option<::std::string::String>,
     ///The sort code of the counterparty's account. This field is required for GBP accounts.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub sort_code: ::std::option::Option<::std::string::String>,
+    /// Tax identification number.
+    ///
+    /// Required and routed based on `bank_country` and recipient type:
+    ///
+    /// | Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |
+    /// |-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|
+    /// | **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\d{11}$` or `^\d{3}\.\d{3}\.\d{3}-\d{2}$`         | `52998224725` or `529.982.247-25`        |
+    /// | **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\d{14}$` or `^\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |
+    /// | **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\d{10}$`                                          | `9012345678`                             |
+    /// | **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub tax_id: ::std::option::Option<CreateCounterpartyRequestTaxId>,
 }
 impl ::std::default::Default for CreateCounterpartyRequest {
     fn default() -> Self {
         Self {
             account_no: Default::default(),
+            account_type: Default::default(),
             address: Default::default(),
             bank_country: Default::default(),
+            bank_number: Default::default(),
             bic: Default::default(),
+            branch_code: Default::default(),
             bsb_code: Default::default(),
+            business_registration_id: Default::default(),
             clabe: Default::default(),
             company_name: Default::default(),
             currency: Default::default(),
@@ -5860,11 +12060,391 @@ impl ::std::default::Default for CreateCounterpartyRequest {
             ifsc: Default::default(),
             individual_name: Default::default(),
             name: Default::default(),
+            national_id: Default::default(),
+            phone: Default::default(),
             profile_type: Default::default(),
             revtag: Default::default(),
+            route: Default::default(),
             routing_number: Default::default(),
             sort_code: Default::default(),
+            tax_id: Default::default(),
         }
+    }
+}
+/// Bank account type. Defaults to `checking` for US ACH transfers when omitted.
+///
+/// Required for BR, CO, and CL counterparties.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Bank account type. Defaults to `checking` for US ACH transfers when omitted. \n\nRequired for BR, CO, and CL counterparties.",
+///  "type": "string",
+///  "enum": [
+///    "checking",
+///    "savings"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum CreateCounterpartyRequestAccountType {
+    #[serde(rename = "checking")]
+    Checking,
+    #[serde(rename = "savings")]
+    Savings,
+}
+impl ::std::fmt::Display for CreateCounterpartyRequestAccountType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Checking => f.write_str("checking"),
+            Self::Savings => f.write_str("savings"),
+        }
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestAccountType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "checking" => Ok(Self::Checking),
+            "savings" => Ok(Self::Savings),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestAccountType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Brazilian bank identification code (COMPE). Required for BR counterparties.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Brazilian bank identification code (COMPE). Required for BR counterparties.",
+///  "type": "string",
+///  "maxLength": 3,
+///  "minLength": 3
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreateCounterpartyRequestBankNumber(::std::string::String);
+impl ::std::ops::Deref for CreateCounterpartyRequestBankNumber {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreateCounterpartyRequestBankNumber> for ::std::string::String {
+    fn from(value: CreateCounterpartyRequestBankNumber) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestBankNumber {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 3usize {
+            return Err("longer than 3 characters".into());
+        }
+        if value.chars().count() < 3usize {
+            return Err("shorter than 3 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestBankNumber {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestBankNumber {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestBankNumber {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreateCounterpartyRequestBankNumber {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Brazilian branch (agência) code. Required for BR counterparties.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Brazilian branch (agência) code. Required for BR counterparties.",
+///  "type": "string",
+///  "maxLength": 4,
+///  "minLength": 4
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreateCounterpartyRequestBranchCode(::std::string::String);
+impl ::std::ops::Deref for CreateCounterpartyRequestBranchCode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreateCounterpartyRequestBranchCode> for ::std::string::String {
+    fn from(value: CreateCounterpartyRequestBranchCode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestBranchCode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 4usize {
+            return Err("longer than 4 characters".into());
+        }
+        if value.chars().count() < 4usize {
+            return Err("shorter than 4 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestBranchCode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestBranchCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestBranchCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreateCounterpartyRequestBranchCode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Company registration number. Required for business LK counterparties (`profile_type`: `business`).
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Company registration number. Required for business LK counterparties (`profile_type`: `business`).",
+///  "type": "string",
+///  "maxLength": 64
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreateCounterpartyRequestBusinessRegistrationId(::std::string::String);
+impl ::std::ops::Deref for CreateCounterpartyRequestBusinessRegistrationId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreateCounterpartyRequestBusinessRegistrationId>
+    for ::std::string::String
+{
+    fn from(value: CreateCounterpartyRequestBusinessRegistrationId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestBusinessRegistrationId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestBusinessRegistrationId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for CreateCounterpartyRequestBusinessRegistrationId
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for CreateCounterpartyRequestBusinessRegistrationId
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreateCounterpartyRequestBusinessRegistrationId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+/// The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.
+///
+/// - For internal (Revolut) counterparties: the recipient's Revolut phone number used to look them up.
+/// - For external counterparties in CO, KR, and LK: the bank account phone number. Required when `bank_country` is `CO`, `KR`, or `LK`.
+///
+/// Country-specific formats:
+///
+/// | Country | Format description          | Format          | Example         |
+/// |---------|-----------------------------|-----------------|-----------------|
+/// | **CO**  | `+57` followed by 10 digits | `^\+?57\d{10}$` | `+573001234567` |
+/// | **KR**  | `+82` followed by 10 digits | `^\+?82\d{10}$` | `+821012345678` |
+/// | **LK**  | `+94` followed by 10 digits | `^\+?94\d{10}$` | `+941234567890` |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The phone number of the counterparty in [E.164](https://en.wikipedia.org/wiki/E.164) format.\n\n- For internal (Revolut) counterparties: the recipient's Revolut phone number used to look them up.\n- For external counterparties in CO, KR, and LK: the bank account phone number. Required when `bank_country` is `CO`, `KR`, or `LK`.\n\nCountry-specific formats:\n\n| Country | Format description          | Format          | Example         |\n|---------|-----------------------------|-----------------|-----------------|\n| **CO**  | `+57` followed by 10 digits | `^\\+?57\\d{10}$` | `+573001234567` |\n| **KR**  | `+82` followed by 10 digits | `^\\+?82\\d{10}$` | `+821012345678` |\n| **LK**  | `+94` followed by 10 digits | `^\\+?94\\d{10}$` | `+941234567890` |",
+///  "type": "string",
+///  "maxLength": 20
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreateCounterpartyRequestPhone(::std::string::String);
+impl ::std::ops::Deref for CreateCounterpartyRequestPhone {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreateCounterpartyRequestPhone> for ::std::string::String {
+    fn from(value: CreateCounterpartyRequestPhone) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestPhone {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 20usize {
+            return Err("longer than 20 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestPhone {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreateCounterpartyRequestPhone {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
     }
 }
 /// The type of the Revolut profile.
@@ -5942,6 +12522,164 @@ impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyReques
         value.parse()
     }
 }
+/// Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses.
+///
+/// Required when `bank_country` is `US` and the desired routing method differs from the default.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Routing method for US USD transfers. When omitted, defaults to `ach` for US-registered businesses and `fedwire` for non-US businesses. \n\nRequired when `bank_country` is `US` and the desired routing method differs from the default.",
+///  "type": "string",
+///  "enum": [
+///    "ach",
+///    "fedwire",
+///    "swift"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum CreateCounterpartyRequestRoute {
+    #[serde(rename = "ach")]
+    Ach,
+    #[serde(rename = "fedwire")]
+    Fedwire,
+    #[serde(rename = "swift")]
+    Swift,
+}
+impl ::std::fmt::Display for CreateCounterpartyRequestRoute {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Ach => f.write_str("ach"),
+            Self::Fedwire => f.write_str("fedwire"),
+            Self::Swift => f.write_str("swift"),
+        }
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestRoute {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "ach" => Ok(Self::Ach),
+            "fedwire" => Ok(Self::Fedwire),
+            "swift" => Ok(Self::Swift),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestRoute {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// Tax identification number.
+///
+/// Required and routed based on `bank_country` and recipient type:
+///
+/// | Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |
+/// |-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|
+/// | **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\d{11}$` or `^\d{3}\.\d{3}\.\d{3}-\d{2}$`         | `52998224725` or `529.982.247-25`        |
+/// | **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\d{14}$` or `^\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |
+/// | **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\d{10}$`                                          | `9012345678`                             |
+/// | **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Tax identification number.\n\nRequired and routed based on `bank_country` and recipient type:\n\n| Country   | Recipient type                   | Tax ID type                                   | Format                                              | Example                                  |\n|-----------|----------------------------------|-----------------------------------------------|-----------------------------------------------------|------------------------------------------|\n| **BR**    | **Individual**                   | CPF (Cadastro de Pessoas Físicas)             | `^\\d{11}$` or `^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$`         | `52998224725` or `529.982.247-25`        |\n| **BR**    | **Company**                      | CNPJ (Cadastro Nacional da Pessoa Jurídica)   | `^\\d{14}$` or `^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$`   | `12345678000195` or `12.345.678/0001-95` |\n| **CO**    | **Company**                      | NIT (Número de Identificación Tributaria)     | `^\\d{10}$`                                          | `9012345678`                             |\n| **CL**    | **Individual**, **Company**      | RUT (Rol Único Tributario)                    | `^\\d{7,8}[0-9Kk]$`                                  | `12345678K`                              |",
+///  "type": "string",
+///  "maxLength": 20
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreateCounterpartyRequestTaxId(::std::string::String);
+impl ::std::ops::Deref for CreateCounterpartyRequestTaxId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreateCounterpartyRequestTaxId> for ::std::string::String {
+    fn from(value: CreateCounterpartyRequestTaxId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreateCounterpartyRequestTaxId {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 20usize {
+            return Err("longer than 20 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreateCounterpartyRequestTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreateCounterpartyRequestTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyRequestTaxId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreateCounterpartyRequestTaxId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
 ///`CreateLabelGroupRequest`
 ///
 /// <details><summary>JSON schema</summary>
@@ -5955,7 +12693,7 @@ impl ::std::convert::TryFrom<::std::string::String> for CreateCounterpartyReques
 ///  ],
 ///  "properties": {
 ///    "labels": {
-///      "description": "The labels to create in the new group.\n\nThe maximum number of labels you can create for a new group is 200.\nIf you need to add more, you can add them later by [creating new labels individually](https://developer.revolut.com/docs/business/create-label).",
+///      "description": "The labels to create in the new group.\n\nThe maximum number of labels you can create for a new group is 200.\nIf you need to add more, you can add them later by [creating new labels individually](https://developer.revolut.com/docs/api/business#create-label).",
 ///      "type": "array",
 ///      "items": {
 ///        "$ref": "#/components/schemas/CreateLabelRequest"
@@ -5978,7 +12716,7 @@ pub struct CreateLabelGroupRequest {
     /// The labels to create in the new group.
     ///
     /// The maximum number of labels you can create for a new group is 200.
-    /// If you need to add more, you can add them later by [creating new labels individually](https://developer.revolut.com/docs/business/create-label).
+    /// If you need to add more, you can add them later by [creating new labels individually](https://developer.revolut.com/docs/api/business#create-label).
     pub labels: ::std::vec::Vec<CreateLabelRequest>,
     ///The name for the new label group.
     pub name: CreateLabelGroupRequestName,
@@ -6155,6 +12893,31 @@ impl<'de> ::serde::Deserialize<'de> for CreateLabelRequestName {
             })
     }
 }
+///`CreatePaymentDraftPaymentResponse`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "id"
+///  ],
+///  "properties": {
+///    "id": {
+///      "description": "The ID of the payment added to the draft.",
+///      "type": "string",
+///      "format": "uuid"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct CreatePaymentDraftPaymentResponse {
+    ///The ID of the payment added to the draft.
+    pub id: ::uuid::Uuid,
+}
 ///`CreatePaymentDraftRequest`
 ///
 /// <details><summary>JSON schema</summary>
@@ -6180,7 +12943,9 @@ impl<'de> ::serde::Deserialize<'de> for CreateLabelRequestName {
 ///    },
 ///    "title": {
 ///      "description": "The title of the payment draft.",
-///      "type": "string"
+///      "type": "string",
+///      "maxLength": 255,
+///      "minLength": 1
 ///    }
 ///  }
 ///}
@@ -6195,7 +12960,80 @@ pub struct CreatePaymentDraftRequest {
     pub schedule_for: ::std::option::Option<::chrono::naive::NaiveDate>,
     ///The title of the payment draft.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub title: ::std::option::Option<::std::string::String>,
+    pub title: ::std::option::Option<CreatePaymentDraftRequestTitle>,
+}
+///The title of the payment draft.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The title of the payment draft.",
+///  "type": "string",
+///  "maxLength": 255,
+///  "minLength": 1
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct CreatePaymentDraftRequestTitle(::std::string::String);
+impl ::std::ops::Deref for CreatePaymentDraftRequestTitle {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<CreatePaymentDraftRequestTitle> for ::std::string::String {
+    fn from(value: CreatePaymentDraftRequestTitle) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for CreatePaymentDraftRequestTitle {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for CreatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for CreatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for CreatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CreatePaymentDraftRequestTitle {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
 }
 ///`CreatePaymentDraftResponse`
 ///
@@ -6585,6 +13423,124 @@ impl<'de> ::serde::Deserialize<'de> for Currency {
             })
     }
 }
+///`Department`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "object",
+///  "required": [
+///    "created_at",
+///    "id",
+///    "name",
+///    "updated_at"
+///  ],
+///  "properties": {
+///    "created_at": {
+///      "description": "The date and time the department was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///      "type": "string",
+///      "format": "date-time"
+///    },
+///    "id": {
+///      "description": "The ID of the department.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "name": {
+///      "description": "The name of the department.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "updated_at": {
+///      "description": "The date and time the department was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///      "type": "string",
+///      "format": "date-time"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct Department {
+    ///The date and time the department was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+    ///The ID of the department.
+    pub id: ::uuid::Uuid,
+    ///The name of the department.
+    pub name: DepartmentName,
+    ///The date and time the department was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
+}
+///The name of the department.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The name of the department.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct DepartmentName(::std::string::String);
+impl ::std::ops::Deref for DepartmentName {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<DepartmentName> for ::std::string::String {
+    fn from(value: DepartmentName) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for DepartmentName {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for DepartmentName {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for DepartmentName {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for DepartmentName {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for DepartmentName {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
 ///`Error`
 ///
 /// <details><summary>JSON schema</summary>
@@ -6685,6 +13641,46 @@ pub struct ErrorUnprocessableEntity {
     ///The error code.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<i64>,
+    ///The description of the error.
+    pub message: ::std::string::String,
+}
+///An error response.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An error response.",
+///  "type": "object",
+///  "required": [
+///    "code",
+///    "error_id",
+///    "message"
+///  ],
+///  "properties": {
+///    "code": {
+///      "description": "The error code.",
+///      "type": "string"
+///    },
+///    "error_id": {
+///      "description": "The ID of the specific error instance. Used for traceability.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "message": {
+///      "description": "The description of the error.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct ErrorV2 {
+    ///The error code.
+    pub code: ::std::string::String,
+    ///The ID of the specific error instance. Used for traceability.
+    pub error_id: ::uuid::Uuid,
     ///The description of the error.
     pub message: ::std::string::String,
 }
@@ -7033,7 +14029,7 @@ pub struct ExchangeReason {
 }
 /// The reason code for the exchange.
 /// Depending on the country and the amount of funds to be exchanged, you might be required to provide an exchange reason.
-/// You can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/business/get-exchange-reasons).
+/// You can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/api/business#get-exchange-reasons).
 ///
 /// If an exchange reason is not required, this field is ignored.
 ///
@@ -7041,7 +14037,7 @@ pub struct ExchangeReason {
 ///
 /// ```json
 ///{
-///  "description": "The reason code for the exchange.\nDepending on the country and the amount of funds to be exchanged, you might be required to provide an exchange reason. \nYou can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/business/get-exchange-reasons).\n\nIf an exchange reason is not required, this field is ignored.",
+///  "description": "The reason code for the exchange.\nDepending on the country and the amount of funds to be exchanged, you might be required to provide an exchange reason. \nYou can check available reason codes with the [`GET /exchange-reasons` operation](https://developer.revolut.com/docs/api/business#get-exchange-reasons).\n\nIf an exchange reason is not required, this field is ignored.",
 ///  "type": "string"
 ///}
 /// ```text
@@ -7293,7 +14289,7 @@ impl ::std::convert::From<::std::vec::Vec<ExchangeReason>> for ExchangeReasons {
 ///      "type": "string"
 ///    },
 ///    "request_id": {
-///      "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::caution\nTo ensure that an exchange transaction is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transaction.\n:::",
+///      "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::warning\nTo ensure that an exchange transaction is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transaction.\n:::",
 ///      "type": "string",
 ///      "maxLength": 40
 ///    },
@@ -7316,7 +14312,7 @@ pub struct ExchangeRequest {
     /// The ID of the request, provided by you.
     /// It helps you identify the transaction in your system.
     ///
-    /// :::caution
+    /// :::warning
     /// To ensure that an exchange transaction is not processed multiple times if there are network or system errors,
     /// the same `request_id` should be used for requests related to the same transaction.
     /// :::
@@ -7326,7 +14322,7 @@ pub struct ExchangeRequest {
 /// The ID of the request, provided by you.
 /// It helps you identify the transaction in your system.
 ///
-/// :::caution
+/// :::warning
 /// To ensure that an exchange transaction is not processed multiple times if there are network or system errors,
 /// the same `request_id` should be used for requests related to the same transaction.
 /// :::
@@ -7335,7 +14331,7 @@ pub struct ExchangeRequest {
 ///
 /// ```json
 ///{
-///  "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::caution\nTo ensure that an exchange transaction is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transaction.\n:::",
+///  "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::warning\nTo ensure that an exchange transaction is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transaction.\n:::",
 ///  "type": "string",
 ///  "maxLength": 40
 ///}
@@ -7502,7 +14498,7 @@ impl ::std::default::Default for ExchangeResponse {
 ///      "type": "string"
 ///    },
 ///    "expense_date": {
-///      "description": "The expense data depends on the type of the expense and whether it has been completed.\n\nTypically, it's the date and time of the expense [transaction](https://developer.revolut.com/docs/business/get-transaction) in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n- If the transaction related to the expense is completed, it is the date and time of its completion ([`completed_at`](https://developer.revolut.com/docs/business/get-transaction#response)).\n- Otherwise, it is the date and time of its creation ([`created_at`](https://developer.revolut.com/docs/business/get-transaction#response)).\n\nFor reimbursements, it's the payment date provided in the reimbursement request.",
+///      "description": "The expense data depends on the type of the expense and whether it has been completed.\n\nTypically, it's the date and time of the expense [transaction](https://developer.revolut.com/docs/api/business#get-transaction) in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n- If the transaction related to the expense is completed, it is the date and time of its completion ([`completed_at`](https://developer.revolut.com/docs/api/business#get-transaction#response)).\n- Otherwise, it is the date and time of its creation ([`created_at`](https://developer.revolut.com/docs/api/business#get-transaction#response)).\n\nFor reimbursements, it's the payment date provided in the reimbursement request.",
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
@@ -7512,7 +14508,8 @@ impl ::std::default::Default for ExchangeResponse {
 ///      "format": "uuid"
 ///    },
 ///    "labels": {
-///      "description": "The [labels](https://developer.revolut.com/docs/business/labels) added to the expense, organised in groups.\n\nYou can have up to 5 label groups, with max. 1 label per group.\n\nThe labels are provided as an object, where each key is the name of a label group, and each value is a single-element array containing the selected label from that group.",
+///      "description": ":::warning [Deprecated]\nThis field is deprecated.\nLabels are now assigned per split and returned in `splits[].labels`.\nDuring the deprecation period, this field is still returned for backwards compatibility, and the labels are filled as follows:\n- For expenses created before the migration, the expense-level label is copied to all splits of the expense.\n- For new expenses, the labels are set at the split level, and the expense-level label is populated with the label from the first split.\nThis field will be removed in a future release.\n:::\n\nThe [labels](https://developer.revolut.com/docs/api/business#delete-label) added to the expense, organised in groups.\n\nYou can have up to 5 label groups, with max. 1 label per group.\n\nThe labels are provided as an object, where each key is the name of a label group, and each value is a single-element array containing the selected label from that group.\n\nThis field is always returned, but it can be an empty object (`{}`) if no label is assigned.",
+///      "deprecated": true,
 ///      "type": "object",
 ///      "maxProperties": 5,
 ///      "additionalProperties": {
@@ -7524,7 +14521,7 @@ impl ::std::default::Default for ExchangeResponse {
 ///      "type": "string"
 ///    },
 ///    "payer": {
-///      "description": "The name of the [team member](https://developer.revolut.com/docs/business/team-members) who made the transaction, refund request, or ATM withdrawal, or the name of the business if the related transaction is of type `fee`.",
+///      "description": "The name of the [team member](https://developer.revolut.com/docs/api/business#delete-team-member) who made the transaction, refund request, or ATM withdrawal, or the name of the business if the related transaction is of type `fee`.",
 ///      "type": "string"
 ///    },
 ///    "receipt_ids": {
@@ -7536,7 +14533,7 @@ impl ::std::default::Default for ExchangeResponse {
 ///      }
 ///    },
 ///    "spent_amount": {
-///      "description": "The expense amount in billed currency.",
+///      "description": "The expense amount in billed currency.\n\nIf the expense involves FX, this currency can differ from the currency of the splits.",
 ///      "type": "object",
 ///      "required": [
 ///        "amount",
@@ -7567,7 +14564,7 @@ impl ::std::default::Default for ExchangeResponse {
 ///      "format": "date-time"
 ///    },
 ///    "transaction_id": {
-///      "description": "The ID of the [transaction](https://developer.revolut.com/docs/business/get-transaction) related to the expense. Not available for transactions of type `external`.",
+///      "description": "The ID of the [transaction](https://developer.revolut.com/docs/api/business#get-transaction) related to the expense. Not available for transactions of type `external`.",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
@@ -7588,24 +14585,35 @@ pub struct Expense {
     pub description: ::std::option::Option<::std::string::String>,
     /// The expense data depends on the type of the expense and whether it has been completed.
     ///
-    /// Typically, it's the date and time of the expense [transaction](https://developer.revolut.com/docs/business/get-transaction) in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
-    /// - If the transaction related to the expense is completed, it is the date and time of its completion ([`completed_at`](https://developer.revolut.com/docs/business/get-transaction#response)).
-    /// - Otherwise, it is the date and time of its creation ([`created_at`](https://developer.revolut.com/docs/business/get-transaction#response)).
+    /// Typically, it's the date and time of the expense [transaction](https://developer.revolut.com/docs/api/business#get-transaction) in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    /// - If the transaction related to the expense is completed, it is the date and time of its completion ([`completed_at`](https://developer.revolut.com/docs/api/business#get-transaction#response)).
+    /// - Otherwise, it is the date and time of its creation ([`created_at`](https://developer.revolut.com/docs/api/business#get-transaction#response)).
     ///
     /// For reimbursements, it's the payment date provided in the reimbursement request.
     pub expense_date: ::chrono::DateTime<::chrono::offset::Utc>,
     ///The ID of the expense.
     pub id: ::uuid::Uuid,
-    /// The [labels](https://developer.revolut.com/docs/business/labels) added to the expense, organised in groups.
+    /// :::warning [Deprecated]
+    /// This field is deprecated.
+    /// Labels are now assigned per split and returned in `splits[].labels`.
+    /// During the deprecation period, this field is still returned for backwards compatibility, and the labels are filled as follows:
+    /// - For expenses created before the migration, the expense-level label is copied to all splits of the expense.
+    /// - For new expenses, the labels are set at the split level, and the expense-level label is populated with the label from the first split.
+    /// This field will be removed in a future release.
+    /// :::
+    ///
+    /// The [labels](https://developer.revolut.com/docs/api/business#delete-label) added to the expense, organised in groups.
     ///
     /// You can have up to 5 label groups, with max. 1 label per group.
     ///
     /// The labels are provided as an object, where each key is the name of a label group, and each value is a single-element array containing the selected label from that group.
+    ///
+    /// This field is always returned, but it can be an empty object (`{}`) if no label is assigned.
     pub labels: ::std::collections::HashMap<::std::string::String, LabelGroup>,
     ///The name of the merchant.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub merchant: ::std::option::Option<::std::string::String>,
-    ///The name of the [team member](https://developer.revolut.com/docs/business/team-members) who made the transaction, refund request, or ATM withdrawal, or the name of the business if the related transaction is of type `fee`.
+    ///The name of the [team member](https://developer.revolut.com/docs/api/business#delete-team-member) who made the transaction, refund request, or ATM withdrawal, or the name of the business if the related transaction is of type `fee`.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub payer: ::std::option::Option<::std::string::String>,
     ///The IDs of the receipts related to the expense.
@@ -7619,18 +14627,20 @@ pub struct Expense {
     ///The date and time the expense was submitted in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub submitted_at: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
-    ///The ID of the [transaction](https://developer.revolut.com/docs/business/get-transaction) related to the expense. Not available for transactions of type `external`.
+    ///The ID of the [transaction](https://developer.revolut.com/docs/api/business#get-transaction) related to the expense. Not available for transactions of type `external`.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub transaction_id: ::std::option::Option<::uuid::Uuid>,
     pub transaction_type: ExpenseTransactionType,
 }
-///The expense amount in billed currency.
+/// The expense amount in billed currency.
+///
+/// If the expense involves FX, this currency can differ from the currency of the splits.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The expense amount in billed currency.",
+///  "description": "The expense amount in billed currency.\n\nIf the expense involves FX, this currency can differ from the currency of the splits.",
 ///  "type": "object",
 ///  "required": [
 ///    "amount",
@@ -7662,6 +14672,7 @@ pub struct ExpenseSpentAmount {
 ///  "required": [
 ///    "amount",
 ///    "category",
+///    "labels",
 ///    "tax_rate"
 ///  ],
 ///  "properties": {
@@ -7680,6 +14691,14 @@ pub struct ExpenseSpentAmount {
 ///    "category": {
 ///      "$ref": "#/components/schemas/Category"
 ///    },
+///    "labels": {
+///      "description": ":::note\nThis field replaces the expense-level `labels` field, which is now deprecated.\nDuring the deprecation period, the labels are filled as follows:\n- For expenses created before the migration, the expense-level label is copied to all splits of the expense.\n- For new expenses, the labels are set at the split level, and the expense-level label is populated with the first label from the first split.\n:::\n\nThe [labels](https://developer.revolut.com/docs/api/business#delete-label) assigned to the split, organised in groups.\n\nYou can have up to 5 label groups, with max. 1 label per group.\nEach split can have a different set of labels.\n\nThe labels are provided as an object, where each key is the name of a label group, and each value is a single-element array containing the selected label from that group.\n\nThis field is always returned, but it can be an empty object (`{}`) when the split has no labels.",
+///      "type": "object",
+///      "maxProperties": 5,
+///      "additionalProperties": {
+///        "$ref": "#/components/schemas/LabelGroup"
+///      }
+///    },
 ///    "tax_rate": {
 ///      "$ref": "#/components/schemas/TaxRate"
 ///    }
@@ -7691,6 +14710,22 @@ pub struct ExpenseSpentAmount {
 pub struct ExpenseSplit {
     pub amount: ExpenseSplitAmount,
     pub category: Category,
+    /// :::note
+    /// This field replaces the expense-level `labels` field, which is now deprecated.
+    /// During the deprecation period, the labels are filled as follows:
+    /// - For expenses created before the migration, the expense-level label is copied to all splits of the expense.
+    /// - For new expenses, the labels are set at the split level, and the expense-level label is populated with the first label from the first split.
+    /// :::
+    ///
+    /// The [labels](https://developer.revolut.com/docs/api/business#delete-label) assigned to the split, organised in groups.
+    ///
+    /// You can have up to 5 label groups, with max. 1 label per group.
+    /// Each split can have a different set of labels.
+    ///
+    /// The labels are provided as an object, where each key is the name of a label group, and each value is a single-element array containing the selected label from that group.
+    ///
+    /// This field is always returned, but it can be an empty object (`{}`) when the split has no labels.
+    pub labels: ::std::collections::HashMap<::std::string::String, LabelGroup>,
     pub tax_rate: TaxRate,
 }
 ///The original amount of the expense split.
@@ -7727,44 +14762,19 @@ impl ::std::default::Default for ExpenseSplitAmount {
         }
     }
 }
-/// Indicates the state of the expense. Possible values:
+/// Indicates the state of the expense.
+/// Possible values:
 ///
-///   - `missing_info`: The expense is missing some required information.
-///
-///     This is the initial state of the expense when it's first created.
-///     Once the missing information is provided, the expense is ready to be submitted.
-///
-///   - `awaiting_review`: The expense is awaiting approval before it can be completed.
-///
-///     The approver can approve, reject, or request repayment for the expense.
-///     It is also possible for the submitter to undo the submission at this stage.
-///
-///   - `rejected`: The expense has been rejected by the approver.
-///
-///     The expense submitter (typically, the payer) should fix the issue that was the reason for the rejection and resubmit the expense.
-///
-///   - `pending_reimbursement`: The reimbursement request has been approved, and the expense is awaiting reimbursement.
-///
-///     This state is possible for reimbursements (transaction type = `External`).
-///
-///   - `refund_requested`: The expense has been rejected and repayment has been requested.*
-///
-///     This state is possible for card transactions.
-///     It indicates that following the review, the approver rejected the expense and requested that it be paid back to the business account.
-///     This can happen, for example, if an employee accidentally makes a personal purchase with their business card.
-///     Once the money has been returned, the **admin** can mark this expense as repaid.
-///
-///   - `refunded`: The expense has been repaid.*
-///
-///     This state indicates that the admin has marked the expense as repaid.
-///
-///   - `approved`: The expense has been approved and is now completed.*
-///
-///   - `reverted`: The expense has been reverted.
-///
-///     This status indicates that the transaction related to the expense has been reverted.
-///     In such a case, the expense status is automatically set to `reverted`, and the expense is completed.
-///     This can happen, for example, when the transaction has been reverted by the merchant.
+/// | Value | Description |
+/// | --- | --- |
+/// | **`missing_info`** | The expense is missing some required information. This is the initial state of the expense when it's first created. Once the missing information is provided, the expense is ready to be submitted. |
+/// | **`awaiting_review`** | The expense is awaiting approval before it can be completed. The approver can approve, reject, or request repayment for the expense. It is also possible for the submitter to undo the submission at this stage. |
+/// | **`rejected`** | The expense has been rejected by the approver. The expense submitter (typically, the payer) should fix the issue that was the reason for the rejection and resubmit the expense. |
+/// | **`pending_reimbursement`** | The reimbursement request has been approved, and the expense is awaiting reimbursement. This state is possible for reimbursements (transaction type = `External`). |
+/// | **`refund_requested`** | The expense has been rejected and repayment has been requested.* This state is possible for card transactions. It indicates that following the review, the approver rejected the expense and requested that it be paid back to the business account. This can happen, for example, if an employee accidentally makes a personal purchase with their business card. Once the money has been returned, the **admin** can mark this expense as repaid. |
+/// | **`refunded`** | The expense has been repaid.* This state indicates that the admin has marked the expense as repaid. |
+/// | **`approved`** | The expense has been approved and is now completed.* |
+/// | **`reverted`** | The expense has been reverted. This status indicates that the transaction related to the expense has been reverted. In such a case, the expense status is automatically set to `reverted`, and the expense is completed. This can happen, for example, when the transaction has been reverted by the merchant. |
 ///
 /// _*Additionally, if an admin has previously approved the expense, marked it as repaid/completed, or requested repayment, they can revert their decision.
 /// In such a case, the expense goes back to the initial `missing_info` state._
@@ -7775,7 +14785,7 @@ impl ::std::default::Default for ExpenseSplitAmount {
 ///
 /// ```json
 ///{
-///  "description": "Indicates the state of the expense. Possible values:\n\n  - `missing_info`: The expense is missing some required information.\n\n    This is the initial state of the expense when it's first created.\n    Once the missing information is provided, the expense is ready to be submitted.\n\n  - `awaiting_review`: The expense is awaiting approval before it can be completed.\n\n    The approver can approve, reject, or request repayment for the expense.\n    It is also possible for the submitter to undo the submission at this stage.\n\n  - `rejected`: The expense has been rejected by the approver. \n\n    The expense submitter (typically, the payer) should fix the issue that was the reason for the rejection and resubmit the expense.\n\n  - `pending_reimbursement`: The reimbursement request has been approved, and the expense is awaiting reimbursement.\n\n    This state is possible for reimbursements (transaction type = `External`). \n\n  - `refund_requested`: The expense has been rejected and repayment has been requested.*\n\n    This state is possible for card transactions.\n    It indicates that following the review, the approver rejected the expense and requested that it be paid back to the business account.\n    This can happen, for example, if an employee accidentally makes a personal purchase with their business card.\n    Once the money has been returned, the **admin** can mark this expense as repaid.\n\n  - `refunded`: The expense has been repaid.*\n\n    This state indicates that the admin has marked the expense as repaid.\n\n  - `approved`: The expense has been approved and is now completed.*\n\n  - `reverted`: The expense has been reverted. \n\n    This status indicates that the transaction related to the expense has been reverted.\n    In such a case, the expense status is automatically set to `reverted`, and the expense is completed.\n    This can happen, for example, when the transaction has been reverted by the merchant.\n\n_*Additionally, if an admin has previously approved the expense, marked it as repaid/completed, or requested repayment, they can revert their decision.\nIn such a case, the expense goes back to the initial `missing_info` state._\n\nFor more information, see the guides: [Retrieve expenses and receipts](https://developer.revolut.com/docs/guides/manage-accounts/accounts-and-transactions/retrieve-expenses#expense-state).",
+///  "description": "Indicates the state of the expense.\nPossible values:\n\n| Value | Description |\n| --- | --- |\n| **`missing_info`** | The expense is missing some required information. This is the initial state of the expense when it's first created. Once the missing information is provided, the expense is ready to be submitted. |\n| **`awaiting_review`** | The expense is awaiting approval before it can be completed. The approver can approve, reject, or request repayment for the expense. It is also possible for the submitter to undo the submission at this stage. |\n| **`rejected`** | The expense has been rejected by the approver. The expense submitter (typically, the payer) should fix the issue that was the reason for the rejection and resubmit the expense. |\n| **`pending_reimbursement`** | The reimbursement request has been approved, and the expense is awaiting reimbursement. This state is possible for reimbursements (transaction type = `External`). |\n| **`refund_requested`** | The expense has been rejected and repayment has been requested.* This state is possible for card transactions. It indicates that following the review, the approver rejected the expense and requested that it be paid back to the business account. This can happen, for example, if an employee accidentally makes a personal purchase with their business card. Once the money has been returned, the **admin** can mark this expense as repaid. |\n| **`refunded`** | The expense has been repaid.* This state indicates that the admin has marked the expense as repaid. |\n| **`approved`** | The expense has been approved and is now completed.* |\n| **`reverted`** | The expense has been reverted. This status indicates that the transaction related to the expense has been reverted. In such a case, the expense status is automatically set to `reverted`, and the expense is completed. This can happen, for example, when the transaction has been reverted by the merchant. |\n\n_*Additionally, if an admin has previously approved the expense, marked it as repaid/completed, or requested repayment, they can revert their decision.\nIn such a case, the expense goes back to the initial `missing_info` state._\n\nFor more information, see the guides: [Retrieve expenses and receipts](https://developer.revolut.com/docs/guides/manage-accounts/accounts-and-transactions/retrieve-expenses#expense-state).",
 ///  "type": "string",
 ///  "enum": [
 ///    "missing_info",
@@ -7872,13 +14882,13 @@ impl ::std::convert::TryFrom<::std::string::String> for ExpenseState {
         value.parse()
     }
 }
-///The type of the [transaction](https://developer.revolut.com/docs/business/get-transaction) related to the expense.
+///The type of the [transaction](https://developer.revolut.com/docs/api/business#get-transaction) related to the expense.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The type of the [transaction](https://developer.revolut.com/docs/business/get-transaction) related to the expense.",
+///  "description": "The type of the [transaction](https://developer.revolut.com/docs/api/business#get-transaction) related to the expense.",
 ///  "type": "string",
 ///  "enum": [
 ///    "atm",
@@ -7886,7 +14896,8 @@ impl ::std::convert::TryFrom<::std::string::String> for ExpenseState {
 ///    "fee",
 ///    "transfer",
 ///    "external",
-///    "mileage_reimbursement"
+///    "mileage_reimbursement",
+///    "rev_payment"
 ///  ]
 ///}
 /// ```text
@@ -7916,6 +14927,8 @@ pub enum ExpenseTransactionType {
     External,
     #[serde(rename = "mileage_reimbursement")]
     MileageReimbursement,
+    #[serde(rename = "rev_payment")]
+    RevPayment,
 }
 impl ::std::fmt::Display for ExpenseTransactionType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -7926,6 +14939,7 @@ impl ::std::fmt::Display for ExpenseTransactionType {
             Self::Transfer => f.write_str("transfer"),
             Self::External => f.write_str("external"),
             Self::MileageReimbursement => f.write_str("mileage_reimbursement"),
+            Self::RevPayment => f.write_str("rev_payment"),
         }
     }
 }
@@ -7939,6 +14953,7 @@ impl ::std::str::FromStr for ExpenseTransactionType {
             "transfer" => Ok(Self::Transfer),
             "external" => Ok(Self::External),
             "mileage_reimbursement" => Ok(Self::MileageReimbursement),
+            "rev_payment" => Ok(Self::RevPayment),
             _ => Err("invalid value".into()),
         }
     }
@@ -8033,6 +15048,420 @@ impl ::std::default::Default for Fee {
         }
     }
 }
+/// Estimated time and speed of funds arrival in relation to the current date and time.
+/// Present if such information is available.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Estimated time and speed of funds arrival in relation to the current date and time.\nPresent if such information is available.",
+///  "type": "object",
+///  "required": [
+///    "date",
+///    "speed"
+///  ],
+///  "properties": {
+///    "date": {
+///      "description": "The estimated arrival date provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+///      "type": "string",
+///      "format": "date"
+///    },
+///    "speed": {
+///      "description": "The expected speed of the transfer.\n\nPossible values are:\n| Value | Description |\n| --- | --- |\n| **`instant`** | The funds are expected to reach the recipient **immediately** after the transfer is created. |\n| **`in_seconds`** | The funds are expected to reach the recipient **within 5 minutes** after the transfer is created. |\n| **`today`** | The funds are expected to reach the recipient by the end of the **same day** the transfer is created. |\n| **`tomorrow`** | The funds are expected to reach the recipient by the end of the **day after** the transfer is created. |\n| **`by_date`** | The funds are expected to reach the recipient by the end of the **day specified** in the `date` parameter. |",
+///      "type": "string",
+///      "enum": [
+///        "instant",
+///        "in_seconds",
+///        "today",
+///        "tomorrow",
+///        "by_date"
+///      ]
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct IndicativeQuoteEstimatedArrival {
+    ///The estimated arrival date provided in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    pub date: ::chrono::naive::NaiveDate,
+    /// The expected speed of the transfer.
+    ///
+    /// Possible values are:
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`instant`** | The funds are expected to reach the recipient **immediately** after the transfer is created. |
+    /// | **`in_seconds`** | The funds are expected to reach the recipient **within 5 minutes** after the transfer is created. |
+    /// | **`today`** | The funds are expected to reach the recipient by the end of the **same day** the transfer is created. |
+    /// | **`tomorrow`** | The funds are expected to reach the recipient by the end of the **day after** the transfer is created. |
+    /// | **`by_date`** | The funds are expected to reach the recipient by the end of the **day specified** in the `date` parameter. |
+    pub speed: IndicativeQuoteEstimatedArrivalSpeed,
+}
+/// The expected speed of the transfer.
+///
+/// Possible values are:
+/// | Value | Description |
+/// | --- | --- |
+/// | **`instant`** | The funds are expected to reach the recipient **immediately** after the transfer is created. |
+/// | **`in_seconds`** | The funds are expected to reach the recipient **within 5 minutes** after the transfer is created. |
+/// | **`today`** | The funds are expected to reach the recipient by the end of the **same day** the transfer is created. |
+/// | **`tomorrow`** | The funds are expected to reach the recipient by the end of the **day after** the transfer is created. |
+/// | **`by_date`** | The funds are expected to reach the recipient by the end of the **day specified** in the `date` parameter. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The expected speed of the transfer.\n\nPossible values are:\n| Value | Description |\n| --- | --- |\n| **`instant`** | The funds are expected to reach the recipient **immediately** after the transfer is created. |\n| **`in_seconds`** | The funds are expected to reach the recipient **within 5 minutes** after the transfer is created. |\n| **`today`** | The funds are expected to reach the recipient by the end of the **same day** the transfer is created. |\n| **`tomorrow`** | The funds are expected to reach the recipient by the end of the **day after** the transfer is created. |\n| **`by_date`** | The funds are expected to reach the recipient by the end of the **day specified** in the `date` parameter. |",
+///  "type": "string",
+///  "enum": [
+///    "instant",
+///    "in_seconds",
+///    "today",
+///    "tomorrow",
+///    "by_date"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum IndicativeQuoteEstimatedArrivalSpeed {
+    #[serde(rename = "instant")]
+    Instant,
+    #[serde(rename = "in_seconds")]
+    InSeconds,
+    #[serde(rename = "today")]
+    Today,
+    #[serde(rename = "tomorrow")]
+    Tomorrow,
+    #[serde(rename = "by_date")]
+    ByDate,
+}
+impl ::std::fmt::Display for IndicativeQuoteEstimatedArrivalSpeed {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Instant => f.write_str("instant"),
+            Self::InSeconds => f.write_str("in_seconds"),
+            Self::Today => f.write_str("today"),
+            Self::Tomorrow => f.write_str("tomorrow"),
+            Self::ByDate => f.write_str("by_date"),
+        }
+    }
+}
+impl ::std::str::FromStr for IndicativeQuoteEstimatedArrivalSpeed {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "instant" => Ok(Self::Instant),
+            "in_seconds" => Ok(Self::InSeconds),
+            "today" => Ok(Self::Today),
+            "tomorrow" => Ok(Self::Tomorrow),
+            "by_date" => Ok(Self::ByDate),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for IndicativeQuoteEstimatedArrivalSpeed {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for IndicativeQuoteEstimatedArrivalSpeed {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for IndicativeQuoteEstimatedArrivalSpeed {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+///Details of the total fee for the transfer.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Details of the total fee for the transfer.",
+///  "type": "object",
+///  "required": [
+///    "amount",
+///    "currency"
+///  ],
+///  "properties": {
+///    "amount": {
+///      "description": "Fee amount in major units.",
+///      "type": "number",
+///      "format": "double"
+///    },
+///    "breakdown": {
+///      "$ref": "#/components/schemas/IndicativeQuoteFeeBreakdown"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/Currency"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct IndicativeQuoteFee {
+    ///Fee amount in major units.
+    pub amount: f64,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub breakdown: ::std::option::Option<IndicativeQuoteFeeBreakdown>,
+    pub currency: Currency,
+}
+/// Breakdown of transfer and exchange fees.
+///
+/// When the total `fee` is zero, this field is omitted from the response.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Breakdown of transfer and exchange fees.\n\nWhen the total `fee` is zero, this field is omitted from the response.",
+///  "type": "object",
+///  "properties": {
+///    "exchange_fee": {
+///      "$ref": "#/components/schemas/SimpleFee"
+///    },
+///    "transfer_fee": {
+///      "$ref": "#/components/schemas/SimpleFee"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct IndicativeQuoteFeeBreakdown {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub exchange_fee: ::std::option::Option<SimpleFee>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transfer_fee: ::std::option::Option<SimpleFee>,
+}
+impl ::std::default::Default for IndicativeQuoteFeeBreakdown {
+    fn default() -> Self {
+        Self {
+            exchange_fee: Default::default(),
+            transfer_fee: Default::default(),
+        }
+    }
+}
+///The request details for an indicative quote.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The request details for an indicative quote.",
+///  "type": "object",
+///  "required": [
+///    "account_id",
+///    "amount",
+///    "currency",
+///    "receiver"
+///  ],
+///  "properties": {
+///    "account_id": {
+///      "description": "The ID of the account from which the transfer will be made.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "amount": {
+///      "description": "The transfer amount in major units.",
+///      "type": "number",
+///      "format": "double"
+///    },
+///    "charge_bearer": {
+///      "$ref": "#/components/schemas/ChargeBearer"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/Currency"
+///    },
+///    "exchange_reason_code": {
+///      "$ref": "#/components/schemas/ExchangeReasonCode"
+///    },
+///    "receiver": {
+///      "$ref": "#/components/schemas/PaymentReceiver"
+///    },
+///    "transfer_reason_code": {
+///      "$ref": "#/components/schemas/TransferReasonCode"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct IndicativeQuoteRequest {
+    ///The ID of the account from which the transfer will be made.
+    pub account_id: ::uuid::Uuid,
+    ///The transfer amount in major units.
+    pub amount: f64,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub charge_bearer: ::std::option::Option<ChargeBearer>,
+    pub currency: Currency,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub exchange_reason_code: ::std::option::Option<ExchangeReasonCode>,
+    pub receiver: PaymentReceiver,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transfer_reason_code: ::std::option::Option<TransferReasonCode>,
+}
+///The expected processing attributes for a potential transfer.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The expected processing attributes for a potential transfer.",
+///  "type": "object",
+///  "required": [
+///    "amount",
+///    "estimated_total",
+///    "fee"
+///  ],
+///  "properties": {
+///    "amount": {
+///      "$ref": "#/components/schemas/Money"
+///    },
+///    "estimated_amount_after_exchange": {
+///      "$ref": "#/components/schemas/Money"
+///    },
+///    "estimated_arrival": {
+///      "$ref": "#/components/schemas/IndicativeQuoteEstimatedArrival"
+///    },
+///    "estimated_exchange_rate": {
+///      "description": "Exchange rate for the transfer.\n\nFor same-currency transfers, this field is omitted from the response.",
+///      "type": "string"
+///    },
+///    "estimated_total": {
+///      "$ref": "#/components/schemas/Money"
+///    },
+///    "fee": {
+///      "$ref": "#/components/schemas/IndicativeQuoteFee"
+///    },
+///    "warnings": {
+///      "description": "Potential warnings regarding the quote:\n\n| Value | Description |\n| --- | --- |\n| **`volatile_fx_rate`** | Returned when the specified FX rate is volatile. |",
+///      "type": "array",
+///      "items": {
+///        "type": "string",
+///        "enum": [
+///          "volatile_fx_rate"
+///        ]
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct IndicativeQuoteResponse {
+    pub amount: Money,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub estimated_amount_after_exchange: ::std::option::Option<Money>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub estimated_arrival: ::std::option::Option<IndicativeQuoteEstimatedArrival>,
+    /// Exchange rate for the transfer.
+    ///
+    /// For same-currency transfers, this field is omitted from the response.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub estimated_exchange_rate: ::std::option::Option<::std::string::String>,
+    pub estimated_total: Money,
+    pub fee: IndicativeQuoteFee,
+    /// Potential warnings regarding the quote:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`volatile_fx_rate`** | Returned when the specified FX rate is volatile. |
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub warnings: ::std::vec::Vec<IndicativeQuoteResponseWarningsItem>,
+}
+///`IndicativeQuoteResponseWarningsItem`
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "type": "string",
+///  "enum": [
+///    "volatile_fx_rate"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum IndicativeQuoteResponseWarningsItem {
+    #[serde(rename = "volatile_fx_rate")]
+    VolatileFxRate,
+}
+impl ::std::fmt::Display for IndicativeQuoteResponseWarningsItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::VolatileFxRate => f.write_str("volatile_fx_rate"),
+        }
+    }
+}
+impl ::std::str::FromStr for IndicativeQuoteResponseWarningsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "volatile_fx_rate" => Ok(Self::VolatileFxRate),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for IndicativeQuoteResponseWarningsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for IndicativeQuoteResponseWarningsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for IndicativeQuoteResponseWarningsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
 /// The name of the counterparty, provided when the counterparty is an **individual** (personal account type) and is **not** being added via Revtag.
 ///
 /// If specified, `company_name` and `name` must be empty.
@@ -8073,15 +15502,18 @@ impl ::std::default::Default for IndividualName {
         }
     }
 }
-///A label group with the selected label from that group.
+/// A label group with the selected label from that group.
+///
+/// For example, you might have a label group called **Department**, and the label you select from that group might be **HR**: `"Department": [ "HR" ]`.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "A label group with the selected label from that group.",
+///  "description": "A label group with the selected label from that group.\n\nFor example, you might have a label group called **Department**, and the label you select from that group might be **HR**: `\"Department\": [ \"HR\" ]`.",
 ///  "type": "array",
 ///  "items": {
+///    "description": "The name of the selected label.",
 ///    "type": "string"
 ///  },
 ///  "maxItems": 1,
@@ -8360,12 +15792,223 @@ impl<'de> ::serde::Deserialize<'de> for LabelResponseName {
             })
     }
 }
-///`MerchantControlsSchema`
+///The type of control to apply.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
+///  "description": "The type of control to apply.",
+///  "type": "string",
+///  "enum": [
+///    "allow"
+///  ],
+///  "x-accept-case-insensitive": true
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum MccControlType {
+    #[serde(rename = "allow")]
+    Allow,
+}
+impl ::std::fmt::Display for MccControlType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Allow => f.write_str("allow"),
+        }
+    }
+}
+impl ::std::str::FromStr for MccControlType {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "allow" => Ok(Self::Allow),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for MccControlType {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for MccControlType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for MccControlType {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// The MCC controls for card spending.
+/// They restrict card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).
+/// :::tip
+/// MCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.
+/// :::
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The MCC controls for card spending.\nThey restrict card spending to merchants with the specified [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes (MCCs).\n:::tip\nMCCs are 4-digit codes used by payment card networks to classify businesses by the type of goods or services they provide — for example, `5411` for grocery stores or `7011` for hotels.\n:::",
+///  "type": "object",
+///  "required": [
+///    "control_type",
+///    "mccs"
+///  ],
+///  "properties": {
+///    "control_type": {
+///      "$ref": "#/components/schemas/MccControlType"
+///    },
+///    "mccs": {
+///      "$ref": "#/components/schemas/Mccs"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct MccControlsSchema {
+    pub control_type: MccControlType,
+    pub mccs: Mccs,
+}
+///The list of [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes to which the control applies.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The list of [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category codes to which the control applies.",
+///  "type": "array",
+///  "items": {
+///    "description": "A 4-digit [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category code.",
+///    "type": "string",
+///    "pattern": "^[0-9]{4}$"
+///  },
+///  "maxItems": 100,
+///  "minItems": 1,
+///  "uniqueItems": true
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+#[serde(transparent)]
+pub struct Mccs(pub Vec<MccsItem>);
+impl ::std::ops::Deref for Mccs {
+    type Target = Vec<MccsItem>;
+    fn deref(&self) -> &Vec<MccsItem> {
+        &self.0
+    }
+}
+impl ::std::convert::From<Mccs> for Vec<MccsItem> {
+    fn from(value: Mccs) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<Vec<MccsItem>> for Mccs {
+    fn from(value: Vec<MccsItem>) -> Self {
+        Self(value)
+    }
+}
+///A 4-digit [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A 4-digit [ISO 18245](https://en.wikipedia.org/wiki/ISO_18245) merchant category code.",
+///  "type": "string",
+///  "pattern": "^[0-9]{4}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct MccsItem(::std::string::String);
+impl ::std::ops::Deref for MccsItem {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<MccsItem> for ::std::string::String {
+    fn from(value: MccsItem) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for MccsItem {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[0-9]{4}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[0-9]{4}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for MccsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for MccsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for MccsItem {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for MccsItem {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The merchant-level controls for card spending.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The merchant-level controls for card spending.",
 ///  "type": "object",
 ///  "required": [
 ///    "control_type",
@@ -8373,7 +16016,7 @@ impl<'de> ::serde::Deserialize<'de> for LabelResponseName {
 ///  ],
 ///  "properties": {
 ///    "control_type": {
-///      "description": "The type of control to apply.",
+///      "description": "The type of control to apply.\nPossible values:\n\n| Value | Description |\n| --- | --- |\n| **`allow`** | Permits only the specified merchants. |\n| **`block`** | Blocks the specified merchants. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "block",
@@ -8381,7 +16024,7 @@ impl<'de> ::serde::Deserialize<'de> for LabelResponseName {
 ///      ]
 ///    },
 ///    "merchant_ids": {
-///      "description": "The list of IDs of merchants to which the control applies.\n\n:::tip\nTo find merchant IDs, check transaction details (→ `merchant.id`).\nYou can fetch transaction details for a [specific transaction](https://developer.revolut.com/docs/business/get-transaction#response) or for [all transactions](https://developer.revolut.com/docs/business/get-transactions#response).\n:::",
+///      "description": "The list of IDs of merchants to which the control applies.\n\n:::tip\nTo find merchant IDs, check transaction details (→ `merchant.id`).\nYou can fetch transaction details for a [specific transaction](https://developer.revolut.com/docs/api/business#get-transaction#response) or for [all transactions](https://developer.revolut.com/docs/api/business#get-transactions#response).\n:::",
 ///      "type": "array",
 ///      "items": {
 ///        "type": "string",
@@ -8396,23 +16039,35 @@ impl<'de> ::serde::Deserialize<'de> for LabelResponseName {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct MerchantControlsSchema {
-    ///The type of control to apply.
+    /// The type of control to apply.
+    /// Possible values:
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`allow`** | Permits only the specified merchants. |
+    /// | **`block`** | Blocks the specified merchants. |
     pub control_type: MerchantControlsSchemaControlType,
     /// The list of IDs of merchants to which the control applies.
     ///
     /// :::tip
     /// To find merchant IDs, check transaction details (→ `merchant.id`).
-    /// You can fetch transaction details for a [specific transaction](https://developer.revolut.com/docs/business/get-transaction#response) or for [all transactions](https://developer.revolut.com/docs/business/get-transactions#response).
+    /// You can fetch transaction details for a [specific transaction](https://developer.revolut.com/docs/api/business#get-transaction#response) or for [all transactions](https://developer.revolut.com/docs/api/business#get-transactions#response).
     /// :::
     pub merchant_ids: ::std::vec::Vec<::uuid::Uuid>,
 }
-///The type of control to apply.
+/// The type of control to apply.
+/// Possible values:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`allow`** | Permits only the specified merchants. |
+/// | **`block`** | Blocks the specified merchants. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The type of control to apply.",
+///  "description": "The type of control to apply.\nPossible values:\n\n| Value | Description |\n| --- | --- |\n| **`allow`** | Permits only the specified merchants. |\n| **`block`** | Blocks the specified merchants. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "block",
@@ -8479,10 +16134,42 @@ impl ::std::convert::TryFrom<::std::string::String> for MerchantControlsSchemaCo
         value.parse()
     }
 }
+///A monetary amount and its associated currency.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A monetary amount and its associated currency.",
+///  "type": "object",
+///  "required": [
+///    "amount",
+///    "currency"
+///  ],
+///  "properties": {
+///    "amount": {
+///      "description": "Amount in major units.",
+///      "type": "number",
+///      "format": "double"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/Currency"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct Money {
+    ///Amount in major units.
+    pub amount: f64,
+    pub currency: Currency,
+}
 /// Cursor for the next page.
 /// Used for pagination when the total number of results exceeds the maximum number per page.
 ///
 /// To get the next page of results, make a new request and set `page_token` to the `next_page_token` value returned in the previous response.
+/// Omit this parameter to fetch the first page.
 /// :::note
 /// If there are no more results to fetch, `next_page_token` is not returned in the response.
 /// :::
@@ -8491,7 +16178,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MerchantControlsSchemaCo
 ///
 /// ```json
 ///{
-///  "description": "Cursor for the next page. \nUsed for pagination when the total number of results exceeds the maximum number per page.\n\nTo get the next page of results, make a new request and set `page_token` to the `next_page_token` value returned in the previous response.\n:::note\nIf there are no more results to fetch, `next_page_token` is not returned in the response.\n:::",
+///  "description": "Cursor for the next page. \nUsed for pagination when the total number of results exceeds the maximum number per page.\n\nTo get the next page of results, make a new request and set `page_token` to the `next_page_token` value returned in the previous response.\nOmit this parameter to fetch the first page.\n:::note\nIf there are no more results to fetch, `next_page_token` is not returned in the response.\n:::",
 ///  "type": "string",
 ///  "format": "byte"
 ///}
@@ -8552,6 +16239,16 @@ impl ::std::fmt::Display for PageToken {
 ///      "type": "string",
 ///      "format": "date"
 ///    },
+///    "source": {
+///      "description": "The source from which the payment draft was created.",
+///      "type": "string",
+///      "enum": [
+///        "api",
+///        "integration",
+///        "email",
+///        "business_app"
+///      ]
+///    },
 ///    "title": {
 ///      "description": "The title of the payment draft.",
 ///      "type": "string"
@@ -8567,9 +16264,95 @@ pub struct PaymentDraftResponse {
     ///The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub scheduled_for: ::std::option::Option<::chrono::naive::NaiveDate>,
+    ///The source from which the payment draft was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub source: ::std::option::Option<PaymentDraftResponseSource>,
     ///The title of the payment draft.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub title: ::std::option::Option<::std::string::String>,
+}
+///The source from which the payment draft was created.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The source from which the payment draft was created.",
+///  "type": "string",
+///  "enum": [
+///    "api",
+///    "integration",
+///    "email",
+///    "business_app"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum PaymentDraftResponseSource {
+    #[serde(rename = "api")]
+    Api,
+    #[serde(rename = "integration")]
+    Integration,
+    #[serde(rename = "email")]
+    Email,
+    #[serde(rename = "business_app")]
+    BusinessApp,
+}
+impl ::std::fmt::Display for PaymentDraftResponseSource {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Api => f.write_str("api"),
+            Self::Integration => f.write_str("integration"),
+            Self::Email => f.write_str("email"),
+            Self::BusinessApp => f.write_str("business_app"),
+        }
+    }
+}
+impl ::std::str::FromStr for PaymentDraftResponseSource {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "api" => Ok(Self::Api),
+            "integration" => Ok(Self::Integration),
+            "email" => Ok(Self::Email),
+            "business_app" => Ok(Self::BusinessApp),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for PaymentDraftResponseSource {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for PaymentDraftResponseSource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for PaymentDraftResponseSource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 ///`PaymentDraftsResponse`
 ///
@@ -8611,7 +16394,6 @@ pub struct PaymentDraftsResponse {
 ///    "amount",
 ///    "current_charge_options",
 ///    "id",
-///    "receiver",
 ///    "state"
 ///  ],
 ///  "properties": {
@@ -8653,7 +16435,7 @@ pub struct PaymentDraftsResponse {
 ///      "type": "string"
 ///    },
 ///    "id": {
-///      "description": "The ID of the payment.\n\nDo not confuse it with the [payment draft ID](https://developer.revolut.com/docs/business/get-payment-drafts#response) or [transaction ID](https://developer.revolut.com/docs/business/get-transaction).",
+///      "description": "The ID of the payment.\n\nDo not confuse it with the [payment draft ID](https://developer.revolut.com/docs/api/business#get-payment-drafts#response) or [transaction ID](https://developer.revolut.com/docs/api/business#get-transaction).",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
@@ -8670,6 +16452,9 @@ pub struct PaymentDraftsResponse {
 ///    },
 ///    "state": {
 ///      "$ref": "#/components/schemas/PaymentState"
+///    },
+///    "transfer_reason_code": {
+///      "$ref": "#/components/schemas/TransferReasonCode"
 ///    }
 ///  }
 ///}
@@ -8688,16 +16473,19 @@ pub struct PaymentInfo {
     pub error_message: ::std::option::Option<::std::string::String>,
     /// The ID of the payment.
     ///
-    /// Do not confuse it with the [payment draft ID](https://developer.revolut.com/docs/business/get-payment-drafts#response) or [transaction ID](https://developer.revolut.com/docs/business/get-transaction).
+    /// Do not confuse it with the [payment draft ID](https://developer.revolut.com/docs/api/business#get-payment-drafts#response) or [transaction ID](https://developer.revolut.com/docs/api/business#get-transaction).
     pub id: ::uuid::Uuid,
     ///The reason for the current state.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reason: ::std::option::Option<::std::string::String>,
-    pub receiver: PaymentReceiver,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub receiver: ::std::option::Option<PaymentReceiver>,
     ///The description of the transaction.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reference: ::std::option::Option<::std::string::String>,
     pub state: PaymentState,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transfer_reason_code: ::std::option::Option<TransferReasonCode>,
 }
 ///The explanation of conversion process.
 ///
@@ -8764,6 +16552,16 @@ pub struct PaymentInfoCurrentChargeOptions {
 ///      "type": "string",
 ///      "format": "date"
 ///    },
+///    "source": {
+///      "description": "The source from which the payment draft was created.",
+///      "type": "string",
+///      "enum": [
+///        "api",
+///        "integration",
+///        "email",
+///        "business_app"
+///      ]
+///    },
 ///    "title": {
 ///      "description": "The title of the payment draft.",
 ///      "type": "string"
@@ -8781,9 +16579,95 @@ pub struct PaymentOrderInfo {
     ///The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub scheduled_for: ::std::option::Option<::chrono::naive::NaiveDate>,
+    ///The source from which the payment draft was created.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub source: ::std::option::Option<PaymentOrderInfoSource>,
     ///The title of the payment draft.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub title: ::std::option::Option<::std::string::String>,
+}
+///The source from which the payment draft was created.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The source from which the payment draft was created.",
+///  "type": "string",
+///  "enum": [
+///    "api",
+///    "integration",
+///    "email",
+///    "business_app"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum PaymentOrderInfoSource {
+    #[serde(rename = "api")]
+    Api,
+    #[serde(rename = "integration")]
+    Integration,
+    #[serde(rename = "email")]
+    Email,
+    #[serde(rename = "business_app")]
+    BusinessApp,
+}
+impl ::std::fmt::Display for PaymentOrderInfoSource {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Api => f.write_str("api"),
+            Self::Integration => f.write_str("integration"),
+            Self::Email => f.write_str("email"),
+            Self::BusinessApp => f.write_str("business_app"),
+        }
+    }
+}
+impl ::std::str::FromStr for PaymentOrderInfoSource {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "api" => Ok(Self::Api),
+            "integration" => Ok(Self::Integration),
+            "email" => Ok(Self::Email),
+            "business_app" => Ok(Self::BusinessApp),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for PaymentOrderInfoSource {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for PaymentOrderInfoSource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for PaymentOrderInfoSource {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
 }
 /// The details of the transfer recipient.
 ///
@@ -8852,15 +16736,17 @@ pub struct PaymentReceiver {
 ///  "properties": {
 ///    "account_id": {
 ///      "description": "The ID of the account to pay from. \n\n:::note\nYou can specify only one account ID for multiple payments in the same payment draft.\n:::",
-///      "type": "string"
+///      "type": "string",
+///      "format": "uuid"
 ///    },
 ///    "amount": {
 ///      "description": "The amount of the payment.",
 ///      "type": "number",
-///      "format": "double"
+///      "format": "double",
+///      "minimum": 0.0
 ///    },
 ///    "charge_bearer": {
-///      "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\nPossible options are: \n- `shared`: Also known as **SHA**. The transaction route fees are split between the sender and the recipient. \n  The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks.\n- `debtor`: Also known as **OUR**. The sender pays all explicit transaction fees.\n\n:::note\n- This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases). \n- Some transactions with fees might not support charge bearer selection.\n  If this is the case, the request will return error `3287`.\n  To proceed with the default fee handling, remove this field from your request and try again.\n:::",
+///      "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\nPossible options are: \n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |\n\n:::note\n- This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases).\n- Some transactions with fees might not support charge bearer selection.\n  If this is the case, the request will return an error.\n  To proceed with the default fee handling, remove this field from your request and try again.\n:::",
 ///      "type": "string",
 ///      "enum": [
 ///        "shared",
@@ -8875,7 +16761,11 @@ pub struct PaymentReceiver {
 ///    },
 ///    "reference": {
 ///      "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.\n\nYou might include an invoice number, account or transaction ID, or any other reference meaningful to you.",
-///      "type": "string"
+///      "type": "string",
+///      "maxLength": 255
+///    },
+///    "transfer_reason_code": {
+///      "$ref": "#/components/schemas/TransferReasonCode"
 ///    }
 ///  }
 ///}
@@ -8888,19 +16778,21 @@ pub struct PaymentRequest {
     /// :::note
     /// You can specify only one account ID for multiple payments in the same payment draft.
     /// :::
-    pub account_id: ::std::string::String,
+    pub account_id: ::uuid::Uuid,
     ///The amount of the payment.
     pub amount: f64,
     /// The party that should bear the transaction fees related to the selected transaction route if applied.
     /// Possible options are:
-    /// - `shared`: Also known as **SHA**. The transaction route fees are split between the sender and the recipient.
-    ///   The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks.
-    /// - `debtor`: Also known as **OUR**. The sender pays all explicit transaction fees.
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |
+    /// | **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |
     ///
     /// :::note
     /// - This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases).
     /// - Some transactions with fees might not support charge bearer selection.
-    ///   If this is the case, the request will return error `3287`.
+    ///   If this is the case, the request will return an error.
     ///   To proceed with the default fee handling, remove this field from your request and try again.
     /// :::
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
@@ -8912,18 +16804,22 @@ pub struct PaymentRequest {
     /// It can be used, for example, for reconciliation or tracking purposes.
     ///
     /// You might include an invoice number, account or transaction ID, or any other reference meaningful to you.
-    pub reference: ::std::string::String,
+    pub reference: PaymentRequestReference,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transfer_reason_code: ::std::option::Option<TransferReasonCode>,
 }
 /// The party that should bear the transaction fees related to the selected transaction route if applied.
 /// Possible options are:
-/// - `shared`: Also known as **SHA**. The transaction route fees are split between the sender and the recipient.
-///   The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks.
-/// - `debtor`: Also known as **OUR**. The sender pays all explicit transaction fees.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |
+/// | **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |
 ///
 /// :::note
 /// - This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases).
 /// - Some transactions with fees might not support charge bearer selection.
-///   If this is the case, the request will return error `3287`.
+///   If this is the case, the request will return an error.
 ///   To proceed with the default fee handling, remove this field from your request and try again.
 /// :::
 ///
@@ -8931,7 +16827,7 @@ pub struct PaymentRequest {
 ///
 /// ```json
 ///{
-///  "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\nPossible options are: \n- `shared`: Also known as **SHA**. The transaction route fees are split between the sender and the recipient. \n  The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks.\n- `debtor`: Also known as **OUR**. The sender pays all explicit transaction fees.\n\n:::note\n- This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases). \n- Some transactions with fees might not support charge bearer selection.\n  If this is the case, the request will return error `3287`.\n  To proceed with the default fee handling, remove this field from your request and try again.\n:::",
+///  "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\nPossible options are: \n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. The sender pays the fees charged by their bank, while the recipient pays the fees charged by the receiving and any intermediary banks. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |\n\n:::note\n- This field is not supported for [bulk payments](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payment-drafts#use-cases).\n- Some transactions with fees might not support charge bearer selection.\n  If this is the case, the request will return an error.\n  To proceed with the default fee handling, remove this field from your request and try again.\n:::",
 ///  "type": "string",
 ///  "enum": [
 ///    "shared",
@@ -8997,6 +16893,293 @@ impl ::std::convert::TryFrom<::std::string::String> for PaymentRequestChargeBear
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
         value.parse()
     }
+}
+/// The reference for the payment.
+/// A piece of text or number you provide to help identify what the payment relates to.
+/// It can be used, for example, for reconciliation or tracking purposes.
+///
+/// You might include an invoice number, account or transaction ID, or any other reference meaningful to you.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.\n\nYou might include an invoice number, account or transaction ID, or any other reference meaningful to you.",
+///  "type": "string",
+///  "maxLength": 255
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct PaymentRequestReference(::std::string::String);
+impl ::std::ops::Deref for PaymentRequestReference {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<PaymentRequestReference> for ::std::string::String {
+    fn from(value: PaymentRequestReference) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for PaymentRequestReference {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for PaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for PaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for PaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for PaymentRequestReference {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Represents a contextual field and its rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Represents a contextual field and its rules.",
+///  "type": "object",
+///  "required": [
+///    "name",
+///    "required"
+///  ],
+///  "properties": {
+///    "name": {
+///      "description": "The name of the field to be provided in the [`/pay` endpoint](https://developer.revolut.com/docs/business#create-payment) request body.\nMatches the field names in the `/pay` endpoint exactly.\n\nE.g. `reference`, `charge_bearer`, `transfer_reason_code`, `exchange_reason_code`, `fiscal_code`.\n\nUniversally required fields (such as `amount`, `account_id`, `receiver`, and `request_id`) are always required and are intentionally excluded from this response.\nFor field descriptions, see the [`/pay` endpoint](https://developer.revolut.com/docs/business#create-payment) request body.",
+///      "type": "string"
+///    },
+///    "options": {
+///      "description": "A list of allowed values for the field (enum).\nIf provided, the field value must be one of these options.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/PaymentRequirementsFieldOption"
+///      }
+///    },
+///    "required": {
+///      "description": "Indicates whether this field must be provided for the given transfer.",
+///      "type": "boolean"
+///    },
+///    "validation": {
+///      "$ref": "#/components/schemas/PaymentRequirementsFieldValidation"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsField {
+    /// The name of the field to be provided in the [`/pay` endpoint](https://developer.revolut.com/docs/business#create-payment) request body.
+    /// Matches the field names in the `/pay` endpoint exactly.
+    ///
+    /// E.g. `reference`, `charge_bearer`, `transfer_reason_code`, `exchange_reason_code`, `fiscal_code`.
+    ///
+    /// Universally required fields (such as `amount`, `account_id`, `receiver`, and `request_id`) are always required and are intentionally excluded from this response.
+    /// For field descriptions, see the [`/pay` endpoint](https://developer.revolut.com/docs/business#create-payment) request body.
+    pub name: ::std::string::String,
+    /// A list of allowed values for the field (enum).
+    /// If provided, the field value must be one of these options.
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub options: ::std::vec::Vec<PaymentRequirementsFieldOption>,
+    ///Indicates whether this field must be provided for the given transfer.
+    pub required: bool,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub validation: ::std::option::Option<PaymentRequirementsFieldValidation>,
+}
+///An allowed value option for the field.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "An allowed value option for the field.",
+///  "type": "object",
+///  "required": [
+///    "value"
+///  ],
+///  "properties": {
+///    "value": {
+///      "description": "The accepted value to be passed to the API.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsFieldOption {
+    ///The accepted value to be passed to the API.
+    pub value: ::std::string::String,
+}
+///Regular expression validation rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Regular expression validation rules.",
+///  "type": "object",
+///  "required": [
+///    "description",
+///    "pattern"
+///  ],
+///  "properties": {
+///    "description": {
+///      "description": "A human-readable description of the regex constraint.",
+///      "type": "string"
+///    },
+///    "pattern": {
+///      "description": "The regex pattern the field value must match.",
+///      "type": "string"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsFieldRegex {
+    ///A human-readable description of the regex constraint.
+    pub description: ::std::string::String,
+    ///The regex pattern the field value must match.
+    pub pattern: ::std::string::String,
+}
+///Validation rules applied to the field.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Validation rules applied to the field.",
+///  "type": "object",
+///  "properties": {
+///    "max_length": {
+///      "description": "The maximum allowed character length for the field value.",
+///      "type": "integer"
+///    },
+///    "min_length": {
+///      "description": "The minimum allowed character length for the field value.",
+///      "type": "integer"
+///    },
+///    "regex": {
+///      "$ref": "#/components/schemas/PaymentRequirementsFieldRegex"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsFieldValidation {
+    ///The maximum allowed character length for the field value.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub max_length: ::std::option::Option<i64>,
+    ///The minimum allowed character length for the field value.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub min_length: ::std::option::Option<i64>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub regex: ::std::option::Option<PaymentRequirementsFieldRegex>,
+}
+impl ::std::default::Default for PaymentRequirementsFieldValidation {
+    fn default() -> Self {
+        Self {
+            max_length: Default::default(),
+            min_length: Default::default(),
+            regex: Default::default(),
+        }
+    }
+}
+///The request details to evaluate payment requirements.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The request details to evaluate payment requirements.",
+///  "type": "object",
+///  "required": [
+///    "account_id",
+///    "receiver"
+///  ],
+///  "properties": {
+///    "account_id": {
+///      "description": "The ID of the account from which the transfer will be made.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
+///    "receiver": {
+///      "$ref": "#/components/schemas/PaymentReceiver"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsRequest {
+    ///The ID of the account from which the transfer will be made.
+    pub account_id: ::uuid::Uuid,
+    pub receiver: PaymentReceiver,
+}
+///The response containing applicable payment fields and their validation rules.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The response containing applicable payment fields and their validation rules.",
+///  "type": "object",
+///  "required": [
+///    "fields"
+///  ],
+///  "properties": {
+///    "fields": {
+///      "description": "A list of applicable and conditionally required fields for the specific payment context.",
+///      "type": "array",
+///      "items": {
+///        "$ref": "#/components/schemas/PaymentRequirementsField"
+///      }
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct PaymentRequirementsResponse {
+    ///A list of applicable and conditionally required fields for the specific payment context.
+    pub fields: ::std::vec::Vec<PaymentRequirementsField>,
 }
 ///Indicates the state of the transaction.
 ///
@@ -9266,8 +17449,8 @@ pub struct PayoutLink {
     pub reference: PayoutLinkReference,
     pub request_id: PayoutLinkRequestId,
     /// Indicates whether you chose to save the recipient as your counterparty upon link claim.
-    /// If `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/business/get-counterparties).
-    /// However, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/business/get-counterparty).
+    /// If `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/api/business#get-counterparties).
+    /// However, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/api/business#get-counterparty).
     ///
     /// If you didn't choose to save the counterparty on link creation, you can still do it from your transactions list in the Business app.
     pub save_counterparty: bool,
@@ -9799,7 +17982,7 @@ impl ::std::fmt::Display for PayoutLinkExpiryPeriod {
 ///      "$ref": "#/components/schemas/PayoutLinkRequestId"
 ///    },
 ///    "save_counterparty": {
-///      "description": "Indicates whether you chose to save the recipient as your counterparty upon link claim. \nIf `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/business/get-counterparties). \nHowever, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/business/get-counterparty).\n\nIf you didn't choose to save the counterparty on link creation, you can still do it from your transactions list in the Business app.",
+///      "description": "Indicates whether you chose to save the recipient as your counterparty upon link claim. \nIf `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/api/business#get-counterparties). \nHowever, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/api/business#get-counterparty).\n\nIf you didn't choose to save the counterparty on link creation, you can still do it from your transactions list in the Business app.",
 ///      "type": "boolean"
 ///    },
 ///    "state": {
@@ -9838,8 +18021,8 @@ pub struct PayoutLinkInitialProps {
     pub reference: PayoutLinkReference,
     pub request_id: PayoutLinkRequestId,
     /// Indicates whether you chose to save the recipient as your counterparty upon link claim.
-    /// If `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/business/get-counterparties).
-    /// However, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/business/get-counterparty).
+    /// If `false` then the counterparty will not show up on your counterparties list, for example, when you [retrieve your counterparties](https://developer.revolut.com/docs/api/business#get-counterparties).
+    /// However, you can still [retrieve this counterparty by its ID](https://developer.revolut.com/docs/api/business#get-counterparty).
     ///
     /// If you didn't choose to save the counterparty on link creation, you can still do it from your transactions list in the Business app.
     pub save_counterparty: bool,
@@ -9852,20 +18035,13 @@ pub struct PayoutLinkInitialProps {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub url: ::std::option::Option<::std::string::String>,
 }
-/// The list of payout methods that the recipient can use to claim the payout, where:
-/// - `revolut`: Revolut peer-to-peer (P2P) transfer
-/// - `bank_account`: External bank transfer
-/// - `card`: Card transfer
-///   :::note
-///   - This payout method is available in the UK and the EEA.
-///   - This payout method is not available in Sandbox.
-///   :::
+///The list of payout methods that the recipient can use to claim the payout.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The list of payout methods that the recipient can use to claim the payout, where:\n- `revolut`: Revolut peer-to-peer (P2P) transfer\n- `bank_account`: External bank transfer\n- `card`: Card transfer\n  :::note\n  - This payout method is available in the UK and the EEA.\n  - This payout method is not available in Sandbox.\n  :::",
+///  "description": "The list of payout methods that the recipient can use to claim the payout.",
 ///  "type": "array",
 ///  "items": {
 ///    "$ref": "#/components/schemas/PayoutMethod"
@@ -9978,21 +18154,25 @@ impl ::std::fmt::Display for PayoutLinkRequestId {
         self.0.fmt(f)
     }
 }
-/// The state that the payout link is in. Possible states are:
-/// - `created`: The payout link has been created, but the amount has not yet been [blocked](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payout-links#sender-link-generation).
-/// - `failed`: The payout link couldn't be generated due to a failure during transaction booking.
-/// - `awaiting`: The payout link is awaiting approval.
-/// - `active`: The payout link can be redeemed.
-/// - `expired`: The payout link cannot be redeemed because it wasn't claimed before its expiry date.
-/// - `cancelled`: The payout link cannot be redeemed because it was cancelled.
-/// - `processing`: The payout link has been redeemed and is being processed.
-/// - `processed`: The payout link has been redeemed and the money has been transferred to the recipient.
+/// The state that the payout link is in.
+/// Possible states are:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`created`** | The payout link has been created, but the amount has not yet been [blocked](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payout-links#sender-link-generation). |
+/// | **`failed`** | The payout link couldn't be generated due to a failure during transaction booking. |
+/// | **`awaiting`** | The payout link is awaiting approval. |
+/// | **`active`** | The payout link can be redeemed. |
+/// | **`expired`** | The payout link cannot be redeemed because it wasn't claimed before its expiry date. |
+/// | **`cancelled`** | The payout link cannot be redeemed because it was cancelled. |
+/// | **`processing`** | The payout link has been redeemed and is being processed. |
+/// | **`processed`** | The payout link has been redeemed and the money has been transferred to the recipient. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The state that the payout link is in. Possible states are:\n- `created`: The payout link has been created, but the amount has not yet been [blocked](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payout-links#sender-link-generation).\n- `failed`: The payout link couldn't be generated due to a failure during transaction booking.\n- `awaiting`: The payout link is awaiting approval.\n- `active`: The payout link can be redeemed.\n- `expired`: The payout link cannot be redeemed because it wasn't claimed before its expiry date.\n- `cancelled`: The payout link cannot be redeemed because it was cancelled.\n- `processing`: The payout link has been redeemed and is being processed.\n- `processed`: The payout link has been redeemed and the money has been transferred to the recipient.",
+///  "description": "The state that the payout link is in.\nPossible states are:\n\n| Value | Description |\n| --- | --- |\n| **`created`** | The payout link has been created, but the amount has not yet been [blocked](https://developer.revolut.com/docs/guides/manage-accounts/transfers/payout-links#sender-link-generation). |\n| **`failed`** | The payout link couldn't be generated due to a failure during transaction booking. |\n| **`awaiting`** | The payout link is awaiting approval. |\n| **`active`** | The payout link can be redeemed. |\n| **`expired`** | The payout link cannot be redeemed because it wasn't claimed before its expiry date. |\n| **`cancelled`** | The payout link cannot be redeemed because it was cancelled. |\n| **`processing`** | The payout link has been redeemed and is being processed. |\n| **`processed`** | The payout link has been redeemed and the money has been transferred to the recipient. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "created",
@@ -10122,13 +18302,19 @@ impl ::std::convert::From<::std::vec::Vec<PayoutLink>> for PayoutLinks {
         Self(value)
     }
 }
-///The payout method that the recipient can use to claim the payout.
+/// The payout method that the recipient can use to claim the payout.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`revolut`** | Revolut peer-to-peer (P2P) transfer |
+/// | **`bank_account`** | External bank transfer |
+/// | **`card`** | Card transfer <br /> **Note:** <ul><li>This payout method is available in the UK and the EEA. </li><li>This payout method is not available in Sandbox.</li></ul> |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The payout method that the recipient can use to claim the payout.",
+///  "description": "The payout method that the recipient can use to claim the payout.\n\n| Value | Description |\n| --- | --- |\n| **`revolut`** | Revolut peer-to-peer (P2P) transfer |\n| **`bank_account`** | External bank transfer |\n| **`card`** | Card transfer <br /> **Note:** <ul><li>This payout method is available in the UK and the EEA. </li><li>This payout method is not available in Sandbox.</li></ul> |",
 ///  "type": "string",
 ///  "enum": [
 ///    "revolut",
@@ -10352,6 +18538,37 @@ pub struct Role {
     ///The date and time the role was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     pub updated_at: ::chrono::DateTime<::chrono::offset::Utc>,
 }
+///A specific fee component.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "A specific fee component.",
+///  "type": "object",
+///  "required": [
+///    "amount",
+///    "currency"
+///  ],
+///  "properties": {
+///    "amount": {
+///      "description": "Fee amount in major units.",
+///      "type": "number",
+///      "format": "double"
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/Currency"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SimpleFee {
+    ///Fee amount in major units.
+    pub amount: f64,
+    pub currency: Currency,
+}
 /// The [spend program](https://help.revolut.com/business/help/making-paymentsbusiness/spend-controls/setting-card-presets-for-my-team-members/) assigned to the card.
 /// :::note
 /// To use this property, please contact [Revolut API Support](mailto:api-requests@revolut.com).
@@ -10482,6 +18699,42 @@ pub struct SpendingLimitPeriodic {
     pub amount: f64,
     pub currency: TransactionLimitCurrency,
 }
+///The limit for transactions within a given period, including spending limit utilisation.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The limit for transactions within a given period, including spending limit utilisation.",
+///  "type": "object",
+///  "allOf": [
+///    {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodic"
+///    },
+///    {
+///      "type": "object",
+///      "properties": {
+///        "usage": {
+///          "description": "The amount used within the current spending-limit period, in the same currency and decimal representation as `amount`. Returned only when usage data is available.",
+///          "type": "number",
+///          "format": "double",
+///          "minimum": 0.0
+///        }
+///      }
+///    }
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SpendingLimitPeriodicWithUsage {
+    ///The value of the spending limit.
+    pub amount: f64,
+    pub currency: TransactionLimitCurrency,
+    ///The amount used within the current spending-limit period, in the same currency and decimal representation as `amount`. Returned only when usage data is available.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub usage: ::std::option::Option<f64>,
+}
 ///The limit for a single transaction.
 ///
 /// <details><summary>JSON schema</summary>
@@ -10512,35 +18765,6 @@ pub struct SpendingLimitSingleTransaction {
     ///The value of the spending limit.
     pub amount: f64,
     pub currency: TransactionLimitCurrency,
-}
-///`SpendingLimits`
-///
-/// <details><summary>JSON schema</summary>
-///
-/// ```json
-///{
-///  "$ref": "#/components/schemas/SpendingLimitsSchema"
-///}
-/// ```text
-/// </details>
-#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-#[serde(transparent)]
-pub struct SpendingLimits(pub SpendingLimitsSchema);
-impl ::std::ops::Deref for SpendingLimits {
-    type Target = SpendingLimitsSchema;
-    fn deref(&self) -> &SpendingLimitsSchema {
-        &self.0
-    }
-}
-impl ::std::convert::From<SpendingLimits> for SpendingLimitsSchema {
-    fn from(value: SpendingLimits) -> Self {
-        value.0
-    }
-}
-impl ::std::convert::From<SpendingLimitsSchema> for SpendingLimits {
-    fn from(value: SpendingLimitsSchema) -> Self {
-        Self(value)
-    }
 }
 ///`SpendingLimitsSchema`
 ///
@@ -10593,6 +18817,70 @@ pub struct SpendingLimitsSchema {
     pub year: ::std::option::Option<SpendingLimitPeriodic>,
 }
 impl ::std::default::Default for SpendingLimitsSchema {
+    fn default() -> Self {
+        Self {
+            all_time: Default::default(),
+            day: Default::default(),
+            month: Default::default(),
+            quarter: Default::default(),
+            single: Default::default(),
+            week: Default::default(),
+            year: Default::default(),
+        }
+    }
+}
+///All spending limits set for the card, including spending limit utilisation for periodic limits.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "All spending limits set for the card, including spending limit utilisation for periodic limits.",
+///  "type": "object",
+///  "properties": {
+///    "all_time": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    },
+///    "day": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    },
+///    "month": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    },
+///    "quarter": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    },
+///    "single": {
+///      "$ref": "#/components/schemas/SpendingLimitSingleTransaction"
+///    },
+///    "week": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    },
+///    "year": {
+///      "$ref": "#/components/schemas/SpendingLimitPeriodicWithUsage"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct SpendingLimitsWithUsage {
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub all_time: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub day: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub month: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub quarter: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub single: ::std::option::Option<SpendingLimitSingleTransaction>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub week: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub year: ::std::option::Option<SpendingLimitPeriodicWithUsage>,
+}
+impl ::std::default::Default for SpendingLimitsWithUsage {
     fn default() -> Self {
         Self {
             all_time: Default::default(),
@@ -10737,13 +19025,13 @@ impl ::std::convert::TryFrom<::std::string::String> for SpendingPeriodSchemaVari
         value.parse()
     }
 }
-///The [tax rate](https://developer.revolut.com/docs/business/tax-rates) applied to the expense split.
+///The [tax rate](https://developer.revolut.com/docs/api/business#delete-tax-rate) applied to the expense split.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The [tax rate](https://developer.revolut.com/docs/business/tax-rates) applied to the expense split.",
+///  "description": "The [tax rate](https://developer.revolut.com/docs/api/business#delete-tax-rate) applied to the expense split.",
 ///  "type": "object",
 ///  "required": [
 ///    "id",
@@ -11017,6 +19305,11 @@ impl<'de> ::serde::Deserialize<'de> for TaxRateResponseName {
 ///      "type": "string",
 ///      "format": "date-time"
 ///    },
+///    "department_id": {
+///      "description": "The ID of the [department](https://developer.revolut.com/docs/api/business#get-departments) the team member is assigned to.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
 ///    "email": {
 ///      "description": "The email of the team member.",
 ///      "type": "string",
@@ -11035,8 +19328,13 @@ impl<'de> ::serde::Deserialize<'de> for TaxRateResponseName {
 ///      "description": "The team member's last name.",
 ///      "type": "string"
 ///    },
+///    "manager_id": {
+///      "description": "The ID of the team member's manager.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
 ///    "role_id": {
-///      "description": "The ID of the team member's [role](https://developer.revolut.com/docs/business/get-roles). This can be a UUID or other default role such as `Owner`.",
+///      "description": "The ID of the team member's [role](https://developer.revolut.com/docs/api/business#get-roles). This can be a UUID or other default role such as `Owner`.",
 ///      "type": "string"
 ///    },
 ///    "state": {
@@ -11055,6 +19353,9 @@ impl<'de> ::serde::Deserialize<'de> for TaxRateResponseName {
 pub struct TeamMember {
     ///The date and time the team member was created in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
     pub created_at: ::chrono::DateTime<::chrono::offset::Utc>,
+    ///The ID of the [department](https://developer.revolut.com/docs/api/business#get-departments) the team member is assigned to.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub department_id: ::std::option::Option<::uuid::Uuid>,
     ///The email of the team member.
     pub email: ::std::string::String,
     ///The team member's first name.
@@ -11065,7 +19366,10 @@ pub struct TeamMember {
     ///The team member's last name.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub last_name: ::std::option::Option<::std::string::String>,
-    ///The ID of the team member's [role](https://developer.revolut.com/docs/business/get-roles). This can be a UUID or other default role such as `Owner`.
+    ///The ID of the team member's manager.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub manager_id: ::std::option::Option<::uuid::Uuid>,
+    ///The ID of the team member's [role](https://developer.revolut.com/docs/api/business#get-roles). This can be a UUID or other default role such as `Owner`.
     pub role_id: ::std::string::String,
     pub state: TeamMemberState,
     ///The date and time the team member was last updated in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -11180,6 +19484,10 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamMemberState {
 ///    "updated_at"
 ///  ],
 ///  "properties": {
+///    "auth_code": {
+///      "description": "The authorization code from the card network.\nReturned for card transactions when the authorization code is available.",
+///      "type": "string"
+///    },
 ///    "card": {
 ///      "$ref": "#/components/schemas/TransactionCard"
 ///    },
@@ -11246,6 +19554,10 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamMemberState {
 /// </details>
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
 pub struct Transaction {
+    /// The authorization code from the card network.
+    /// Returned for card transactions when the authorization code is available.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub auth_code: ::std::option::Option<::std::string::String>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub card: ::std::option::Option<TransactionCard>,
     /// The date and time the transaction was completed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
@@ -11316,7 +19628,7 @@ pub struct Transaction {
 ///      "type": "string"
 ///    },
 ///    "references": {
-///      "description": "Card references ([`references`](https://developer.revolut.com/docs/business/get-card#response)).\n\n:::note\nThese are the references that were assigned to the card at the time the transaction was made.\nAny [update](https://developer.revolut.com/docs/business/update-card-references) to card references does not affect existing transactions.\n:::",
+///      "description": "Card references ([`references`](https://developer.revolut.com/docs/api/business#get-card#response)).\n\n:::note\nThese are the references that were assigned to the card at the time the transaction was made.\nAny [update](https://developer.revolut.com/docs/api/business#update-card-references) to card references does not affect existing transactions.\n:::",
 ///      "type": "array",
 ///      "items": {
 ///        "$ref": "#/components/schemas/CardReference"
@@ -11349,11 +19661,11 @@ pub struct TransactionCard {
     ///The phone number of the cardholder in [E.164](https://en.wikipedia.org/wiki/E.164) format.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub phone: ::std::option::Option<::std::string::String>,
-    /// Card references ([`references`](https://developer.revolut.com/docs/business/get-card#response)).
+    /// Card references ([`references`](https://developer.revolut.com/docs/api/business#get-card#response)).
     ///
     /// :::note
     /// These are the references that were assigned to the card at the time the transaction was made.
-    /// Any [update](https://developer.revolut.com/docs/business/update-card-references) to card references does not affect existing transactions.
+    /// Any [update](https://developer.revolut.com/docs/api/business#update-card-references) to card references does not affect existing transactions.
     /// :::
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub references: ::std::vec::Vec<CardReference>,
@@ -11667,13 +19979,17 @@ impl<'de> ::serde::Deserialize<'de> for TransactionLimitCurrency {
 ///    "country": {
 ///      "$ref": "#/components/schemas/CountryCodeMerchant"
 ///    },
+///    "full_name": {
+///      "description": "The original merchant name supplied by the card network.",
+///      "type": "string"
+///    },
 ///    "id": {
 ///      "description": "The ID of the merchant.",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
 ///    "name": {
-///      "description": "The name of the merchant.",
+///      "description": "The name of the merchant. If `full_name` is available and merchant mapping applies, this is the cleaned, mapped name.",
 ///      "type": "string"
 ///    }
 ///  }
@@ -11690,10 +20006,13 @@ pub struct TransactionMerchant {
     pub city: ::std::option::Option<::std::string::String>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub country: ::std::option::Option<CountryCodeMerchant>,
+    ///The original merchant name supplied by the card network.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub full_name: ::std::option::Option<::std::string::String>,
     ///The ID of the merchant.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub id: ::std::option::Option<::uuid::Uuid>,
-    ///The name of the merchant.
+    ///The name of the merchant. If `full_name` is available and merchant mapping applies, this is the cleaned, mapped name.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
 }
@@ -11703,6 +20022,7 @@ impl ::std::default::Default for TransactionMerchant {
             category_code: Default::default(),
             city: Default::default(),
             country: Default::default(),
+            full_name: Default::default(),
             id: Default::default(),
             name: Default::default(),
         }
@@ -11718,6 +20038,7 @@ impl ::std::default::Default for TransactionMerchant {
 ///  "required": [
 ///    "account_id",
 ///    "amount",
+///    "currency",
 ///    "receiver",
 ///    "request_id"
 ///  ],
@@ -11741,16 +20062,27 @@ impl ::std::default::Default for TransactionMerchant {
 ///    "exchange_reason_code": {
 ///      "$ref": "#/components/schemas/ExchangeReasonCode"
 ///    },
+///    "fiscal_code": {
+///      "description": "Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).\n\nThe business's own tax identification number (TIN) is attached automatically from the business profile.",
+///      "type": "string",
+///      "maxLength": 50,
+///      "pattern": "^[a-zA-Z0-9]+$"
+///    },
+///    "name_validation_id": {
+///      "description": "The identifier returned by a preceding [account name validation (CoP)](https://developer.revolut.com/docs/api/business#validate-account-name) check.\n\nPass this to link the CoP check to the payment, preventing rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.",
+///      "type": "string",
+///      "format": "uuid"
+///    },
 ///    "receiver": {
 ///      "$ref": "#/components/schemas/PaymentReceiver"
 ///    },
 ///    "reference": {
-///      "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.\n\nYou might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further.",
+///      "description": "The reference for the payment.\n\n- For **BRL**/**KRW**/**VND**/**COP**/**LKR**/**CLP**/**NPR** company transfers, and all **INR** transfers:\n          \n  This field must specify the commercial invoice number.\n\n- For other corridors:\n\n  A piece of text or number you provide to help identify what the payment relates to.\n  It can be used, for example, for reconciliation or tracking purposes.\n\n  You might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further.",
 ///      "type": "string",
 ///      "maxLength": 140
 ///    },
 ///    "request_id": {
-///      "description": "A unique identifier for the transaction, provided by you.  \nThis is used for idempotency to prevent duplicate payments. \nThere are no strict format requirements, but we recommend using UUID v4 values.\n\n::::::tip[Retrying requests safely with idempotency]\nIf you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`. \n\nIf a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.\n\n:::caution[Idempotency expiry]\nIdempotency checks apply only to transactions created **within the last 2 weeks**. \nReusing a `request_id` **after this period** may result in a **new transaction being created**.\n:::\n::::::",
+///      "description": "A unique identifier for the transaction, provided by you.  \nThis is used for idempotency to prevent duplicate payments. \nThere are no strict format requirements, but we recommend using UUID v4 values.\n\n:::tip[Retrying requests safely with idempotency]\nIf you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`. \n\nIf a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.\n\n:::warning[Idempotency expiry]\nIdempotency checks apply only to transactions created **within the last 2 weeks**. \nReusing a `request_id` **after this period** may result in a **new transaction being created**.\n:::",
 ///      "type": "string",
 ///      "maxLength": 40
 ///    },
@@ -11769,53 +20101,124 @@ pub struct TransactionPaymentRequest {
     pub amount: f64,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub charge_bearer: ::std::option::Option<ChargeBearer>,
-    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
-    pub currency: ::std::option::Option<Currency>,
+    pub currency: Currency,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub exchange_reason_code: ::std::option::Option<ExchangeReasonCode>,
+    /// Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).
+    ///
+    /// The business's own tax identification number (TIN) is attached automatically from the business profile.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub fiscal_code: ::std::option::Option<TransactionPaymentRequestFiscalCode>,
+    /// The identifier returned by a preceding [account name validation (CoP)](https://developer.revolut.com/docs/api/business#validate-account-name) check.
+    ///
+    /// Pass this to link the CoP check to the payment, preventing rate-limiting issues in regions like Romania, where CoP queries are limited to 3 per 24 hours without an initiated payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name_validation_id: ::std::option::Option<::uuid::Uuid>,
     pub receiver: PaymentReceiver,
-    /// The reference for the payment.
-    /// A piece of text or number you provide to help identify what the payment relates to.
-    /// It can be used, for example, for reconciliation or tracking purposes.
-    ///
-    /// You might include an invoice number, account or transaction ID, or any other reference meaningful to you.
-    ///
-    /// If the provided reference is longer than 140 characters, it will be truncated.
-    /// Note that some recipient banks might truncate the reference even further.
+    #[doc = "The reference for the payment.\n\n- For **BRL**/**KRW**/**VND**/**COP**/**LKR**/**CLP**/**NPR** company transfers, and all **INR** transfers:\n          \n  This field must specify the commercial invoice number.\n\n- For other corridors:\n\n  A piece of text or number you provide to help identify what the payment relates to.\n  It can be used, for example, for reconciliation or tracking purposes.\n\n  You might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further."]
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reference: ::std::option::Option<TransactionPaymentRequestReference>,
     /// A unique identifier for the transaction, provided by you.
     /// This is used for idempotency to prevent duplicate payments.
     /// There are no strict format requirements, but we recommend using UUID v4 values.
     ///
-    /// ::::::tip[Retrying requests safely with idempotency]
+    /// :::tip[Retrying requests safely with idempotency]
     /// If you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`.
     ///
     /// If a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.
     ///
-    /// :::caution[Idempotency expiry]
+    /// :::warning[Idempotency expiry]
     /// Idempotency checks apply only to transactions created **within the last 2 weeks**.
     /// Reusing a `request_id` **after this period** may result in a **new transaction being created**.
     /// :::
-    /// ::::::
     pub request_id: TransactionPaymentRequestRequestId,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub transfer_reason_code: ::std::option::Option<TransferReasonCode>,
 }
-/// The reference for the payment.
-/// A piece of text or number you provide to help identify what the payment relates to.
-/// It can be used, for example, for reconciliation or tracking purposes.
+/// Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).
 ///
-/// You might include an invoice number, account or transaction ID, or any other reference meaningful to you.
-///
-/// If the provided reference is longer than 140 characters, it will be truncated.
-/// Note that some recipient banks might truncate the reference even further.
+/// The business's own tax identification number (TIN) is attached automatically from the business profile.
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.\n\nYou might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further.",
+///  "description": "Fiscal code of the payer, required for payments to Romanian tax authority beneficiaries (counterparty BIC: `TREZROBUXXX`).\n\nThe business's own tax identification number (TIN) is attached automatically from the business profile.",
+///  "type": "string",
+///  "maxLength": 50,
+///  "pattern": "^[a-zA-Z0-9]+$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct TransactionPaymentRequestFiscalCode(::std::string::String);
+impl ::std::ops::Deref for TransactionPaymentRequestFiscalCode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<TransactionPaymentRequestFiscalCode> for ::std::string::String {
+    fn from(value: TransactionPaymentRequestFiscalCode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for TransactionPaymentRequestFiscalCode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[a-zA-Z0-9]+$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[a-zA-Z0-9]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for TransactionPaymentRequestFiscalCode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for TransactionPaymentRequestFiscalCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for TransactionPaymentRequestFiscalCode {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for TransactionPaymentRequestFiscalCode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+#[doc = "The reference for the payment.\n\n- For **BRL**/**KRW**/**VND**/**COP**/**LKR**/**CLP**/**NPR** company transfers, and all **INR** transfers:\n          \n  This field must specify the commercial invoice number.\n\n- For other corridors:\n\n  A piece of text or number you provide to help identify what the payment relates to.\n  It can be used, for example, for reconciliation or tracking purposes.\n\n  You might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further."]
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The reference for the payment.\n\n- For **BRL**/**KRW**/**VND**/**COP**/**LKR**/**CLP**/**NPR** company transfers, and all **INR** transfers:\n          \n  This field must specify the commercial invoice number.\n\n- For other corridors:\n\n  A piece of text or number you provide to help identify what the payment relates to.\n  It can be used, for example, for reconciliation or tracking purposes.\n\n  You might include an invoice number, account or transaction ID, or any other reference meaningful to you.\n\nIf the provided reference is longer than 140 characters, it will be truncated.\nNote that some recipient banks might truncate the reference even further.",
 ///  "type": "string",
 ///  "maxLength": 140
 ///}
@@ -11882,22 +20285,21 @@ impl<'de> ::serde::Deserialize<'de> for TransactionPaymentRequestReference {
 /// This is used for idempotency to prevent duplicate payments.
 /// There are no strict format requirements, but we recommend using UUID v4 values.
 ///
-/// ::::::tip[Retrying requests safely with idempotency]
+/// :::tip[Retrying requests safely with idempotency]
 /// If you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`.
 ///
 /// If a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.
 ///
-/// :::caution[Idempotency expiry]
+/// :::warning[Idempotency expiry]
 /// Idempotency checks apply only to transactions created **within the last 2 weeks**.
 /// Reusing a `request_id` **after this period** may result in a **new transaction being created**.
 /// :::
-/// ::::::
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "A unique identifier for the transaction, provided by you.  \nThis is used for idempotency to prevent duplicate payments. \nThere are no strict format requirements, but we recommend using UUID v4 values.\n\n::::::tip[Retrying requests safely with idempotency]\nIf you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`. \n\nIf a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.\n\n:::caution[Idempotency expiry]\nIdempotency checks apply only to transactions created **within the last 2 weeks**. \nReusing a `request_id` **after this period** may result in a **new transaction being created**.\n:::\n::::::",
+///  "description": "A unique identifier for the transaction, provided by you.  \nThis is used for idempotency to prevent duplicate payments. \nThere are no strict format requirements, but we recommend using UUID v4 values.\n\n:::tip[Retrying requests safely with idempotency]\nIf you do not receive a response (for example, due to a network error or timeout), you can safely retry the request using the same `request_id`. \n\nIf a transaction with the same `request_id` was already created, the API will not create a duplicate transaction.\n\n:::warning[Idempotency expiry]\nIdempotency checks apply only to transactions created **within the last 2 weeks**. \nReusing a `request_id` **after this period** may result in a **new transaction being created**.\n:::",
 ///  "type": "string",
 ///  "maxLength": 40
 ///}
@@ -11960,19 +20362,23 @@ impl<'de> ::serde::Deserialize<'de> for TransactionPaymentRequestRequestId {
             })
     }
 }
-/// Indicates the transaction state. Possible values:
-///   - `created`: The transaction has been created and is either processed asynchronously or scheduled for a later time.
-///   - `pending`: The transaction is pending until it's being processed. If the transfer is made between Revolut accounts, this state is skipped and the transaction is executed instantly.
-///   - `completed`: The transaction was successful.
-///   - `declined`: The transaction was unsuccessful. This can happen for a variety of reasons, for example, insufficient account balance, wrong receiver information, etc.
-///   - `failed`: The transaction was unsuccessful. This can happen for a variety of reasons, for example, invalid API calls, blocked payments, etc.
-///   - `reverted`: The transaction was reverted. This can happen for a variety of reasons, for example, the receiver being inaccessible.
+/// Indicates the transaction state.
+/// Possible values:
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`created`** | The transaction has been created and is either processed asynchronously or scheduled for a later time. |
+/// | **`pending`** | The transaction is pending until it's being processed. If the transfer is made between Revolut accounts, this state is skipped and the transaction is executed instantly. |
+/// | **`completed`** | The transaction was successful. |
+/// | **`declined`** | The transaction was unsuccessful. This can happen for a variety of reasons, for example, insufficient account balance, wrong receiver information, etc. |
+/// | **`failed`** | The transaction was unsuccessful. This can happen for a variety of reasons, for example, invalid API calls, blocked payments, etc. |
+/// | **`reverted`** | The transaction was reverted. This can happen for a variety of reasons, for example, the receiver being inaccessible. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "Indicates the transaction state. Possible values:\n  - `created`: The transaction has been created and is either processed asynchronously or scheduled for a later time.\n  - `pending`: The transaction is pending until it's being processed. If the transfer is made between Revolut accounts, this state is skipped and the transaction is executed instantly.\n  - `completed`: The transaction was successful.\n  - `declined`: The transaction was unsuccessful. This can happen for a variety of reasons, for example, insufficient account balance, wrong receiver information, etc.\n  - `failed`: The transaction was unsuccessful. This can happen for a variety of reasons, for example, invalid API calls, blocked payments, etc.\n  - `reverted`: The transaction was reverted. This can happen for a variety of reasons, for example, the receiver being inaccessible.",
+///  "description": "Indicates the transaction state.\nPossible values:\n\n| Value | Description |\n| --- | --- |\n| **`created`** | The transaction has been created and is either processed asynchronously or scheduled for a later time. |\n| **`pending`** | The transaction is pending until it's being processed. If the transfer is made between Revolut accounts, this state is skipped and the transaction is executed instantly. |\n| **`completed`** | The transaction was successful. |\n| **`declined`** | The transaction was unsuccessful. This can happen for a variety of reasons, for example, insufficient account balance, wrong receiver information, etc. |\n| **`failed`** | The transaction was unsuccessful. This can happen for a variety of reasons, for example, invalid API calls, blocked payments, etc. |\n| **`reverted`** | The transaction was reverted. This can happen for a variety of reasons, for example, the receiver being inaccessible. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "created",
@@ -12083,7 +20489,8 @@ impl ::std::convert::TryFrom<::std::string::String> for TransactionState {
 ///    "topup",
 ///    "topup_return",
 ///    "tax",
-///    "tax_refund"
+///    "tax_refund",
+///    "rev_payment"
 ///  ]
 ///}
 /// ```text
@@ -12133,6 +20540,8 @@ pub enum TransactionType {
     Tax,
     #[serde(rename = "tax_refund")]
     TaxRefund,
+    #[serde(rename = "rev_payment")]
+    RevPayment,
 }
 impl ::std::fmt::Display for TransactionType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -12153,6 +20562,7 @@ impl ::std::fmt::Display for TransactionType {
             Self::TopupReturn => f.write_str("topup_return"),
             Self::Tax => f.write_str("tax"),
             Self::TaxRefund => f.write_str("tax_refund"),
+            Self::RevPayment => f.write_str("rev_payment"),
         }
     }
 }
@@ -12176,6 +20586,7 @@ impl ::std::str::FromStr for TransactionType {
             "topup_return" => Ok(Self::TopupReturn),
             "tax" => Ok(Self::Tax),
             "tax_refund" => Ok(Self::TaxRefund),
+            "rev_payment" => Ok(Self::RevPayment),
             _ => Err("invalid value".into()),
         }
     }
@@ -12274,7 +20685,7 @@ pub struct TransferReason {
     pub description: ::std::string::String,
 }
 /// The reason code for the transaction. Transactions to certain countries and currencies might require you to provide a transfer reason.
-/// You can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/business/get-transfer-reasons).
+/// You can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/api/business#get-transfer-reasons).
 ///
 /// If a transfer reason is not required for the given currency and country, this field is ignored.
 ///
@@ -12282,7 +20693,7 @@ pub struct TransferReason {
 ///
 /// ```json
 ///{
-///  "description": "The reason code for the transaction. Transactions to certain countries and currencies might require you to provide a transfer reason. \nYou can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/business/get-transfer-reasons).\n\nIf a transfer reason is not required for the given currency and country, this field is ignored.",
+///  "description": "The reason code for the transaction. Transactions to certain countries and currencies might require you to provide a transfer reason. \nYou can check available reason codes with the [`GET /transfer-reasons` operation](https://developer.revolut.com/docs/api/business#get-transfer-reasons).\n\nIf a transfer reason is not required for the given currency and country, this field is ignored.",
 ///  "type": "string"
 ///}
 /// ```text
@@ -12588,7 +20999,7 @@ impl ::std::convert::From<::std::vec::Vec<TransferReason>> for TransferReasons {
 ///      "type": "string"
 ///    },
 ///    "request_id": {
-///      "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::caution\nTo ensure that a transfer is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transfer.\n:::",
+///      "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::warning\nTo ensure that a transfer is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transfer.\n:::",
 ///      "type": "string",
 ///      "maxLength": 40
 ///    },
@@ -12617,7 +21028,7 @@ pub struct TransferRequest {
     /// The ID of the request, provided by you.
     /// It helps you identify the transaction in your system.
     ///
-    /// :::caution
+    /// :::warning
     /// To ensure that a transfer is not processed multiple times if there are network or system errors,
     /// the same `request_id` should be used for requests related to the same transfer.
     /// :::
@@ -12630,7 +21041,7 @@ pub struct TransferRequest {
 /// The ID of the request, provided by you.
 /// It helps you identify the transaction in your system.
 ///
-/// :::caution
+/// :::warning
 /// To ensure that a transfer is not processed multiple times if there are network or system errors,
 /// the same `request_id` should be used for requests related to the same transfer.
 /// :::
@@ -12639,7 +21050,7 @@ pub struct TransferRequest {
 ///
 /// ```json
 ///{
-///  "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::caution\nTo ensure that a transfer is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transfer.\n:::",
+///  "description": "The ID of the request, provided by you.\nIt helps you identify the transaction in your system.\n\n:::warning\nTo ensure that a transfer is not processed multiple times if there are network or system errors,\nthe same `request_id` should be used for requests related to the same transfer.\n:::",
 ///  "type": "string",
 ///  "maxLength": 40
 ///}
@@ -12764,7 +21175,7 @@ pub struct TransferResponse {
 ///      "minLength": 1
 ///    },
 ///    "default_tax_rate_id": {
-///      "description": "The ID of the new default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
+///      "description": "The ID of the new default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.",
 ///      "type": "string",
 ///      "format": "uuid"
 ///    },
@@ -12783,7 +21194,7 @@ pub struct UpdateAccountingCategoryRequest {
     ///The new code name for the accounting category.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub code: ::std::option::Option<UpdateAccountingCategoryRequestCode>,
-    ///The ID of the new default [tax rate](https://developer.revolut.com/docs/business/get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
+    ///The ID of the new default [tax rate](https://developer.revolut.com/docs/api/business#get-tax-rate) that should be applied to items in this accounting category unless overridden for a specific item.
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub default_tax_rate_id: ::std::option::Option<::uuid::Uuid>,
     ///The new full name for the accounting category.
@@ -12934,6 +21345,775 @@ impl ::std::convert::TryFrom<::std::string::String> for UpdateAccountingCategory
     }
 }
 impl<'de> ::serde::Deserialize<'de> for UpdateAccountingCategoryRequestName {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The updated address for the counterparty's payment method. All required fields must be provided.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The updated address for the counterparty's payment method. All required fields must be provided.",
+///  "type": "object",
+///  "required": [
+///    "city",
+///    "country",
+///    "postcode",
+///    "street_line1"
+///  ],
+///  "properties": {
+///    "city": {
+///      "description": "The name of the city.",
+///      "type": "string",
+///      "maxLength": 50
+///    },
+///    "country": {
+///      "description": "The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///      "type": "string",
+///      "pattern": "^[A-Z]{2}$"
+///    },
+///    "postcode": {
+///      "description": "The postcode of the counterparty address.",
+///      "type": "string",
+///      "maxLength": 15
+///    },
+///    "region": {
+///      "description": "The name of the region (state or province), for example, Ontario for Canada.",
+///      "type": "string",
+///      "maxLength": 50
+///    },
+///    "street_line1": {
+///      "description": "Street line 1 information.",
+///      "type": "string",
+///      "maxLength": 100
+///    },
+///    "street_line2": {
+///      "description": "Street line 2 information.",
+///      "type": "string",
+///      "maxLength": 100
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct UpdateCounterpartyPaymentMethodAddress {
+    ///The name of the city.
+    pub city: UpdateCounterpartyPaymentMethodAddressCity,
+    ///The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+    pub country: UpdateCounterpartyPaymentMethodAddressCountry,
+    ///The postcode of the counterparty address.
+    pub postcode: UpdateCounterpartyPaymentMethodAddressPostcode,
+    ///The name of the region (state or province), for example, Ontario for Canada.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub region: ::std::option::Option<UpdateCounterpartyPaymentMethodAddressRegion>,
+    ///Street line 1 information.
+    pub street_line1: UpdateCounterpartyPaymentMethodAddressStreetLine1,
+    ///Street line 2 information.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub street_line2: ::std::option::Option<UpdateCounterpartyPaymentMethodAddressStreetLine2>,
+}
+///The name of the city.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The name of the city.",
+///  "type": "string",
+///  "maxLength": 50
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressCity(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressCity {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressCity> for ::std::string::String {
+    fn from(value: UpdateCounterpartyPaymentMethodAddressCity) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressCity {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressCity
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for UpdateCounterpartyPaymentMethodAddressCity {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressCity {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The country of the counterparty, provided as a 2-letter [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) code.",
+///  "type": "string",
+///  "pattern": "^[A-Z]{2}$"
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressCountry(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressCountry {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressCountry> for ::std::string::String {
+    fn from(value: UpdateCounterpartyPaymentMethodAddressCountry) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressCountry {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> =
+            ::std::sync::LazyLock::new(|| ::regress::Regex::new("^[A-Z]{2}$").unwrap());
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[A-Z]{2}$\"".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressCountry {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressCountry
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressCountry
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressCountry {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The postcode of the counterparty address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The postcode of the counterparty address.",
+///  "type": "string",
+///  "maxLength": 15
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressPostcode(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressPostcode {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressPostcode>
+    for ::std::string::String
+{
+    fn from(value: UpdateCounterpartyPaymentMethodAddressPostcode) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressPostcode {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 15usize {
+            return Err("longer than 15 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressPostcode {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressPostcode
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressPostcode
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressPostcode {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The name of the region (state or province), for example, Ontario for Canada.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The name of the region (state or province), for example, Ontario for Canada.",
+///  "type": "string",
+///  "maxLength": 50
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressRegion(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressRegion {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressRegion> for ::std::string::String {
+    fn from(value: UpdateCounterpartyPaymentMethodAddressRegion) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressRegion {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressRegion {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressRegion
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressRegion
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressRegion {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Street line 1 information.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Street line 1 information.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressStreetLine1(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressStreetLine1 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressStreetLine1>
+    for ::std::string::String
+{
+    fn from(value: UpdateCounterpartyPaymentMethodAddressStreetLine1) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressStreetLine1 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressStreetLine1 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressStreetLine1
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressStreetLine1
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressStreetLine1 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///Street line 2 information.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "Street line 2 information.",
+///  "type": "string",
+///  "maxLength": 100
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateCounterpartyPaymentMethodAddressStreetLine2(::std::string::String);
+impl ::std::ops::Deref for UpdateCounterpartyPaymentMethodAddressStreetLine2 {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateCounterpartyPaymentMethodAddressStreetLine2>
+    for ::std::string::String
+{
+    fn from(value: UpdateCounterpartyPaymentMethodAddressStreetLine2) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateCounterpartyPaymentMethodAddressStreetLine2 {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateCounterpartyPaymentMethodAddressStreetLine2 {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressStreetLine2
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String>
+    for UpdateCounterpartyPaymentMethodAddressStreetLine2
+{
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateCounterpartyPaymentMethodAddressStreetLine2 {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The request body for updating a counterparty's payment method address.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The request body for updating a counterparty's payment method address.",
+///  "type": "object",
+///  "required": [
+///    "address"
+///  ],
+///  "properties": {
+///    "address": {
+///      "$ref": "#/components/schemas/UpdateCounterpartyPaymentMethodAddress"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct UpdateCounterpartyPaymentMethodRequest {
+    pub address: UpdateCounterpartyPaymentMethodAddress,
+}
+///The updated details of a single payment in a payment draft.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The updated details of a single payment in a payment draft.",
+///  "type": "object",
+///  "minProperties": 1,
+///  "properties": {
+///    "amount": {
+///      "description": "The amount of the payment.",
+///      "type": "number",
+///      "format": "double",
+///      "minimum": 0.0
+///    },
+///    "charge_bearer": {
+///      "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |",
+///      "type": [
+///        "string",
+///        "null"
+///      ],
+///      "enum": [
+///        "shared",
+///        "debtor"
+///      ]
+///    },
+///    "currency": {
+///      "$ref": "#/components/schemas/Currency"
+///    },
+///    "receiver": {
+///      "$ref": "#/components/schemas/PaymentReceiver"
+///    },
+///    "reference": {
+///      "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.",
+///      "type": "string",
+///      "maxLength": 255,
+///      "minLength": 1
+///    },
+///    "transfer_reason_code": {
+///      "$ref": "#/components/schemas/TransferReasonCode"
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct UpdateDraftPaymentRequest {
+    ///The amount of the payment.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub amount: ::std::option::Option<f64>,
+    /// The party that should bear the transaction fees related to the selected transaction route if applied.
+    ///
+    /// | Value | Description |
+    /// | --- | --- |
+    /// | **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. |
+    /// | **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub charge_bearer: ::std::option::Option<UpdateDraftPaymentRequestChargeBearer>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub currency: ::std::option::Option<Currency>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub receiver: ::std::option::Option<PaymentReceiver>,
+    /// The reference for the payment.
+    /// A piece of text or number you provide to help identify what the payment relates to.
+    /// It can be used, for example, for reconciliation or tracking purposes.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub reference: ::std::option::Option<UpdateDraftPaymentRequestReference>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub transfer_reason_code: ::std::option::Option<TransferReasonCode>,
+}
+impl ::std::default::Default for UpdateDraftPaymentRequest {
+    fn default() -> Self {
+        Self {
+            amount: Default::default(),
+            charge_bearer: Default::default(),
+            currency: Default::default(),
+            receiver: Default::default(),
+            reference: Default::default(),
+            transfer_reason_code: Default::default(),
+        }
+    }
+}
+/// The party that should bear the transaction fees related to the selected transaction route if applied.
+///
+/// | Value | Description |
+/// | --- | --- |
+/// | **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. |
+/// | **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The party that should bear the transaction fees related to the selected transaction route if applied.\n\n| Value | Description |\n| --- | --- |\n| **`shared`** | Also known as **SHA**. The transaction route fees are split between the sender and the recipient. |\n| **`debtor`** | Also known as **OUR**. The sender pays all explicit transaction fees. |",
+///  "type": "string",
+///  "enum": [
+///    "shared",
+///    "debtor"
+///  ]
+///}
+/// ```text
+/// </details>
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd,
+)]
+pub enum UpdateDraftPaymentRequestChargeBearer {
+    #[serde(rename = "shared")]
+    Shared,
+    #[serde(rename = "debtor")]
+    Debtor,
+}
+impl ::std::fmt::Display for UpdateDraftPaymentRequestChargeBearer {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        match *self {
+            Self::Shared => f.write_str("shared"),
+            Self::Debtor => f.write_str("debtor"),
+        }
+    }
+}
+impl ::std::str::FromStr for UpdateDraftPaymentRequestChargeBearer {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        match value {
+            "shared" => Ok(Self::Shared),
+            "debtor" => Ok(Self::Debtor),
+            _ => Err("invalid value".into()),
+        }
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateDraftPaymentRequestChargeBearer {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for UpdateDraftPaymentRequestChargeBearer {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for UpdateDraftPaymentRequestChargeBearer {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+/// The reference for the payment.
+/// A piece of text or number you provide to help identify what the payment relates to.
+/// It can be used, for example, for reconciliation or tracking purposes.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The reference for the payment.\nA piece of text or number you provide to help identify what the payment relates to.\nIt can be used, for example, for reconciliation or tracking purposes.",
+///  "type": "string",
+///  "maxLength": 255,
+///  "minLength": 1
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdateDraftPaymentRequestReference(::std::string::String);
+impl ::std::ops::Deref for UpdateDraftPaymentRequestReference {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdateDraftPaymentRequestReference> for ::std::string::String {
+    fn from(value: UpdateDraftPaymentRequestReference) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdateDraftPaymentRequestReference {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdateDraftPaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for UpdateDraftPaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for UpdateDraftPaymentRequestReference {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdateDraftPaymentRequestReference {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -13134,6 +22314,133 @@ impl ::std::convert::TryFrom<::std::string::String> for UpdateLabelRequestName {
     }
 }
 impl<'de> ::serde::Deserialize<'de> for UpdateLabelRequestName {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::string::String::deserialize(deserializer)?
+            .parse()
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///The updated metadata of a payment draft.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The updated metadata of a payment draft.",
+///  "type": "object",
+///  "minProperties": 1,
+///  "properties": {
+///    "schedule_for": {
+///      "description": "The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.\n\n:::note\nThe date must be in the future.\n:::\n\nTo clear the scheduled date, provide `null`.",
+///      "type": [
+///        "string",
+///        "null"
+///      ],
+///      "format": "date"
+///    },
+///    "title": {
+///      "description": "The title of the payment draft. To clear the title, provide `null`.",
+///      "type": [
+///        "string",
+///        "null"
+///      ],
+///      "maxLength": 255,
+///      "minLength": 1
+///    }
+///  }
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+pub struct UpdatePaymentDraftRequest {
+    /// The scheduled date of the payment draft in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+    ///
+    /// :::note
+    /// The date must be in the future.
+    /// :::
+    ///
+    /// To clear the scheduled date, provide `null`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub schedule_for: ::std::option::Option<::chrono::naive::NaiveDate>,
+    ///The title of the payment draft. To clear the title, provide `null`.
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub title: ::std::option::Option<UpdatePaymentDraftRequestTitle>,
+}
+impl ::std::default::Default for UpdatePaymentDraftRequest {
+    fn default() -> Self {
+        Self {
+            schedule_for: Default::default(),
+            title: Default::default(),
+        }
+    }
+}
+///The title of the payment draft. To clear the title, provide `null`.
+///
+/// <details><summary>JSON schema</summary>
+///
+/// ```json
+///{
+///  "description": "The title of the payment draft. To clear the title, provide `null`.",
+///  "type": "string",
+///  "maxLength": 255,
+///  "minLength": 1
+///}
+/// ```text
+/// </details>
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct UpdatePaymentDraftRequestTitle(::std::string::String);
+impl ::std::ops::Deref for UpdatePaymentDraftRequestTitle {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<UpdatePaymentDraftRequestTitle> for ::std::string::String {
+    fn from(value: UpdatePaymentDraftRequestTitle) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for UpdatePaymentDraftRequestTitle {
+    type Err = self::error::ConversionError;
+    fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        if value.chars().count() < 1usize {
+            return Err("shorter than 1 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<&str> for UpdatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<&::std::string::String> for UpdatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for UpdatePaymentDraftRequestTitle {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        value.parse()
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for UpdatePaymentDraftRequestTitle {
     fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
     where
         D: ::serde::Deserializer<'de>,
@@ -14173,11 +23480,14 @@ impl ::std::convert::From<::serde_json::Value> for ValidateAccountNameResponse {
 ///        }
 ///      }
 ///    },
+///    "name_validation_id": {
+///      "$ref": "#/components/schemas/AccountNameValidationId"
+///    },
 ///    "reason": {
 ///      "$ref": "#/components/schemas/AccountNameValidationReasonAU"
 ///    },
 ///    "result_code": {
-///      "description": "The result of the check. \n\nPossible values for AU:\n- **`matched`:** The name matches the provided details.\n  For personal accounts, this also covers **close matches**, in which case the **actual name** is returned.\n- **`close_match` (business account):** The name is similar to the provided value.\n- **`not_matched`:** The name doesn't match the provided values.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///      "description": "The result of the check. \n\nPossible values for AU:\n\n| Result code                        | Description |\n|------------------------------------|-------------|\n| **`matched`**                      | The name matches the provided details. For personal accounts, this also covers **close matches**, in which case the **actual name** is returned. |\n| **`close_match` (business account)** | The name is similar to the provided value. |\n| **`not_matched`**                  | The name doesn't match the provided values. |\n| **`cannot_be_checked`**            | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`**      | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "matched",
@@ -14208,19 +23518,20 @@ pub struct ValidateAccountNameResponseAu {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub individual_name: ::std::option::Option<ValidateAccountNameResponseAuIndividualName>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name_validation_id: ::std::option::Option<AccountNameValidationId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reason: ::std::option::Option<AccountNameValidationReasonAu>,
     /// The result of the check.
     ///
     /// Possible values for AU:
-    /// - **`matched`:** The name matches the provided details.
-    ///   For personal accounts, this also covers **close matches**, in which case the **actual name** is returned.
-    /// - **`close_match` (business account):** The name is similar to the provided value.
-    /// - **`not_matched`:** The name doesn't match the provided values.
-    /// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-    ///   For example, the recipient's bank doesn't support CoP.
-    /// - **`temporarily_unavailable`:** The check cannot be performed right now.
-    ///   For example, the recipient's bank didn't respond to our request.
-    ///   You should retry the request later.
+    ///
+    /// | Result code                        | Description |
+    /// |------------------------------------|-------------|
+    /// | **`matched`**                      | The name matches the provided details. For personal accounts, this also covers **close matches**, in which case the **actual name** is returned. |
+    /// | **`close_match` (business account)** | The name is similar to the provided value. |
+    /// | **`not_matched`**                  | The name doesn't match the provided values. |
+    /// | **`cannot_be_checked`**            | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+    /// | **`temporarily_unavailable`**      | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
     pub result_code: ValidateAccountNameResponseAuResultCode,
 }
 /// The name of the recipient when the account type is personal.
@@ -14267,21 +23578,20 @@ pub struct ValidateAccountNameResponseAuIndividualName {
 /// The result of the check.
 ///
 /// Possible values for AU:
-/// - **`matched`:** The name matches the provided details.
-///   For personal accounts, this also covers **close matches**, in which case the **actual name** is returned.
-/// - **`close_match` (business account):** The name is similar to the provided value.
-/// - **`not_matched`:** The name doesn't match the provided values.
-/// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-///   For example, the recipient's bank doesn't support CoP.
-/// - **`temporarily_unavailable`:** The check cannot be performed right now.
-///   For example, the recipient's bank didn't respond to our request.
-///   You should retry the request later.
+///
+/// | Result code                        | Description |
+/// |------------------------------------|-------------|
+/// | **`matched`**                      | The name matches the provided details. For personal accounts, this also covers **close matches**, in which case the **actual name** is returned. |
+/// | **`close_match` (business account)** | The name is similar to the provided value. |
+/// | **`not_matched`**                  | The name doesn't match the provided values. |
+/// | **`cannot_be_checked`**            | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+/// | **`temporarily_unavailable`**      | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The result of the check. \n\nPossible values for AU:\n- **`matched`:** The name matches the provided details.\n  For personal accounts, this also covers **close matches**, in which case the **actual name** is returned.\n- **`close_match` (business account):** The name is similar to the provided value.\n- **`not_matched`:** The name doesn't match the provided values.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///  "description": "The result of the check. \n\nPossible values for AU:\n\n| Result code                        | Description |\n|------------------------------------|-------------|\n| **`matched`**                      | The name matches the provided details. For personal accounts, this also covers **close matches**, in which case the **actual name** is returned. |\n| **`close_match` (business account)** | The name is similar to the provided value. |\n| **`not_matched`**                  | The name doesn't match the provided values. |\n| **`cannot_be_checked`**            | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`**      | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "matched",
@@ -14376,11 +23686,11 @@ impl ::std::convert::TryFrom<::std::string::String> for ValidateAccountNameRespo
 ///  ],
 ///  "properties": {
 ///    "company_name": {
-///      "description": "The name of the recipient when the account type is business.\nProvided only if `individual_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::caution[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///      "description": "The name of the recipient when the account type is business.\nProvided only if `individual_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::warning[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///      "type": "string"
 ///    },
 ///    "individual_name": {
-///      "description": "The name of the recipient when the account type is personal.\nProvided only if `company_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::caution[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///      "description": "The name of the recipient when the account type is personal.\nProvided only if `company_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::warning[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///      "type": "object",
 ///      "required": [
 ///        "first_name",
@@ -14397,11 +23707,14 @@ impl ::std::convert::TryFrom<::std::string::String> for ValidateAccountNameRespo
 ///        }
 ///      }
 ///    },
+///    "name_validation_id": {
+///      "$ref": "#/components/schemas/AccountNameValidationId"
+///    },
 ///    "reason": {
 ///      "$ref": "#/components/schemas/AccountNameValidationReasonEUR"
 ///    },
 ///    "result_code": {
-///      "description": "The result of the check. \n\nPossible values for EUR:\n- **`matched`:** The name matches the provided details.\n- **`close_match`:** The recipient's name is similar to the provided value.\n  The **actual name** is returned.\n- **`not_matched`:** The name and account type don't match the provided values.\n  The **name provided in the request** is returned.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support VoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///      "description": "The result of the check. \n\nPossible values for EUR:\n\n| Result code                 | Description |\n|-----------------------------|-------------|\n| **`matched`**               | The name matches the provided details. |\n| **`close_match`**           | The recipient's name is similar to the provided value. The **actual name** is returned. |\n| **`not_matched`**           | The name and account type don't match the provided values. The **name provided in the request** is returned. |\n| **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support VoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "matched",
@@ -14423,7 +23736,7 @@ pub struct ValidateAccountNameResponseEur {
     /// When the name is a close match, the actual name is returned.
     /// Otherwise, the name you provided is returned.
     ///
-    /// :::caution[Mismatched name type is not corrected]
+    /// :::warning[Mismatched name type is not corrected]
     /// The name type in the response is returned as it was provided in the request.
     /// For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).
     /// :::
@@ -14432,20 +23745,20 @@ pub struct ValidateAccountNameResponseEur {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub individual_name: ::std::option::Option<ValidateAccountNameResponseEurIndividualName>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name_validation_id: ::std::option::Option<AccountNameValidationId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reason: ::std::option::Option<AccountNameValidationReasonEur>,
     /// The result of the check.
     ///
     /// Possible values for EUR:
-    /// - **`matched`:** The name matches the provided details.
-    /// - **`close_match`:** The recipient's name is similar to the provided value.
-    ///   The **actual name** is returned.
-    /// - **`not_matched`:** The name and account type don't match the provided values.
-    ///   The **name provided in the request** is returned.
-    /// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-    ///   For example, the recipient's bank doesn't support VoP.
-    /// - **`temporarily_unavailable`:** The check cannot be performed right now.
-    ///   For example, the recipient's bank didn't respond to our request.
-    ///   You should retry the request later.
+    ///
+    /// | Result code                 | Description |
+    /// |-----------------------------|-------------|
+    /// | **`matched`**               | The name matches the provided details. |
+    /// | **`close_match`**           | The recipient's name is similar to the provided value. The **actual name** is returned. |
+    /// | **`not_matched`**           | The name and account type don't match the provided values. The **name provided in the request** is returned. |
+    /// | **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support VoP. |
+    /// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
     pub result_code: ValidateAccountNameResponseEurResultCode,
 }
 /// The name of the recipient when the account type is personal.
@@ -14454,7 +23767,7 @@ pub struct ValidateAccountNameResponseEur {
 /// When the name is a close match, the actual name is returned.
 /// Otherwise, the name you provided is returned.
 ///
-/// :::caution[Mismatched name type is not corrected]
+/// :::warning[Mismatched name type is not corrected]
 /// The name type in the response is returned as it was provided in the request.
 /// For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).
 /// :::
@@ -14463,7 +23776,7 @@ pub struct ValidateAccountNameResponseEur {
 ///
 /// ```json
 ///{
-///  "description": "The name of the recipient when the account type is personal.\nProvided only if `company_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::caution[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///  "description": "The name of the recipient when the account type is personal.\nProvided only if `company_name` is not specified.\n\nWhen the name is a close match, the actual name is returned.\nOtherwise, the name you provided is returned.\n\n:::warning[Mismatched name type is not corrected]\nThe name type in the response is returned as it was provided in the request.\nFor example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "first_name",
@@ -14492,22 +23805,20 @@ pub struct ValidateAccountNameResponseEurIndividualName {
 /// The result of the check.
 ///
 /// Possible values for EUR:
-/// - **`matched`:** The name matches the provided details.
-/// - **`close_match`:** The recipient's name is similar to the provided value.
-///   The **actual name** is returned.
-/// - **`not_matched`:** The name and account type don't match the provided values.
-///   The **name provided in the request** is returned.
-/// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-///   For example, the recipient's bank doesn't support VoP.
-/// - **`temporarily_unavailable`:** The check cannot be performed right now.
-///   For example, the recipient's bank didn't respond to our request.
-///   You should retry the request later.
+///
+/// | Result code                 | Description |
+/// |-----------------------------|-------------|
+/// | **`matched`**               | The name matches the provided details. |
+/// | **`close_match`**           | The recipient's name is similar to the provided value. The **actual name** is returned. |
+/// | **`not_matched`**           | The name and account type don't match the provided values. The **name provided in the request** is returned. |
+/// | **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support VoP. |
+/// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The result of the check. \n\nPossible values for EUR:\n- **`matched`:** The name matches the provided details.\n- **`close_match`:** The recipient's name is similar to the provided value.\n  The **actual name** is returned.\n- **`not_matched`:** The name and account type don't match the provided values.\n  The **name provided in the request** is returned.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support VoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///  "description": "The result of the check. \n\nPossible values for EUR:\n\n| Result code                 | Description |\n|-----------------------------|-------------|\n| **`matched`**               | The name matches the provided details. |\n| **`close_match`**           | The recipient's name is similar to the provided value. The **actual name** is returned. |\n| **`not_matched`**           | The name and account type don't match the provided values. The **name provided in the request** is returned. |\n| **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support VoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "matched",
@@ -14602,11 +23913,11 @@ impl ::std::convert::TryFrom<::std::string::String> for ValidateAccountNameRespo
 ///  ],
 ///  "properties": {
 ///    "company_name": {
-///      "description": "The **partially masked** name of the recipient when the account type is business.\nProvided only if `individual_name` is not specified.\n\n:::caution[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///      "description": "The **partially masked** name of the recipient when the account type is business.\nProvided only if `individual_name` is not specified.\n\n:::warning[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///      "type": "string"
 ///    },
 ///    "individual_name": {
-///      "description": "The partial name of the recipient when the account type is personal, that is, the first name and the last name's initial.\nProvided only if `company_name` is not specified.\n\n:::caution[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///      "description": "The partial name of the recipient when the account type is personal, that is, the first name and the last name's initial.\nProvided only if `company_name` is not specified.\n\n:::warning[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///      "type": "object",
 ///      "required": [
 ///        "first_name",
@@ -14623,11 +23934,14 @@ impl ::std::convert::TryFrom<::std::string::String> for ValidateAccountNameRespo
 ///        }
 ///      }
 ///    },
+///    "name_validation_id": {
+///      "$ref": "#/components/schemas/AccountNameValidationId"
+///    },
 ///    "reason": {
 ///      "$ref": "#/components/schemas/AccountNameValidationReasonRO"
 ///    },
 ///    "result_code": {
-///      "description": "The result of the check. \n\nFor RO CoP, the API **checks if an account exists for the provided IBAN**.\nPossible results are:\n- **`matched`:** An account with the provided IBAN was found.\n  When this status is returned, the API also returns a partial name of the account holder.\n  Use this returned name to validate your recipient's details.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n    For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///      "description": "The result of the check. \n\nFor RO CoP, the API **checks if an account exists for the provided IBAN**.\nPossible results are:\n\n| Result code                 | Description |\n|-----------------------------|-------------|\n| **`matched`**               | An account with the provided IBAN was found. When this status is returned, the API also returns a partial name of the account holder. Use this returned name to validate your recipient's details. |\n| **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "matched",
@@ -14646,7 +23960,7 @@ pub struct ValidateAccountNameResponseRo {
     /// The **partially masked** name of the recipient when the account type is business.
     /// Provided only if `individual_name` is not specified.
     ///
-    /// :::caution[Name considerations]
+    /// :::warning[Name considerations]
     /// - The name you provide helps identify the request, but is not used for the actual check.
     ///   The API simply returns the partial name associated with the IBAN for you to validate.
     ///   Therefore, the **returned name may differ** from the one you provided.
@@ -14659,25 +23973,25 @@ pub struct ValidateAccountNameResponseRo {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub individual_name: ::std::option::Option<ValidateAccountNameResponseRoIndividualName>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name_validation_id: ::std::option::Option<AccountNameValidationId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reason: ::std::option::Option<AccountNameValidationReasonRo>,
     /// The result of the check.
     ///
     /// For RO CoP, the API **checks if an account exists for the provided IBAN**.
     /// Possible results are:
-    /// - **`matched`:** An account with the provided IBAN was found.
-    ///   When this status is returned, the API also returns a partial name of the account holder.
-    ///   Use this returned name to validate your recipient's details.
-    /// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-    ///     For example, the recipient's bank doesn't support CoP.
-    /// - **`temporarily_unavailable`:** The check cannot be performed right now.
-    ///   For example, the recipient's bank didn't respond to our request.
-    ///   You should retry the request later.
+    ///
+    /// | Result code                 | Description |
+    /// |-----------------------------|-------------|
+    /// | **`matched`**               | An account with the provided IBAN was found. When this status is returned, the API also returns a partial name of the account holder. Use this returned name to validate your recipient's details. |
+    /// | **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+    /// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
     pub result_code: ValidateAccountNameResponseRoResultCode,
 }
 /// The partial name of the recipient when the account type is personal, that is, the first name and the last name's initial.
 /// Provided only if `company_name` is not specified.
 ///
-/// :::caution[Name considerations]
+/// :::warning[Name considerations]
 /// - The name you provide helps identify the request, but is not used for the actual check.
 ///   The API simply returns the partial name associated with the IBAN for you to validate.
 ///   Therefore, the **returned name may differ** from the one you provided.
@@ -14690,7 +24004,7 @@ pub struct ValidateAccountNameResponseRo {
 ///
 /// ```json
 ///{
-///  "description": "The partial name of the recipient when the account type is personal, that is, the first name and the last name's initial.\nProvided only if `company_name` is not specified.\n\n:::caution[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
+///  "description": "The partial name of the recipient when the account type is personal, that is, the first name and the last name's initial.\nProvided only if `company_name` is not specified.\n\n:::warning[Name considerations]\n- The name you provide helps identify the request, but is not used for the actual check.\n  The API simply returns the partial name associated with the IBAN for you to validate.\n  Therefore, the **returned name may differ** from the one you provided.\n- **Mismatched name type is not corrected**.\n  This means that the name type in the response is returned as it was provided in the request.\n  For example, if an individual recipient's name was provided under `company_name`, in the response it's still returned under `company_name` (instead of `individual_name`).\n:::",
 ///  "type": "object",
 ///  "required": [
 ///    "first_name",
@@ -14720,20 +24034,18 @@ pub struct ValidateAccountNameResponseRoIndividualName {
 ///
 /// For RO CoP, the API **checks if an account exists for the provided IBAN**.
 /// Possible results are:
-/// - **`matched`:** An account with the provided IBAN was found.
-///   When this status is returned, the API also returns a partial name of the account holder.
-///   Use this returned name to validate your recipient's details.
-/// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-///     For example, the recipient's bank doesn't support CoP.
-/// - **`temporarily_unavailable`:** The check cannot be performed right now.
-///   For example, the recipient's bank didn't respond to our request.
-///   You should retry the request later.
+///
+/// | Result code                 | Description |
+/// |-----------------------------|-------------|
+/// | **`matched`**               | An account with the provided IBAN was found. When this status is returned, the API also returns a partial name of the account holder. Use this returned name to validate your recipient's details. |
+/// | **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+/// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The result of the check. \n\nFor RO CoP, the API **checks if an account exists for the provided IBAN**.\nPossible results are:\n- **`matched`:** An account with the provided IBAN was found.\n  When this status is returned, the API also returns a partial name of the account holder.\n  Use this returned name to validate your recipient's details.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n    For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///  "description": "The result of the check. \n\nFor RO CoP, the API **checks if an account exists for the provided IBAN**.\nPossible results are:\n\n| Result code                 | Description |\n|-----------------------------|-------------|\n| **`matched`**               | An account with the provided IBAN was found. When this status is returned, the API also returns a partial name of the account holder. Use this returned name to validate your recipient's details. |\n| **`cannot_be_checked`**     | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "matched",
@@ -14849,11 +24161,14 @@ impl ::std::convert::TryFrom<::std::string::String> for ValidateAccountNameRespo
 ///        }
 ///      }
 ///    },
+///    "name_validation_id": {
+///      "$ref": "#/components/schemas/AccountNameValidationId"
+///    },
 ///    "reason": {
 ///      "$ref": "#/components/schemas/AccountNameValidationReasonUK"
 ///    },
 ///    "result_code": {
-///      "description": "The result of the check. \n\nPossible values for UK:\n- **`matched`:** The name and account type match the provided details.\n- **`close_match`:** The name and/or account type are similar to the provided values:\n  - The name is a match, but the account type is incorrect.\n    For example, an individual recipient's name was provided under `company_name`.\n    The **actual account type** is returned.\n  - The name is similar to the provided values.\n    Account type is correct.\n    The **actual name** is returned.\n  - The name is similar to the provided values, and the account type is incorrect.\n    The **actual values** are returned.\n\n  The actual values are returned.\n- **`not_matched`:** The name and account type don't match the provided values.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///      "description": "The result of the check. \n\nPossible values for UK:\n\n| Result code       | Description |\n|-------------------|-------------|\n| **`matched`**     | The name and account type match the provided details. |\n| **`close_match`** | The name and/or account type are similar to the provided values: <ul><li>The name is a match, but the account type is incorrect. For example, an individual recipient's name was provided under `company_name`. The **actual account type** is returned.</li><li>The name is similar to the provided values. Account type is correct. The **actual name** is returned.</li><li>The name is similar to the provided values, and the account type is incorrect. The **actual values** are returned.</li></ul>The actual values are returned. |\n| **`not_matched`** | The name and account type don't match the provided values. |\n| **`cannot_be_checked`** | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///      "type": "string",
 ///      "enum": [
 ///        "matched",
@@ -14878,28 +24193,20 @@ pub struct ValidateAccountNameResponseUk {
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub individual_name: ::std::option::Option<ValidateAccountNameResponseUkIndividualName>,
     #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+    pub name_validation_id: ::std::option::Option<AccountNameValidationId>,
+    #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
     pub reason: ::std::option::Option<AccountNameValidationReasonUk>,
     /// The result of the check.
     ///
     /// Possible values for UK:
-    /// - **`matched`:** The name and account type match the provided details.
-    /// - **`close_match`:** The name and/or account type are similar to the provided values:
-    ///   - The name is a match, but the account type is incorrect.
-    ///     For example, an individual recipient's name was provided under `company_name`.
-    ///     The **actual account type** is returned.
-    ///   - The name is similar to the provided values.
-    ///     Account type is correct.
-    ///     The **actual name** is returned.
-    ///   - The name is similar to the provided values, and the account type is incorrect.
-    ///     The **actual values** are returned.
     ///
-    ///   The actual values are returned.
-    /// - **`not_matched`:** The name and account type don't match the provided values.
-    /// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-    ///   For example, the recipient's bank doesn't support CoP.
-    /// - **`temporarily_unavailable`:** The check cannot be performed right now.
-    ///   For example, the recipient's bank didn't respond to our request.
-    ///   You should retry the request later.
+    /// | Result code       | Description |
+    /// |-------------------|-------------|
+    /// | **`matched`**     | The name and account type match the provided details. |
+    /// | **`close_match`** | The name and/or account type are similar to the provided values: <ul><li>The name is a match, but the account type is incorrect. For example, an individual recipient's name was provided under `company_name`. The **actual account type** is returned.</li><li>The name is similar to the provided values. Account type is correct. The **actual name** is returned.</li><li>The name is similar to the provided values, and the account type is incorrect. The **actual values** are returned.</li></ul>The actual values are returned. |
+    /// | **`not_matched`** | The name and account type don't match the provided values. |
+    /// | **`cannot_be_checked`** | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+    /// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
     pub result_code: ValidateAccountNameResponseUkResultCode,
 }
 /// The name of the recipient when the account type is personal.
@@ -14940,30 +24247,20 @@ pub struct ValidateAccountNameResponseUkIndividualName {
 /// The result of the check.
 ///
 /// Possible values for UK:
-/// - **`matched`:** The name and account type match the provided details.
-/// - **`close_match`:** The name and/or account type are similar to the provided values:
-///   - The name is a match, but the account type is incorrect.
-///     For example, an individual recipient's name was provided under `company_name`.
-///     The **actual account type** is returned.
-///   - The name is similar to the provided values.
-///     Account type is correct.
-///     The **actual name** is returned.
-///   - The name is similar to the provided values, and the account type is incorrect.
-///     The **actual values** are returned.
 ///
-///   The actual values are returned.
-/// - **`not_matched`:** The name and account type don't match the provided values.
-/// - **`cannot_be_checked`:** The check cannot be performed and retries won't help.
-///   For example, the recipient's bank doesn't support CoP.
-/// - **`temporarily_unavailable`:** The check cannot be performed right now.
-///   For example, the recipient's bank didn't respond to our request.
-///   You should retry the request later.
+/// | Result code       | Description |
+/// |-------------------|-------------|
+/// | **`matched`**     | The name and account type match the provided details. |
+/// | **`close_match`** | The name and/or account type are similar to the provided values: <ul><li>The name is a match, but the account type is incorrect. For example, an individual recipient's name was provided under `company_name`. The **actual account type** is returned.</li><li>The name is similar to the provided values. Account type is correct. The **actual name** is returned.</li><li>The name is similar to the provided values, and the account type is incorrect. The **actual values** are returned.</li></ul>The actual values are returned. |
+/// | **`not_matched`** | The name and account type don't match the provided values. |
+/// | **`cannot_be_checked`** | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |
+/// | **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |
 ///
 /// <details><summary>JSON schema</summary>
 ///
 /// ```json
 ///{
-///  "description": "The result of the check. \n\nPossible values for UK:\n- **`matched`:** The name and account type match the provided details.\n- **`close_match`:** The name and/or account type are similar to the provided values:\n  - The name is a match, but the account type is incorrect.\n    For example, an individual recipient's name was provided under `company_name`.\n    The **actual account type** is returned.\n  - The name is similar to the provided values.\n    Account type is correct.\n    The **actual name** is returned.\n  - The name is similar to the provided values, and the account type is incorrect.\n    The **actual values** are returned.\n\n  The actual values are returned.\n- **`not_matched`:** The name and account type don't match the provided values.\n- **`cannot_be_checked`:** The check cannot be performed and retries won't help.\n  For example, the recipient's bank doesn't support CoP.\n- **`temporarily_unavailable`:** The check cannot be performed right now.\n  For example, the recipient's bank didn't respond to our request.\n  You should retry the request later.",
+///  "description": "The result of the check. \n\nPossible values for UK:\n\n| Result code       | Description |\n|-------------------|-------------|\n| **`matched`**     | The name and account type match the provided details. |\n| **`close_match`** | The name and/or account type are similar to the provided values: <ul><li>The name is a match, but the account type is incorrect. For example, an individual recipient's name was provided under `company_name`. The **actual account type** is returned.</li><li>The name is similar to the provided values. Account type is correct. The **actual name** is returned.</li><li>The name is similar to the provided values, and the account type is incorrect. The **actual values** are returned.</li></ul>The actual values are returned. |\n| **`not_matched`** | The name and account type don't match the provided values. |\n| **`cannot_be_checked`** | The check cannot be performed and retries won't help. For example, the recipient's bank doesn't support CoP. |\n| **`temporarily_unavailable`** | The check cannot be performed right now. For example, the recipient's bank didn't respond to our request. You should retry the request later. |",
 ///  "type": "string",
 ///  "enum": [
 ///    "matched",
